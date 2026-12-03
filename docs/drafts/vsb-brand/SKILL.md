@@ -57,6 +57,9 @@ The notes sit at the top level:
   brand's own files are longer, keep every rule and leave out the history
   of a decision. File the long text in `books` as a PDF or a `.txt` file,
   and say in `BRAND.md` what is there. A `.md` file always becomes a note.
+- A note shows a picture that it names by its path in the home, such as
+  `![The palette](proofs/palette.png)`. File each picture that a note
+  names, and keep the path in the note.
 - Name a file in a note as the home names it. The home keeps file names in
   lowercase, such as `fonts/acme-bold.woff2`.
 - Write "not decided" for a part that the person did not decide. Never fill
