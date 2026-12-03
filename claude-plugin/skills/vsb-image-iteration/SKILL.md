@@ -87,8 +87,8 @@ line per change, and pass the whole file each time.
 When the original is a photo the user supplied, the same rule applies — the
 `image_input` always points at **their** file, never at your last output.
 
-**Cost:** a full generation per change, same as an edit. Nano Banana 2 Lite is
-about $0.05. You pay the same either way, so there is no reason to chain.
+**Cost:** a full generation per change, same as an edit. Nano Banana 2 Lite
+costs the same either way, so there is no reason to chain.
 
 **Trade-off:** the composition moves between runs, because each run is a new
 draw. When the user needs the exact same frame and only one element changed,

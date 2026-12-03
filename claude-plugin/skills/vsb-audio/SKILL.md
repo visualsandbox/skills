@@ -289,7 +289,7 @@ Speech is billed per character of text, spaces and audio tags included.
 `flash-v2.5` costs half as much as the other modes.
 
 Music is billed by track length, prorated per second — a 30s bed costs a
-few cents, a 5-minute song under a dollar.
+little, and a 5-minute song costs ten times as much.
 
 ## Common gotchas
 

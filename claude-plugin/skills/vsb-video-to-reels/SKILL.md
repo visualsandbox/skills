@@ -22,8 +22,8 @@ given. Use the MCP tools only.
 ## 1. Get the video
 
 - **A public page** (YouTube, TikTok, Instagram, Facebook): keep the link for
-  step 2, and call `download_video` with it for step 4. It costs 4 cents a
-  started minute at 720p and 1080p, 1 cent at 480p; set `max_minutes` to the
+  step 2, and call `download_video` with it for step 4. It is charged by
+  the started minute, less at 480p; set `max_minutes` to the
   video's length. Use only video the person has the right to use.
 - **A file in the chat** goes to `upload_media` as `file`. Use the `url` it
   returns.
@@ -33,8 +33,8 @@ The source can be up to 2 hours long.
 ## 2. Transcribe it
 
 - **A public page:** call `transcribe_link` with the link. YouTube and TikTok
-  cost 2 cents a video. Instagram, Facebook, X and LinkedIn cost 3 cents a
-  started minute. A video without captions ends the run with no charge. Then
+  cost one small flat price a video. Instagram, Facebook, X and LinkedIn are
+  charged by the started minute. A video without captions ends the run with no charge. Then
   say that Scribe charges for the real length, and on a yes call
   `transcribe_link` again with `transcribe_sound: true`.
 - **A file:** run `audio/scribe` with the file URL. Call `estimate_cost` with

@@ -110,7 +110,7 @@ Pattern parts:
 P-Video's `audio` slot in the prompt drives native audio generation. Three patterns:
 
 ```
-character reading aloud: "P-Video generates ten seconds of video in ten seconds for only ten cents."
+character reading aloud: "P-Video generates ten seconds of video in ten seconds."
 ```
 ```
 upbeat electronic music, 120 BPM, building to drop
@@ -148,7 +148,7 @@ Don't burn standard credits on prompt exploration. Cheap loop:
 3. When the draft reads right, lock the `seed`.
 4. Re-run **identical args** with `draft: false` and full `duration` for final.
 
-A 5s 720p draft = $0.025. Standard = $0.10. Affording 10–15 draft variations costs less than two standard runs.
+Standard costs 4× a draft. Affording 10–15 draft variations costs less than two standard runs.
 
 ## Cross-links
 

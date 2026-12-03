@@ -53,7 +53,7 @@ Describe only the motion and the camera. The photo already holds the look.
    price and wait for their yes.
 2. Run the model with the photo `url`, the prompt, the aspect ratio and a
    duration of 5. Name the work with `sandbox_name`. In Review mode, a run
-   of 10 cents or more waits for the person's press of Generate: show the
+   above the Review mode line waits for the person's press of Generate: show the
    card with `show_media`, or give the review link. Never press it for them.
 3. Call `show_media` with the job id at once. The card shows the percent and
    then plays the clip.

@@ -31,17 +31,17 @@ Agents: don't block the conversation on a running job either — start it, keep 
 - **A timeout is not a failure.** A `queued` or `processing` job still runs.
   Check the job you know before any new run, and claim no result before the
   job is `completed`.
-- **Review mode (MCP).** A run of 10 cents or more can answer
+- **Review mode (MCP).** A run above the Review mode line can answer
   `awaiting_approval`. In ChatGPT, call `show_media`: the card shows the
   price and the Generate button. Elsewhere, give the `share_url`. Never press
   Generate for the person, and never request the run again while it waits.
 - **A person in the video** must have agreed to it. A cloned voice needs the
   speaker's consent.
-- **The top models open with the first purchase.** Seedance 2.5, 2.0 and 2.0
-  Fast, Veo 3.1 and 3.1 Fast, Kling 3.0 Omni and FLUX 3 refuse an account
-  that never bought credit or a plan, with `model_locked` (CLI exit 4).
-  `list_models` and `vsb models --json` mark them `locked: true`. Say so in
-  one friendly line and offer P-Video 2, which is open to every account.
+- **The top models are not on every account yet.** Seedance 2.5, 2.0 and 2.0
+  Fast, Veo 3.1 and 3.1 Fast, Kling 3.0 Omni and FLUX 3 can refuse with
+  `model_locked` (CLI exit 4). `list_models` and `vsb models --json` mark
+  them `locked: true`. Say so in one friendly line, and offer P-Video 2,
+  which every account can run. Run it only after a yes.
 
 ## The async + poll pattern
 
@@ -99,7 +99,7 @@ Verify with `vsb models --modality video --json | jq '.models[] | {slug, categor
 | A portrait performs an audio file | `video/kling-avatar-v2` | Kuaishou. Audio-driven talking head. Feed one portrait plus one audio file and the face lip-syncs the whole clip. No prompt-driven motion. Output length matches the audio. `std` to iterate, `pro` for 1080p. |
 | Short clip with sound, cheap, any length 1–15s | `video/grok-imagine-video` | xAI. Text-to-video and image-to-video on one slug. Native audio always on, no toggle. 480p/720p at one flat rate per second. ~50s for a 5s 720p clip. |
 | Animate a still and keep its exact look | `video/grok-imagine-video-1.5` | xAI, preview. Image-to-video only, `--image` is required. Holds the detail and lighting of the source frame. Faster than the base model (~33s for 5s 720p) and costs more per second. |
-| Cheapest in catalog, iterate fast | `video/p-video` | Pruna AI. Built-in `draft` toggle drops cost ~4× (~$0.005/s at 720p draft). Supports text, image, AND audio conditioning. Looser safety filter than Seedance. See [`vsb-p-video`](../vsb-p-video/SKILL.md). |
+| Cheapest in catalog, iterate fast | `video/p-video` | Pruna AI. Built-in `draft` toggle drops cost ~4×. Supports text, image, AND audio conditioning. Looser safety filter than Seedance. See [`vsb-p-video`](../vsb-p-video/SKILL.md). |
 | Storyboard a clip from keyframes, or continue one, with audio | `video/flux-3` | Black Forest Labs. Prompt alone, 1 image (first frame), 2 images (first and last), or 3-10 as an ordered storyboard; or `start_video` to continue a clip. Images and `start_video` are mutually exclusive, and a continuation caps at 15s. 5-20s, 720p/1080p, audio on by default, `draft` for a cheap 720p preview. Cuts between shots unless you ask for one continuous take. |
 | Reference-led shot with dialogue, a set voice, or 2K | `video/minimax-h3` | MiniMax. Generates stereo dialogue, foley and score in the same pass as the picture, and takes a reference audio clip to set the voice. 9 images, 3 videos, 3 audio clips, 4-15s, 768p or 2K. The soundtrack is never optional, so name each speaker and say what must stay quiet. |
 | One long unbroken shot, up to 30 seconds | `video/wan-3` | Alibaba. Ties the longest single clip in the catalog and costs little per second. Silent by default. 480p/720p/1080p, negative prompt, prompt expansion on by default. Takes a first frame, or references (see the next row), never both. |
@@ -150,7 +150,7 @@ is fine: one speaker, an ad, a short scene.
 - Veo cannot take an ElevenLabs voice or any other audio file.
 - A clip is 4, 6 or 8 seconds. `--reference_images` work only at 16:9 and 8
   seconds, and Veo ignores `--last_frame_image` when they are set.
-- `video/veo-3.1-fast` is the same path at $0.19/s with audio. It takes no
+- `video/veo-3.1-fast` is the same path at a lower price, with audio. It takes no
   reference images, and its face check was not tested.
 
 ### Path B: one voice in every shot
@@ -243,8 +243,8 @@ then gets a different audio, and Seedance changes the voice from shot to shot.
    canvas and must know why.
 2. **Run one pilot of the whole chain.** Make one shot with picture, voice,
    lips and mix. Show it to the user and get a yes before the batch.
-3. **Say the full price of a batch before you run it** when it is more than
-   about $10. Count every clip, every voice line and the likely retakes.
+3. **Say the full price of a batch before you run it** when it is more
+   than a few runs. Count every clip, every voice line and the likely retakes.
 4. **Check the sound of every result.** A clip can come back with no audio
    stream. No output from this command means no audio:
 
@@ -315,7 +315,7 @@ JOB=$(vsb run video/grok-imagine-video-1.5 \
 Both models share one schema: `prompt`, `aspect_ratio` (`auto`, `16:9`, `4:3`,
 `1:1`, `9:16`, `3:4`, `3:2`, `2:3`), `resolution` (`480p` or `720p`),
 `duration` (1–15s, default 5), and `image`. Rate per second is flat across
-resolutions, so 720p is the default rather than an upgrade.
+resolutions, so 720p is the default and 1080p costs no more.
 
 - **Audio is always generated and there is no toggle.** Write the sound design
   into the prompt. Naming the sounds ("cars passing, a skateboard rolling on
@@ -478,9 +478,9 @@ vsb pricing video/veo-3.1-fast --json
 # }
 ```
 
-Most video models are billed per *second of output*. An 8-second clip on
-`veo-3.1-fast` with audio at $0.19/s = $1.52. On `veo-3.1` with audio it is
-$0.50/s, so $4.00. Always show the user the estimated cost before confirming.
+Most video models are billed per *second of output*. An 8-second clip
+costs eight times the rate a second, and `veo-3.1` costs more than
+`veo-3.1-fast`. Call `estimate_cost` for the exact figure. Always show the user the estimated cost before confirming.
 
 ## Cancelling
 

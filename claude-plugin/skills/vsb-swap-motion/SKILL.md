@@ -46,8 +46,8 @@ and angle.
 
 1. Take a frame of the source with `extract_frame`.
 2. Make one still of the new person in that frame with an image model and the
-   frame as a reference ([`vsb-image`](../vsb-image/SKILL.md)). It costs a few
-   cents.
+   frame as a reference ([`vsb-image`](../vsb-image/SKILL.md)). It costs
+   little.
 3. Show the still. When the person agrees, use it as one of the `images`, or
    as the `image` for a motion copy.
 
