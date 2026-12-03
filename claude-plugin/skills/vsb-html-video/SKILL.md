@@ -22,6 +22,8 @@ and the same HTML always gives the same video. Both tools are free.
 Use this pack only when the person asks for designed motion or exact text.
 For filmed footage, a person or a real place, use a video model instead
 ([`vsb-video`](../vsb-video/SKILL.md)).
+For a still social post with a generated photo behind the words, use
+[`vsb-social-post`](../vsb-social-post/SKILL.md).
 
 ## The two tools
 

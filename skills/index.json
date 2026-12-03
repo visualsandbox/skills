@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "bundle": "82c8caf1830d3571f21be4318867e5718fb38a0b1052ad868f7dbafd67782ee8",
+  "bundle": "9c188293df29806fdc51ecdd1d88f26a97649aa145b927ae17fb2cde753c9d23",
   "skills": [
     {
       "name": "vsb",
@@ -18,8 +18,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "4756c2944daa07153d2eafd593fbbf64afa5fb5d950442271af92ce4a19fd6ba",
-          "bytes": 38462
+          "sha256": "fc128960d486718bce8ff8c874401b4b51b086cf6da12a853f93bd827f761b2a",
+          "bytes": 38602
         }
       ]
     },
@@ -178,8 +178,8 @@
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "ea6719f7f5acf76a36c0731d5762412345c2b75bed3d52a1f502c03d447e6da2",
-          "bytes": 5070
+          "sha256": "69f8a086c25f831f0349d7a0f6b50df55a182ad313daa3c592556287f00636a0",
+          "bytes": 5189
         }
       ]
     },
@@ -334,6 +334,17 @@
           "path": "SKILL.md",
           "sha256": "e55fb6447938e497a911ebf3cc4b99ffd3b17bf36301ec9839447e30fc151d59",
           "bytes": 4588
+        }
+      ]
+    },
+    {
+      "name": "vsb-social-post",
+      "description": "Make a social media post with Visual Sandbox: one generated photo as the background, and the words set on top in real fonts as HTML layers. Each part (photo, headline, accent, details, badge, logo) is its own layer, so the person changes one word or one size without a new image run. Trigger when the person asks for \"a social post\", \"an Instagram post\", \"a story\", \"a reel cover\", \"a promo post\", \"a post for our special / sale / class / listing\", \"a flyer for Instagram\", \"the same post in story size\", or text on a photo for social media. Covers the photo prompt that leaves room for type, font pairings, the type scale, the safe area of each size, how to keep text readable on a photo, and the free PNG export of each size.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d43e824749484364da899bc6c75d93b387268ce7dcbe334672ad6b7e03526a1d",
+          "bytes": 9670
         }
       ]
     },

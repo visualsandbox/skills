@@ -96,6 +96,7 @@ Every generation is charged to the connected account. Nothing is free.
 | [`vsb-clone-voice`](skills/vsb-clone-voice/) | Clone a voice over MCP with consent, then read any script in it |
 | [`vsb-video-to-reels`](skills/vsb-video-to-reels/) | A long video or a video link to 9:16 reels with captions over MCP: transcript, picked passages, one cut |
 | [`vsb-html-video`](skills/vsb-html-video/) | HTML rendered to a video or a picture: motion graphics, kinetic type, title and social cards (free) |
+| [`vsb-social-post`](skills/vsb-social-post/) | A social post: one generated photo with the words set on top as HTML layers, every size from the same photo (type free) |
 | [`vsb-library-themes`](skills/vsb-library-themes/) | A brand theme read from a website, applied to every prompt; saved media found, named and tagged |
 | [`vsb-swap-motion`](skills/vsb-swap-motion/) | A new person in a video, a motion copied onto a photo, or a video restyled, consent first |
 | [`vsb-feedback`](skills/vsb-feedback/) | A bug, a weak result, a missing feature or praise sent to the Visual Sandbox team |

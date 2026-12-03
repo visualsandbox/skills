@@ -244,6 +244,7 @@ list, run `vsb skills install <name>`, then read
 | `vsb-download` | Download a TikTok, Instagram or YouTube video and read what is in it (CLI only) |
 | `vsb-film` | Make a short film of several shots: script, shot list, one cast across shots, sound, edit, captions |
 | `vsb-html-video` | Write HTML and render it to a video or a picture: motion graphics, kinetic type, a title card, a social card (free) |
+| `vsb-social-post` | Make a social post: one generated photo with the words in real fonts as HTML layers, every size from the same photo |
 | `vsb-library-themes` | Set up a brand theme from a website, apply it to every prompt, and find, name and tag saved media |
 | `vsb-swap-motion` | Put a new person into a video, copy a motion onto a photo, or restyle a video, with consent first |
 | `vsb-feedback` | Send a bug, a weak result, a missing feature or praise to the Visual Sandbox team |

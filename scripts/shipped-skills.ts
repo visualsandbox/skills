@@ -17,6 +17,7 @@ export const SHIPPED = [
   "vsb-video-to-reels",
   "vsb-edit-video",
   "vsb-html-video",
+  "vsb-social-post",
   "vsb-library-themes",
   "vsb-swap-motion",
   "vsb-feedback",

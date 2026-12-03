@@ -9,7 +9,7 @@ P-Video. Audio models include ElevenLabs for voice, music and sound effects.
 
 - The hosted MCP server at `https://visualsandbox.com/mcp`. It runs every model on Visual
   Sandbox's servers.
-- 29 skills that tell Claude how to prompt each model family and
+- 30 skills that tell Claude how to prompt each model family and
   how to do common jobs, such as a product photo shoot, a video ad, a talking
   avatar or a short film.
 
