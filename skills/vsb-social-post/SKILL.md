@@ -182,6 +182,8 @@ face or over the product.
   shows there.
 - **CLI:** `vsb design export "<design>" -f png -o feed.png`, or render a
   file with `vsb run tool/html-image --html "$(cat feed.html)" --width 1080 --height 1350`.
+- A render that fails with "The page did not load in 30 s" met a slow load
+  of the 2K photo. Render again: a failed render costs nothing.
 - Look at every PNG before you report it. Check that no word is cut at an
   edge, that the headline sits inside the safe area, and that the details
   read at one third size.
