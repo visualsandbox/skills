@@ -134,7 +134,7 @@ the root, and every file names the one server, `https://visualsandbox.com/mcp`.
 | Any agent with the open skills CLI | `npx skills add visualsandbox/skills` | `skills/<name>/SKILL.md` |
 | Cursor, Grok Bot | Add the marketplace `visualsandbox/skills` | `.cursor-plugin/` |
 | Hermes and other Agent Plugins hosts | Point the host at this repository | `plugin.json`, `mcp.json` |
-| OpenClaw | Install the plugin from ClawHub, or from this repository | `openclaw.plugin.json` |
+| OpenClaw | Install `visual-sandbox` from ClawHub, or from this repository. Each CLI release publishes it to ClawHub (`.github/workflows/clawhub.yml`) | `openclaw.plugin.json`, built by `scripts/build-openclaw-plugin.ts` |
 | Glama | The server listing reads it | `glama.json` |
 | ChatGPT and Codex | The OpenAI plugin directory | `openai/` (see its README) |
 

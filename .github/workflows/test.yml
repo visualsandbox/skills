@@ -27,3 +27,10 @@ jobs:
 
       - name: Check the OpenAI plugin package
         run: bun run openai:check
+
+      # Fails when openclaw.plugin.json and scripts/shipped-skills.ts disagree,
+      # here at the push rather than at the next ClawHub release.
+      - name: Build the OpenClaw package
+        run: |
+          bun run scripts/build-claude-plugin.ts
+          bun run scripts/build-openclaw-plugin.ts

@@ -1,0 +1,86 @@
+name: Publish to ClawHub
+
+# Each CLI release writes its version into package.json here, in the commit
+# "Sync the plugin version to the CLI's vX" from vsb-cli's auto-release.yml.
+# That push is the release of the plugin, so this job publishes
+# output/openclaw/ to ClawHub as `visual-sandbox` at that version. A push that
+# leaves the version alone finds it on ClawHub and stops.
+#
+# No stored token. ClawHub trusts this one workflow file of this repository
+# (a trusted publisher, set once with `clawhub package trusted-publisher set
+# visual-sandbox --repository visualsandbox/skills --workflow-filename
+# clawhub.yml`). Each run trades a GitHub OIDC token for a ClawHub token that
+# can publish only this package at this version.
+
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+# One at a time. A newer release waits, and an older one that is still
+# waiting is dropped: the newest version is the one that matters.
+concurrency:
+  group: clawhub
+  cancel-in-progress: false
+
+env:
+  CLAWHUB: npx -y clawhub@0.27.0
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.11"
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Is this version on ClawHub already
+        id: check
+        run: |
+          set -euo pipefail
+          VERSION=$(jq -r .version package.json)
+          STATE=$($CLAWHUB package publication visual-sandbox --version "$VERSION" --json | jq -r .state)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          case "$STATE" in
+            published|pending)
+              echo "visual-sandbox@$VERSION is already on ClawHub ($STATE). Nothing to publish."
+              echo "publish=false" >> "$GITHUB_OUTPUT" ;;
+            absent|failed)
+              echo "visual-sandbox@$VERSION is $STATE on ClawHub. Publishing it."
+              echo "publish=true" >> "$GITHUB_OUTPUT" ;;
+            *)
+              echo "::error::ClawHub gave the unknown state '$STATE' for visual-sandbox@$VERSION."
+              exit 1 ;;
+          esac
+
+      # Built here from the skills, not from the committed claude-plugin/:
+      # "Regen index.json" rebuilds that folder on this same push, in parallel.
+      - name: Build the package
+        if: steps.check.outputs.publish == 'true'
+        run: |
+          bun run scripts/build-claude-plugin.ts
+          bun run scripts/build-openclaw-plugin.ts
+
+      - name: Validate it
+        if: steps.check.outputs.publish == 'true'
+        run: $CLAWHUB package validate output/openclaw --out "$RUNNER_TEMP/plugin-inspector"
+
+      - name: Publish it
+        if: steps.check.outputs.publish == 'true'
+        run: |
+          set -euo pipefail
+          $CLAWHUB package publish output/openclaw \
+            --source-repo "$GITHUB_REPOSITORY" --source-commit "$GITHUB_SHA" --source-ref "$GITHUB_REF_NAME" \
+            --wait --json
+          $CLAWHUB package inspect visual-sandbox --version "${{ steps.check.outputs.version }}"
