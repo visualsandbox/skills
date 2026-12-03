@@ -25,11 +25,11 @@ you trust this table.
 
 | Slug | Input | Cost | Good for |
 |------|-------|------|----------|
-| `vector/quiver-arrow-2` | prompt, or prompt + images, or image only, or `svg` (+ prompt) | ~$0.07 an icon, ~$0.60 a dense illustration, ~$0.03 an edit or an animation | **The default.** Icons, glyphs, monoline marks, simple logos. The only family that edits and animates an SVG you already have. |
-| `vector/quiver-arrow-2-telos` | same as Arrow 2 | ~$0.10 an icon, ~$0.90 a dense illustration, ~$0.04 an edit or an animation | Arrow 2 plus a frontier reasoning model. A diagram whose logic must hold, an infographic from real figures, a mark that must obey a page of brand rules. Reads about eight times as much brief. |
-| `vector/quiver-arrow-1.1` | prompt, or prompt + reference images, or image only | $0.25 a generate, $0.19 a vectorize, flat | Only when a dense illustration must land on a known flat price. Cannot edit and cannot animate. |
-| `vector/recraft-v4.1-svg` | prompt only, plus `aspect_ratio` | ~$0.05 per SVG, flat | Recraft. A new SVG from a prompt at one low price, even for a dense illustration, with Recraft's composition and colour. **No reference images, and it cannot edit or animate.** About 20 seconds. Commercial use allowed. |
-| `vector/recraft-vectorize` | one raster image | ~$0.02 per SVG | Tracing any raster into editable paths. The second half of the illustration route. |
+| `vector/quiver-arrow-2` | prompt, or prompt + images, or image only, or `svg` (+ prompt) | By the drawing: an icon costs little, a dense illustration about 9× as much | **The default.** Icons, glyphs, monoline marks, simple logos. The only family that edits and animates an SVG you already have. |
+| `vector/quiver-arrow-2-telos` | same as Arrow 2 | About 1.5× Arrow 2 | Arrow 2 plus a frontier reasoning model. A diagram whose logic must hold, an infographic from real figures, a mark that must obey a page of brand rules. Reads about eight times as much brief. |
+| `vector/quiver-arrow-1.1` | prompt, or prompt + reference images, or image only | One flat price a run | Only when a dense illustration must land on a known flat price. Cannot edit and cannot animate. |
+| `vector/recraft-v4.1-svg` | prompt only, plus `aspect_ratio` | One low flat price an SVG | Recraft. A new SVG from a prompt at one low price, even for a dense illustration, with Recraft's composition and colour. **No reference images, and it cannot edit or animate.** About 20 seconds. Commercial use allowed. |
+| `vector/recraft-vectorize` | one raster image | A low price an SVG | Tracing any raster into editable paths. The second half of the illustration route. |
 
 **The Arrow 2 family is token-billed**, so the price moves with how much
 drawing the model does. `vsb pricing` shows a ceiling, and the user is
@@ -203,7 +203,7 @@ grep -o 'fill="[^"]*"' /tmp/vsb-vector/*.svg | sort -u | wc -l
 ```
 
 If the count is over the target, or the SVG is bloated with near-duplicate
-tints, posterize the raster and trace again. The retrace costs one cent.
+tints, posterize the raster and trace again. The retrace costs very little.
 
 ```bash
 magick /tmp/vsb-vector/raster.png -colors 5 +dither /tmp/vsb-vector/raster-5.png

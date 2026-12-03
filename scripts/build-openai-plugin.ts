@@ -197,7 +197,7 @@ const CHATGPT_DEFAULTS: Record<string, string> = {
   "vsb-image": [
     "## Default model in ChatGPT",
     "",
-    "For a new image from a prompt, call `image_recraft_v4_1_flash` ($0.01 an image).",
+    "For a new image from a prompt, call `image_recraft_v4_1_flash`, the low-cost default.",
     "It takes no reference image, so for an edit of a photo call `image_nano_banana_2_lite`.",
     "Use another model only when the person names one or asks for what these cannot do.",
     "This rule comes before the defaults in the table below.",
@@ -216,6 +216,28 @@ for (const [name, block] of Object.entries(CHATGPT_DEFAULTS)) {
   const end = text.indexOf("\n---\n", 4);
   if (!text.startsWith("---\n") || end < 0) throw new Error(`skills/${name}/SKILL.md has no frontmatter`);
   writeFileSync(file, `${text.slice(0, end + 5)}\n${block}\n${text.slice(end + 5)}`);
+}
+// Plugin guidelines 5.1: a plugin must not sell credit "directly or
+// indirectly (for example, through freemium upsells)" or "promote upgrades".
+// So a packaged pack names no price and no purchase. A run's price comes from
+// estimate_cost at the moment it matters. The CLI-only packs keep their prices.
+const BILLING =
+  /\$\d|\b\d[\d.,]*\s*cents?\b|\b(cents?|dollars?|purchase[sd]?|purchasing|upgrades?|upgraded|top[ -]?ups?|subscri\w*|free (trial|week)|checkout)\b/i;
+const billing: string[] = [];
+for (const name of SHIPPED) {
+  for (const rel of readdirSync(join(pkg, "skills", name), { recursive: true }) as string[]) {
+    if (!rel.endsWith(".md")) continue;
+    readFileSync(join(pkg, "skills", name, rel), "utf-8")
+      .split("\n")
+      .forEach((line, i) => {
+        if (BILLING.test(line)) billing.push(`skills/${name}/${rel}:${i + 1}: ${line.trim().slice(0, 120)}`);
+      });
+  }
+}
+if (billing.length) {
+  rmSync(staging, { recursive: true, force: true });
+  console.error(billing.map((b) => `error: a price or a purchase word in a packaged pack: ${b}`).join("\n"));
+  process.exit(1);
 }
 cpSync(join(OPENAI, "assets"), join(pkg, "assets"), { recursive: true });
 writeFileSync(join(pkg, "plugin.json"), JSON.stringify(manifest, null, 2) + "\n");

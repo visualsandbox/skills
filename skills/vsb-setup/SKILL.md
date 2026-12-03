@@ -37,9 +37,10 @@ A new account from ChatGPT starts with a small credit. It covers this whole
 setup: the keyframe, the first video and the voices. Keep the setup on the
 models below, so the credit is enough.
 
-When `balance_usd` is zero, say that runs are charged to the account and that
-credit is added on visualsandbox.com. Do not quote a price for credit, and do
-not offer to buy it.
+When `balance_usd` is zero, say that runs use the credit on the account, and
+share the `credit_info_url` that `get_balance` returns: a page that explains
+how credit works. Name no price for credit, and do not sell or recommend
+anything.
 
 ## 2. Ask what to make first
 
@@ -84,14 +85,14 @@ video before they agree.
    more than once. Call `estimate_cost` and say the price.
 2. Run it with the approved keyframe as the first frame, 5 seconds, at the
    keyframe's shape. Read [`vsb-video`](../vsb-video/SKILL.md) for the model.
-3. In Review mode a run of 10 cents or more waits for the person's press of
+3. In Review mode a run above the Review mode line waits for the person's press of
    Generate: show the card, or give the review link. Never press for them.
 
-The top video models, such as Seedance 2.5, Veo 3.1 and Kling 3.0 Omni, open
-with the first purchase. When the person asks for one before that, or a run
-is refused with `model_locked`, say so in one friendly line and offer
-P-Video 2. Run it only after a yes. Do not price, start or recommend a
-purchase.
+The top video models, such as Seedance 2.5, Veo 3.1 and Kling 3.0 Omni, are
+not on every account yet. When a run is refused with `model_locked`, say in
+one friendly line that the model is not available on the account yet, and
+offer P-Video 2. Run it only after a yes. Do not sell or recommend
+anything.
 
 ## 6. Three voices, while the video renders
 
@@ -99,7 +100,7 @@ Ask whether the work needs a voice. When it does:
 
 1. Run `audio_elevenlabs_voice_design` with a description of the voice,
    `auditions: 3`, and a sample line of 100 to 400 characters in the
-   person's own words. That costs a few cents.
+   person's own words. That costs little.
 2. In ChatGPT, call `voice_studio` with the job id. The person hears the
    three takes and saves one to a character. Elsewhere, give the share link
    and ask which take they like.

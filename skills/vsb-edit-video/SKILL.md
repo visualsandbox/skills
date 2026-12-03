@@ -23,7 +23,7 @@ Use the MCP tools only.
 |----|------|-------|-------|
 | Join clips and pictures, with a cut or a fade | `join_clips` | `tool/video-join` | Free |
 | Add a voiceover, music or effects | `add_audio` | `tool/video-add-audio` | Free |
-| Burn captions from the speech | `add_captions` | `tool/video-captions` | 5 cents |
+| Burn captions from the speech | `add_captions` | `tool/video-captions` | A small flat price |
 | Trim, reframe to another shape, change speed | `trim_video` | `tool/video-trim` | Free |
 | Take the first, the last or one frame as a picture | `extract_frame` | `tool/video-frame` | Free |
 | Place a logo or a picture on the video | `add_logo` | `tool/video-overlay` | Free |
@@ -55,7 +55,7 @@ Captions take a video of up to 10 minutes.
    (two or three comic-book words that pop in), `classic` (words appear one
    by one), `box` (sentences on a dark box) or `plain`. In ChatGPT the card
    offers the other looks under the captioned video; a press runs the
-   captions again for 5 cents.
+   captions again at the same small price.
 6. Call `show_media` with the job id of each step, or of the last step.
 
 Captions read the speech of the video, so run them after the voiceover is
@@ -78,5 +78,5 @@ fit a length.
 ## Before you run
 
 - Say what each step does and which job it uses, in one line each.
-- Captions cost 5 cents. Say so before the run.
+- Captions cost a small flat price. Say so before the run.
 - A failed step costs nothing. Read the error, fix the input, run again.

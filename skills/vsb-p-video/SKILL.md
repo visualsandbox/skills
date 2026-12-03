@@ -64,23 +64,24 @@ Draft (cheap, fast — for iteration) or standard (final-quality render)?
 
 | Mode | `--draft` | 720p | 1080p | When to pick |
 |------|-----------|------|-------|--------------|
-| **Draft**    | `true`  | $0.00625/s | $0.0125/s | Trying out a prompt. Exploring 5–10 variations. Storyboards. Anything you'd re-run. |
-| **Standard** | `false` | $0.025/s   | $0.05/s   | Locking the final shot. Delivering to client. The shot you'll post. |
+| **Draft**    | `true`  | 1× | 2× | Trying out a prompt. Exploring 5–10 variations. Storyboards. Anything you'd re-run. |
+| **Standard** | `false` | 4× | 8× | Locking the final shot. Delivering to client. The shot you'll post. |
 
-A 5s 720p draft ≈ $0.03. The same shot at standard = $0.125 (4×). Use draft
+The same shot at standard costs 4× the draft. Use draft
 to land the prompt + composition, then run **the exact same args with
 `--draft false`** once to lock the final.
 
 ## Pricing reference
 
-What you pay (verify live with `vsb pricing video/p-video --json`):
+The rate a second, against a 720p draft (read the live figure with
+`estimate_cost`, or `vsb pricing video/p-video --json`):
 
-| Resolution | Mode | $/s |
+| Resolution | Mode | Rate |
 |------------|------|-----|
-| 720p  | draft on  | $0.00625 |
-| 720p  | draft off | $0.025   |
-| 1080p | draft on  | $0.0125  |
-| 1080p | draft off | $0.05    |
+| 720p  | draft on  | 1× |
+| 720p  | draft off | 4× |
+| 1080p | draft on  | 2× |
+| 1080p | draft off | 8× |
 
 Per-second billing. `--duration` is integer 1–10 (default 5).
 
@@ -113,7 +114,7 @@ Other knobs:
 
 ## Why pick p-video over seedance / veo / kling
 
-- **Cheapest path to a watchable video** — draft 720p at $0.005/s is ~16×
+- **Cheapest path to a watchable video** — a 720p draft is ~16×
   cheaper than veo-3.1, ~5× cheaper than seedance-2.
 - **Looser content moderation than ByteDance** — observed in practice:
   prompts / images that trip Seedance's safety filter (anything human-subject
