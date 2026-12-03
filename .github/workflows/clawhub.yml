@@ -95,8 +95,31 @@ jobs:
         run: |
           set -euo pipefail
           # The full ref, such as refs/heads/main: ClawHub compares it with the
-          # `ref` claim of the OIDC token.
+          # `ref` claim of the OIDC token. No --wait: in clawhub 0.27.0 it asks
+          # for a second publish token, and ClawHub mints one per run only.
           $CLAWHUB package publish output/openclaw \
             --source-repo "$GITHUB_REPOSITORY" --source-commit "$GITHUB_SHA" --source-ref "$GITHUB_REF" \
-            --wait --json
-          $CLAWHUB package inspect visual-sandbox --version "${{ steps.check.outputs.version }}"
+            --json
+
+      - name: Wait for the security checks
+        if: steps.check.outputs.publish == 'true'
+        timeout-minutes: 40
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          set -euo pipefail
+          while true; do
+            STATE=$($CLAWHUB package publication visual-sandbox --version "$VERSION" --json | jq -r .state)
+            case "$STATE" in
+              published)
+                $CLAWHUB package inspect visual-sandbox --version "$VERSION"
+                exit 0 ;;
+              pending)
+                echo "visual-sandbox@$VERSION: checks still run."
+                sleep 30 ;;
+              *)
+                echo "::error::visual-sandbox@$VERSION is $STATE on ClawHub."
+                $CLAWHUB package publication visual-sandbox --version "$VERSION" --json
+                exit 1 ;;
+            esac
+          done
