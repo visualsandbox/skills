@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "bundle": "a4ddb28f1dd462a0adb717def9d109bd5ad63d0c28ff523d64a0a3501155c6dc",
+  "bundle": "d2e0e7c73efdac7190b5fc70f49d6e21cb1cfb5454283e61288192d410ef6825",
   "skills": [
     {
       "name": "vsb",
@@ -13,8 +13,8 @@
         },
         {
           "path": "references/mcp.md",
-          "sha256": "7a2a0c2d86b5274b67727f68cf979d95ef88d3771ca30e6d6f6064992f538c5a",
-          "bytes": 10890
+          "sha256": "d9363cfa6de9eca5caa4d0dd389f291ea3491df8d770fda83b078e49200d3326",
+          "bytes": 11047
         },
         {
           "path": "SKILL.md",
@@ -365,8 +365,8 @@
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "e4c3f6db1d7bb8e6e62237a31e2cb65d7bfd047b93b020d5cd624018cc8f83b8",
-          "bytes": 3496
+          "sha256": "c84ca1eaa52c6c4066f4574d3e32cf4069ffba1dc770cdb95924c3713b0942c6",
+          "bytes": 3443
         }
       ]
     },
@@ -459,8 +459,8 @@
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "b4cf1adf100966f12dc672d727a00f42ca8342958574e18e99b38191fbeae382",
-          "bytes": 4433
+          "sha256": "0918be85baffbb9e1964f14180bc894387b6c7224d4e20762c4e02bef29892f5",
+          "bytes": 4510
         }
       ]
     }
