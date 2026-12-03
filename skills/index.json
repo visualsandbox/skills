@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "bundle": "8c07bf862c970138ad881d67fbf9187fc1d2c1546ae2d35068663dea6ee49e67",
+  "bundle": "9ce08ab61afb3e546f46ef4332dc8b88dc665958b4c80912ea5934a05de0b5d4",
   "skills": [
     {
       "name": "vsb",
@@ -13,8 +13,8 @@
         },
         {
           "path": "references/mcp.md",
-          "sha256": "d9363cfa6de9eca5caa4d0dd389f291ea3491df8d770fda83b078e49200d3326",
-          "bytes": 11047
+          "sha256": "e86405dc061e91d1a644a64ceda33cf24521658973ede38fae08ba237267902e",
+          "bytes": 11102
         },
         {
           "path": "SKILL.md",
