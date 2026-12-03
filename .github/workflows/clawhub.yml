@@ -10,7 +10,8 @@ name: Publish to ClawHub
 # (a trusted publisher, set once with `clawhub package trusted-publisher set
 # visual-sandbox --repository visualsandbox/skills --workflow-filename
 # clawhub.yml`). Each run trades a GitHub OIDC token for a ClawHub token that
-# can publish only this package at this version.
+# can publish only this package at this version. ClawHub gives that token to
+# a workflow_dispatch run only, so a push starts a dispatch run of this file.
 
 on:
   push:
@@ -18,9 +19,7 @@ on:
     paths: [package.json]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  id-token: write
+permissions: {}
 
 # One at a time. A newer release waits, and an older one that is still
 # waiting is dropped: the newest version is the one that matters.
@@ -32,8 +31,23 @@ env:
   CLAWHUB: npx -y clawhub@0.27.0
 
 jobs:
-  publish:
+  dispatch:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Start the publish run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run clawhub.yml --ref main -R "$GITHUB_REPOSITORY"
+
+  publish:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v5
 
@@ -80,7 +94,9 @@ jobs:
         if: steps.check.outputs.publish == 'true'
         run: |
           set -euo pipefail
+          # The full ref, such as refs/heads/main: ClawHub compares it with the
+          # `ref` claim of the OIDC token.
           $CLAWHUB package publish output/openclaw \
-            --source-repo "$GITHUB_REPOSITORY" --source-commit "$GITHUB_SHA" --source-ref "$GITHUB_REF_NAME" \
+            --source-repo "$GITHUB_REPOSITORY" --source-commit "$GITHUB_SHA" --source-ref "$GITHUB_REF" \
             --wait --json
           $CLAWHUB package inspect visual-sandbox --version "${{ steps.check.outputs.version }}"
