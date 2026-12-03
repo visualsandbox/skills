@@ -82,6 +82,7 @@ Verify the live catalog with `vsb models --modality image --json | jq '.models[]
 | Put real clothing on a real person | `image/p-image-try-on` | Pruna AI. Person photo plus up to 6 garment photos; face, pose, body and background carry through untouched, and a whole outfit layers in one pass. `garment_images` is a list even for one item. Shows the look, never the fit. Footwear is the weakest category; eyewear, handheld items, gloves and stacked jewelry are unsupported. Billed per run PLUS per input megapixel, so resize inputs before sending. |
 | Background removal | `image-enhance/pixelcut-remove-background` | Pixelcut. The default remover, and free. Transparent PNG at the full input size in about 3s. Clean edges with no halo of the old background colour, keeps fine hair strands, keeps clear parts such as a plastic lid or the plate under a dish, and leaves no stray specks on product shots. Category is `image-enhance`, not `image`. |
 | Background removal, second try | `image-enhance/recraft-remove-background` | Recraft. Also free. Use it only when the Pixelcut cutout misses on a hard image; its edges keep a faint halo of the old background colour. |
+| Background removal, keep only the thing named | `image-enhance/sam-3-1-remove-background` | Meta SAM 3.1. Also free. Use it when the person names what to keep, or the subject is a small part of a busy scene (Pixelcut guesses the subject and can keep almost nothing there). Pass `--prompt` with one short noun phrase of what to KEEP ("lighthouse", "red car"); two nouns in one prompt find nothing, so run once per thing. Keeps every copy of a match (all four wheels of a truck). No match fails the run. Hard edges with no partial alpha, so use Pixelcut for hair and fur. |
 | Upscale, portraits and print | `image-enhance/upscale` | Topaz. Same — `image-enhance` category. Tuned for photographic realism, with five named enhance models and a face refinement step. One flat rate per image whatever the size. |
 | Cheap, fast upscale at volume | `image-enhance/p-image-upscale` | Pruna AI. About a second a run. `upscale_mode: target` names the output in megapixels; `factor` multiplies each side (2/4/6/8). `enhance_details` and `enhance_realism` both default off; Realism is for AI-generated sources. Charged by the size of the result, so it is cheapest on small outputs. Pick `image-enhance/upscale` (Topaz) for portraits and print. |
 | SVG, vector, logo, icon, cut file | see [`vsb-vector`](../vsb-vector/SKILL.md) | Not an image model job. Quiver for icons; `vector/recraft-v4.1-svg` for a new SVG from a prompt at a flat price; a flat PNG from this page traced by `vector/recraft-vectorize` for detailed art. |
@@ -311,9 +312,22 @@ vsb run image-enhance/pixelcut-remove-background \
 If the cutout misses on a hard image, run the same command with
 `image-enhance/recraft-remove-background`, the fallback.
 
-Note the category is `image-enhance`, not `image`, and both removers
-+ `upscale` take a single string field (currently `image`) — different from
-Nano Banana's array. Always run `vsb schema image-enhance/<slug> --json` first
+When the person names what to keep, or the subject is small in a busy scene,
+use SAM 3.1 and name the thing to keep in `--prompt`:
+
+```bash
+vsb run image-enhance/sam-3-1-remove-background \
+  --image "$URL" \
+  --prompt "lighthouse" \
+  --download "./out/lighthouse.png" \
+  --json
+```
+
+One short noun phrase per run. To keep two different things, run it twice.
+
+Note the category is `image-enhance`, not `image`, and every remover
++ `upscale` takes a single string field (currently `image`) — different from
+Nano Banana's array. SAM 3.1 also needs `prompt`. Always run `vsb schema image-enhance/<slug> --json` first
 to confirm field names; the CLI rejects unknown flags with a "Did you mean…?"
 hint before submitting.
 
