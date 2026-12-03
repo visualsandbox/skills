@@ -62,7 +62,6 @@ the reader.
 | `vsb skills list` | `list_skills` |
 | `vsb skills install <name>` | `get_skill` |
 | `vsb run tool/video-reels` | `cut_and_reframe_video` |
-| `vsb run tool/video-download` | `download_video` |
 | `vsb run tool/transcribe-link` | `transcribe_link` |
 | `vsb run tool/html-video` | `render_html_video` |
 | `vsb run tool/html-image` | `render_html_image` |

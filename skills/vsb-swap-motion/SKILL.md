@@ -33,8 +33,9 @@ the first run; the field names below are the ones to look for.
 2. **The rights to the source.** The source video must be the person's own,
    or one they have the right to use.
 3. **Get the files.** A file attached in the chat goes to `upload_media` as
-   `file`. A public video page goes to `download_video`. Use the URLs they
-   return.
+   `file`. For a public video page, ask the person to attach the file,
+   or, with a terminal, run `vsb download <link>` and upload it. Use the URLs
+   they return.
 4. **Check the price.** P-Video Replace and Animate reserve 30 seconds of
    output and refund the rest; Motion Control reserves its longest length.
    Call `estimate_cost`, and say the price.

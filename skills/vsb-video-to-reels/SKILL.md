@@ -21,10 +21,10 @@ given. Use the MCP tools only.
 
 ## 1. Get the video
 
-- **A public page** (YouTube, TikTok, Instagram, X): keep the link for step 2,
-  and call `download_video` with it for step 4. A site can refuse the server;
-  then ask the person to attach the file. Use only video the person has the
-  right to use.
+- **A public page** (YouTube, TikTok, Instagram, Facebook, X, LinkedIn): keep
+  the link for step 2. Step 4 needs the file itself: ask the person to attach
+  it, or, with a terminal, run `vsb download <link>` and upload the file. Use
+  only video the person has the right to use.
 - **A file in the chat** goes to `upload_media` as `file`. Use the `url` it
   returns.
 
@@ -32,11 +32,10 @@ The source can be up to 2 hours long.
 
 ## 2. Transcribe it
 
-- **A public page:** call `transcribe_link` with the link. A page with
-  captions, such as most YouTube videos, costs nothing. A page without
-  captions ends the run with no charge. Then say that Scribe charges for the
-  real length, and on a yes call `transcribe_link` again with
-  `use_captions: false`.
+- **A public page:** call `transcribe_link` with the link. YouTube and TikTok
+  cost 2 cents a video. Instagram, Facebook, X and LinkedIn cost 3 cents a
+  started minute. A video without captions ends the run with no charge: then
+  get the file as step 1 says, and run `audio/scribe` on it.
 - **A file:** run `audio/scribe` with the file URL. Call `estimate_cost` with
   the length first, and say the price.
 
