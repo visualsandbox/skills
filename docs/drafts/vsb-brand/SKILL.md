@@ -78,7 +78,12 @@ until the person agrees to it.
 2. **Read what the person has.** A folder, a PDF brand book, a website, or
    files attached in the chat. Read every page of a PDF yourself. For a
    website, call `extract_theme`.
-3. **File the files.** Keep each file name. Lowercase is fine.
+3. **File the files.** Copy every folder that the brand has, also the
+   ones that are not in the table above. A note that names a folder which
+   is not in the home sends the person to nothing. Keep each file name.
+   Lowercase is fine. The tree is one level deep: put the files of a
+   folder inside a folder into the top folder, and put the name of the
+   inner folder before a file name only when two files have one name.
    - CLI: `vsb sandbox push logo/*.svg --folder logo --sandbox-uuid <uuid>`.
      Do the same for each folder. A `.md` file becomes a note.
    - MCP: `upload_media` with the file, `sandbox_uuid`, `folder` and `name`.
