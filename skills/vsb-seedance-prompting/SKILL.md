@@ -3,7 +3,7 @@ name: vsb-seedance-prompting
 description: >
   Canonical prompt-craft skill for the ByteDance Seedance family in Visual
   Sandbox (`video/seedance-2.5`, `video/seedance-2`, `video/seedance-2-fast`,
-  `video/seedance-2.0-mini`). Read before writing any `vsb run video/seedance-*`
+  `video/seedance-2.0-mini`). Read before writing any `visual run video/seedance-*`
   prompt: text-to-video, reference-to-video, first and last frame, keyframes,
   storyboard, blockout, video edit, audio edit, or video extension. Built from
   the official Seedance 2.5 and 2.0 prompt guides. Covers the prompt shape
@@ -217,7 +217,7 @@ The rules that matter most:
 
 ## Pre-flight checklist
 
-Before `vsb run video/seedance-*`:
+Before `visual run video/seedance-*`:
 
 1. Every attached asset has one binding line with take and ignore?
 2. Summary sentence names subject, place, event, style, camera?

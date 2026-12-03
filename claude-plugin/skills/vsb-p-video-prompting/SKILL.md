@@ -3,7 +3,7 @@ name: vsb-p-video-prompting
 description: >
   Canonical prompt-craft skill for Pruna AI's P-Video family in Visual
   Sandbox: `video/p-video`, `video/p-video-2` and `video/p-video-2-pro`. Read
-  before writing any `vsb run video/p-video*` prompt — text-to-video,
+  before writing any `visual run video/p-video*` prompt — text-to-video,
   image-to-video, or audio-conditioned. Covers the official
   Pruna slot formula (Subject / Action / Scene / Camera / Lighting / Style /
   Audio), the image-to-video narration pattern for talking avatars, the
@@ -158,7 +158,7 @@ Standard costs 4× a draft. Affording 10–15 draft variations costs less than t
 
 ## Pre-flight checklist
 
-Before `vsb run video/p-video`:
+Before `visual run video/p-video`:
 
 1. Subject, action, scene all named? (Required three.)
 2. Action uses a dynamic verb, not passive voice?

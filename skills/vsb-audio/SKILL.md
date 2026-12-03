@@ -5,28 +5,28 @@ description: >
   Generate sound effects, full music tracks, spoken voiceovers and new
   voices designed from a description via Visual Sandbox. Trigger when the
   user wants short SFX, ambient audio, background music, a soundtrack, a
-  voiceover, narration, text to speech or a custom voice via the vsb CLI. SFX and speech runs are quick; music scales
-  with track length. Submit with `--async` then poll with `vsb status`
+  voiceover, narration, text to speech or a custom voice via the visual CLI. SFX and speech runs are quick; music scales
+  with track length. Submit with `--async` then poll with `visual status`
   for anything long.
 license: Proprietary. See LICENSE for the terms.
 ---
 
-# Audio generation with vsb
+# Audio generation with visual
 
 > **On the MCP surface?** If the `visual-sandbox` MCP tools are in your
 > tool list, use `generate` and `get_job` instead of the shell commands
 > below. The model choice and the prompt craft on this page still apply.
-> See [`vsb` → Two ways to run](../vsb/SKILL.md#two-ways-to-run-mcp-tools-or-the-cli).
+> See [`visual` → Two ways to run](../vsb/SKILL.md#two-ways-to-run-mcp-tools-or-the-cli).
 
 Four jobs: sound effects, music, speech and voice design. Short SFX finishes in
 5–30 seconds and a few hundred characters of speech in a few seconds
-(sync is fine); music can take longer, so prefer `--async` + `vsb status`
+(sync is fine); music can take longer, so prefer `--async` + `visual status`
 for tracks over ~60s.
 
 Start every run in a **background shell** (Claude Code: `run_in_background:
 true`) so the turn stays free, and put the wait loop there too — the shell's
-exit is the "done" signal. `vsb status` never waits on its own. Rules in
-[`vsb` → Background generations](../vsb/SKILL.md#background-generations-keep-the-conversation-free).
+exit is the "done" signal. `visual status` never waits on its own. Rules in
+[`visual` → Background generations](../vsb/SKILL.md#background-generations-keep-the-conversation-free).
 
 ## What's live
 
@@ -43,13 +43,13 @@ exit is the "done" signal. `vsb status` never waits on its own. Rules in
 | Re-sing a song you already have in a new style | `audio/minimax-music-cover` | MiniMax. The only model that takes a recording as input. Anchors on the melody and swaps the voice, instruments and arrangement, with optional replacement lyrics. The source needs audible singing, and the melody can still drift, so listen before you use it. |
 | Speech-to-text | `audio/scribe` | Transcription, not generation — see [`vsb-subtitles`](../vsb-subtitles/SKILL.md). |
 
-(Verify the live catalog with `vsb models --modality audio --json` before
+(Verify the live catalog with `visual models --modality audio --json` before
 trusting this list.)
 
 ## ElevenLabs Sound FX
 
 ```bash
-vsb run audio/elevenlabs-sound-fx \
+visual run audio/elevenlabs-sound-fx \
   --prompt "footsteps on wet pavement at night, slow walk, distant traffic" \
   --duration_seconds 10 --json
 ```
@@ -71,7 +71,7 @@ Descriptive, sensory, concrete:
 ## ElevenLabs Text to Speech
 
 ```bash
-vsb run audio/elevenlabs-tts \
+visual run audio/elevenlabs-tts \
   --prompt "[excited] We did it! [laughs] Okay... now the hard part." \
   --voice george --mode v4 --json
 ```
@@ -81,7 +81,7 @@ vsb run audio/elevenlabs-tts \
 - `--voice` takes one of 21 stock keys: `adam`, `alice`, `bella`, `bill`,
   `brian`, `callum`, `charlie`, `chris`, `daniel`, `eric`, `george`,
   `harry`, `jessica`, `laura`, `liam`, `lily`, `matilda`, `river`,
-  `roger`, `sarah`, `will`. `vsb schema audio/elevenlabs-tts --json`
+  `roger`, `sarah`, `will`. `visual schema audio/elevenlabs-tts --json`
   lists them.
 - Audio tags (`[whispers]`, `[laughs]`, `[sighs]`, `[excited]`) work in
   `v4` and `v3` only. Put the tag where it should happen. Remove the tags before
@@ -108,14 +108,14 @@ character, a brand voice. Design once, then speak every script with it.
 
 ```bash
 # 1. Design. One sample comes back in result.urls.
-vsb run audio/elevenlabs-voice-design \
+visual run audio/elevenlabs-voice-design \
   --prompt "Native British English. Female, in her 40s. Studio quality. Persona: calm documentary narrator. Emotion: warm, measured, curious. Low, smooth timbre with an unhurried pace." \
   --json | jq -r '.result.urls[0]'
 
 # 2. Give the user the share page, https://visualsandbox.com/share/<job_id>/,
 #    to hear it. Not right? Run step 1 again, or change the description.
 # 3. Speak with it. Pass the sample URL itself, not a downloaded copy.
-vsb run audio/elevenlabs-tts --prompt "<script>" \
+visual run audio/elevenlabs-tts --prompt "<script>" \
   --designed_voice "<sample url>" --mode v3 --json
 ```
 
@@ -146,14 +146,14 @@ vsb run audio/elevenlabs-tts --prompt "<script>" \
 
 ### Your voices
 
-`vsb voices` lists every voice the user designed, newest first, with its id,
+`visual voices` lists every voice the user designed, newest first, with its id,
 its name and its sample URL. Name one once, then speak with it by name, with
 no sample URL to keep:
 
 ```bash
-vsb voices                                  # list (MCP: list_voices)
-vsb voices rename <id> narrator             # name it; "" clears the name
-vsb run audio/elevenlabs-tts --my_voice narrator --prompt "<script>" --json
+visual voices                                  # list (MCP: list_voices)
+visual voices rename <id> narrator             # name it; "" clears the name
+visual run audio/elevenlabs-tts --my_voice narrator --prompt "<script>" --json
 ```
 
 - `--my_voice` takes a name (any case) or an id, and wins over
@@ -168,11 +168,11 @@ a voice clone or a transcript, or on a clip's sound before you put it back
 with `add_audio`.
 
 ```bash
-vsb run audio/elevenlabs-voice-isolator --audio "<url of the recording or the video>" --json
+visual run audio/elevenlabs-voice-isolator --audio "<url of the recording or the video>" --json
 ```
 
 Up to 5 minutes; a video gives its sound. Billed by the length of the
-recording. `vsb pricing audio/elevenlabs-voice-isolator --json` gives the rate.
+recording. `visual pricing audio/elevenlabs-voice-isolator --json` gives the rate.
 
 ## ElevenLabs Voice Changer
 
@@ -182,10 +182,10 @@ again in its own voice. Change the voice back, then put the sound on the clip.
 
 ```bash
 # 1. A video is fine: the run takes its sound.
-NEW=$(vsb run audio/elevenlabs-voice-changer --audio "<clip url>" \
+NEW=$(visual run audio/elevenlabs-voice-changer --audio "<clip url>" \
   --my_voice narrator --json | jq -r '.result.urls[0]')
 # 2. Replace the clip's own sound with the new voice.
-vsb run tool/video-add-audio --video "<clip url>" --audio "$NEW" --mode replace --json
+visual run tool/video-add-audio --video "<clip url>" --audio "$NEW" --mode replace --json
 ```
 
 - The output is as long as the input, so the lip sync of a clip holds.
@@ -198,7 +198,7 @@ vsb run tool/video-add-audio --video "<clip url>" --audio "$NEW" --mode replace 
 ## Eleven Music
 
 ```bash
-vsb run audio/eleven-music \
+visual run audio/eleven-music \
   --prompt "Minimal modern electronic promo track. Warm analog synth pads, soft four-on-the-floor kick, sparse bell melody. Clean, premium, optimistic. 100 BPM." \
   --duration_seconds 30 --instrumental true --json
 ```
@@ -228,7 +228,7 @@ square brackets are optional and honoured: `[Verse 1]`, `[Chorus]`,
 `[Bridge]`. Inline directions in curly braces are not sung: `{guitar solo}`.
 
 ```bash
-vsb run audio/eleven-music \
+visual run audio/eleven-music \
   --prompt "Upbeat acoustic pop, female vocals, bright and simple, 120 BPM." \
   --duration_seconds 60 \
   --lyrics "$(cat lyrics.txt)" --json
@@ -261,13 +261,13 @@ One click and we show you how
 ### Async + poll (tracks over ~60s)
 
 ```bash
-JOB=$(vsb run audio/eleven-music --prompt "..." --duration_seconds 120 \
+JOB=$(visual run audio/eleven-music --prompt "..." --duration_seconds 120 \
   --instrumental true --async --json | jq -r '.job_id')
-vsb status "$JOB" --json | jq -r '.status'   # non-blocking peek
+visual status "$JOB" --json | jq -r '.status'   # non-blocking peek
 
 # Wait — run this in a BACKGROUND shell; it notifies on completion.
-until vsb status "$JOB" --json 2>&1 | jq -e '.status | IN("completed","failed","cancelled","error")' > /dev/null; do sleep 10; done
-vsb status "$JOB" --result --download "./out/{request_id}.mp3" --json > "/tmp/vsb-$JOB.json"
+until visual status "$JOB" --json 2>&1 | jq -e '.status | IN("completed","failed","cancelled","error")' > /dev/null; do sleep 10; done
+visual status "$JOB" --result --download "./out/{request_id}.mp3" --json > "/tmp/vsb-$JOB.json"
 ```
 
 Play the finished track for the user with `open <file>` (the default player).
@@ -275,15 +275,15 @@ Play the finished track for the user with `open <file>` (the default player).
 `--download` only if the user opted into local saves — otherwise fetch with
 `--result --json` alone and hand back the share page
 `https://visualsandbox.com/share/<job_id>/`, never a raw CDN URL
-([vsb critical rule 5](../vsb/SKILL.md#critical-rules-read-first)).
+([visual critical rule 5](../vsb/SKILL.md#critical-rules-read-first)).
 
 ## Cost estimation
 
 ```bash
-vsb pricing audio/elevenlabs-sound-fx --json   # per clip
-vsb pricing audio/eleven-music --json          # per minute of music
-vsb pricing audio/elevenlabs-tts --json        # per 1,000 characters of text
-vsb pricing audio/elevenlabs-voice-design --json  # per 1,000 characters of the sample line
+visual pricing audio/elevenlabs-sound-fx --json   # per clip
+visual pricing audio/eleven-music --json          # per minute of music
+visual pricing audio/elevenlabs-tts --json        # per 1,000 characters of text
+visual pricing audio/elevenlabs-voice-design --json  # per 1,000 characters of the sample line
 ```
 
 Speech is billed per character of text, spaces and audio tags included.
@@ -295,7 +295,7 @@ little, and a 5-minute song costs ten times as much.
 ## Common gotchas
 
 - **Field is `prompt`** on every generation model. For speech it is the
-  text to read. Run `vsb schema audio/<slug> --json` to confirm before
+  text to read. Run `visual schema audio/<slug> --json` to confirm before
   guessing flags.
 - **Lyrics go in `--lyrics`, not in the prompt.** Words inside the prompt
   are treated as style hints and may be paraphrased; `--lyrics` is sung

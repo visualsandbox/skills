@@ -2,7 +2,7 @@
 name: vsb-image-iteration
 description: >
   Change an image more than once without it falling apart. Read this before the
-  SECOND `vsb run` on the same picture — before chaining a sandbox node's
+  SECOND `visual run` on the same picture — before chaining a sandbox node's
   `output_url` into the next run's `image_input`, before "now make the shirt
   blue too", and before any loop that feeds an output back in as an input.
   Covers generation loss (why every image model degrades on repeated edits), the
@@ -31,7 +31,7 @@ through the API, not only in a chat interface. It cannot be prompted away.
 **What it looks like:** grain and noise creep in, edges go soft, colors drift,
 JPEG blocks and banding appear, faces slowly stop being the same face.
 
-> **The trap in this CLI.** `vsb` critical rule 10
+> **The trap in this CLI.** `visual` critical rule 10
 > tells you to pass a selected node's `output_url` into the next run's
 > `image_input`. That is correct for the FIRST edit. Do it twice in a row and
 > you have built the photocopy loop. Read the decision table below before the
@@ -61,18 +61,18 @@ sentence to the master prompt, then run again from the original source.
 
 ```bash
 # Turn 1 — establish the original. Note the job_id it returns.
-vsb run image/nano-banana-2 --json --no-sandbox \
+visual run image/nano-banana-2 --json --no-sandbox \
   --output_format png --resolution 2K \
   --prompt "A man in a grey suit stands in a bright office."
 
 # Turn 2 — the user wants a green tie. Re-run the SAME inputs with one
 # sentence added. No reference image, so the picture is drawn fresh.
-vsb run image/nano-banana-2 --json \
+visual run image/nano-banana-2 --json \
   --from-job <job_id_from_turn_1> \
   --prompt-add "He wears a dark green tie."
 
 # Turn 3 — and a red door behind him. Stack again, from turn 2's job.
-vsb run image/nano-banana-2 --json \
+visual run image/nano-banana-2 --json \
   --from-job <job_id_from_turn_2> \
   --prompt-add "A red door stands behind him."
 ```
@@ -106,7 +106,7 @@ grid in a single generation. One pass means one draw, so every frame shares
 exactly the same face, wardrobe, light, and grade. No chaining, no drift.
 
 ```bash
-vsb run image/nano-banana-pro --json --output_format png --resolution 4K \
+visual run image/nano-banana-pro --json --output_format png --resolution 4K \
   --aspect_ratio 3:2 \
   --prompt "One 2x3 contact sheet image, 6 frames.
 All wardrobe, styling, hair, makeup, lighting, environment, and color grade
@@ -157,7 +157,7 @@ loss cannot spread into the rest of the picture.
 3. **Paste the result back** onto the original with a feathered mask (2–5 px).
 
 ```bash
-vsb run image/nano-banana-2 --json \
+visual run image/nano-banana-2 --json \
   --image_input photo.png \
   --mask "375,415,360,325" \
   --prompt "Change only the ceramic mug to a deep cobalt blue glazed ceramic.
@@ -184,7 +184,7 @@ own API. Google offers only *semantic masking*, which is the prompt wording in
 the template below, not a parameter. Check any model with:
 
 ```bash
-vsb schema image/<slug> --json | jq '.inputs | keys'
+visual schema image/<slug> --json | jq '.inputs | keys'
 ```
 
 The crop route reports what it did. The number that matters is
@@ -268,7 +268,7 @@ noise, so it rebuilds real detail instead of copying the damage.
 # Add grain locally. More damage needs more noise; do not bury fine detail.
 ffmpeg -y -i damaged.png -vf "noise=alls=18:allf=t+u" noisy.png
 
-vsb run image/nano-banana-pro --json --output_format png --resolution 4K \
+visual run image/nano-banana-pro --json --output_format png --resolution 4K \
   --image_input '["noisy.png"]' \
   --prompt "Upscale the image, reconstruct it with no noise and a high amount
 of detail, maintain its style."
@@ -279,7 +279,7 @@ recovers sharpness and gradients. It does not recover detail the model never
 drew.
 
 An alternative rescue: `image-enhance/upscale`. Check the catalog first with
-`vsb models --modality image --json`.
+`visual models --modality image --json`.
 
 ---
 
@@ -297,7 +297,7 @@ reference image is attached the container switches to PNG on its own. Check the
 `inputs.output_format` on the response if you want to be sure.
 
 ```bash
-vsb schema image/nano-banana-2 --json | jq '.inputs | {output_format, resolution}'
+visual schema image/nano-banana-2 --json | jq '.inputs | {output_format, resolution}'
 ```
 
 ## Prompt templates
@@ -348,7 +348,7 @@ the "not". This is the same rule as
 
 ## Pre-flight checklist
 
-Before the **second** `vsb run` on the same picture:
+Before the **second** `visual run` on the same picture:
 
 1. Do I still have the original image or the original prompt? (If no — this is
    already workflow D.)

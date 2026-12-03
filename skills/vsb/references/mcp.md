@@ -1,7 +1,7 @@
 # The Visual Sandbox MCP server
 
 The MCP server is the second way to reach Visual Sandbox. It does the same
-work as the `vsb` CLI, over tool calls instead of a shell.
+work as the `visual` CLI, over tool calls instead of a shell.
 
 Server address: `https://visualsandbox.com/mcp`
 
@@ -26,62 +26,62 @@ the reader.
 
 | CLI | MCP tool |
 |-----|----------|
-| `vsb models` | `list_models` |
-| `vsb schema <slug>` | `get_model` |
-| `vsb estimate` | `estimate_cost` |
-| `vsb run <slug>` | `generate` |
-| `vsb status <job_id>` | `get_job` |
-| `vsb jobs` | `list_jobs` |
-| `vsb voices` | `list_voices` |
-| `vsb characters list` | `list_characters` |
-| `vsb characters get <character>` | `get_character` |
-| `vsb characters create` | `create_character` |
-| `vsb characters update <character>` | `update_character` |
-| `vsb characters delete <character>` | `delete_character` |
-| `vsb run tool/video-join` | `join_clips` |
-| `vsb run tool/video-add-audio` | `add_audio` |
-| `vsb run tool/video-captions` | `add_captions` |
-| `vsb run tool/video-trim` | `trim_video` |
-| `vsb run tool/video-frame` | `extract_frame` |
-| `vsb run tool/video-overlay` | `add_logo` |
-| `vsb run tool/crop-to-subject` | `crop_to_subject` |
-| `vsb upload <file>` | `upload_media` |
-| `vsb sandbox nodes` | `list_sandbox_items` |
-| `vsb sandbox selection` | `get_selection` |
-| `vsb sandbox docs` | `read_sandbox_docs` |
-| `vsb sandbox docs write` | `write_sandbox_doc` |
-| `vsb sandbox organize` | `organize` |
-| `vsb design new` | `create_design` |
-| `vsb design get` | `get_design` |
-| `vsb design update` | `update_design` |
-| `vsb design move` | `move_layer` |
-| `vsb design export` | `export_design` (no `png`; `layer` for one frame) |
-| `vsb design delete` | `delete_design` |
-| `vsb presets list` | `list_presets` |
-| `vsb presets get <uuid>` | `get_preset` |
-| `vsb balance` | `get_balance` |
-| `vsb topup` | `top_up` |
-| `vsb skills list` | `list_skills` |
-| `vsb skills install <name>` | `get_skill` |
-| `vsb run tool/video-reels` | `cut_and_reframe_video` |
-| `vsb run tool/video-download` | `download_video` |
-| `vsb run tool/transcribe-link` | `transcribe_link` |
-| `vsb run tool/summarize-link` | `summarize_link` |
-| `vsb run tool/social-lookup` | `social_lookup` |
-| `vsb run tool/html-video` | `render_html_video` |
-| `vsb run tool/html-image` | `render_html_image` |
-| `vsb assets search` | `search_assets` |
-| `vsb assets update <asset>` | `update_asset` |
-| `vsb themes` | `list_themes` |
-| `vsb themes get <name>` | `get_theme` |
-| `vsb themes set <name>` | `update_theme` |
-| `vsb themes extract <url>` | `extract_theme` |
-| `vsb films` | `list_film_projects` |
-| `vsb films create <name>` | `create_film_project` |
-| `vsb films get <film>` | `get_film_project` |
-| `vsb films update <film>` | `update_film_project` |
-| `vsb films assemble <film>` | `assemble_film` |
-| `vsb feedback` | `submit_feedback` |
+| `visual models` | `list_models` |
+| `visual schema <slug>` | `get_model` |
+| `visual estimate` | `estimate_cost` |
+| `visual run <slug>` | `generate` |
+| `visual status <job_id>` | `get_job` |
+| `visual jobs` | `list_jobs` |
+| `visual voices` | `list_voices` |
+| `visual characters list` | `list_characters` |
+| `visual characters get <character>` | `get_character` |
+| `visual characters create` | `create_character` |
+| `visual characters update <character>` | `update_character` |
+| `visual characters delete <character>` | `delete_character` |
+| `visual run tool/video-join` | `join_clips` |
+| `visual run tool/video-add-audio` | `add_audio` |
+| `visual run tool/video-captions` | `add_captions` |
+| `visual run tool/video-trim` | `trim_video` |
+| `visual run tool/video-frame` | `extract_frame` |
+| `visual run tool/video-overlay` | `add_logo` |
+| `visual run tool/crop-to-subject` | `crop_to_subject` |
+| `visual upload <file>` | `upload_media` |
+| `visual sandbox nodes` | `list_sandbox_items` |
+| `visual sandbox selection` | `get_selection` |
+| `visual sandbox docs` | `read_sandbox_docs` |
+| `visual sandbox docs write` | `write_sandbox_doc` |
+| `visual sandbox organize` | `organize` |
+| `visual design new` | `create_design` |
+| `visual design get` | `get_design` |
+| `visual design update` | `update_design` |
+| `visual design move` | `move_layer` |
+| `visual design export` | `export_design` (no `png`; `layer` for one frame) |
+| `visual design delete` | `delete_design` |
+| `visual presets list` | `list_presets` |
+| `visual presets get <uuid>` | `get_preset` |
+| `visual balance` | `get_balance` |
+| `visual topup` | `top_up` |
+| `visual skills list` | `list_skills` |
+| `visual skills install <name>` | `get_skill` |
+| `visual run tool/video-reels` | `cut_and_reframe_video` |
+| `visual run tool/video-download` | `download_video` |
+| `visual run tool/transcribe-link` | `transcribe_link` |
+| `visual run tool/summarize-link` | `summarize_link` |
+| `visual run tool/social-lookup` | `social_lookup` |
+| `visual run tool/html-video` | `render_html_video` |
+| `visual run tool/html-image` | `render_html_image` |
+| `visual assets search` | `search_assets` |
+| `visual assets update <asset>` | `update_asset` |
+| `visual themes` | `list_themes` |
+| `visual themes get <name>` | `get_theme` |
+| `visual themes set <name>` | `update_theme` |
+| `visual themes extract <url>` | `extract_theme` |
+| `visual films` | `list_film_projects` |
+| `visual films create <name>` | `create_film_project` |
+| `visual films get <film>` | `get_film_project` |
+| `visual films update <film>` | `update_film_project` |
+| `visual films assemble <film>` | `assemble_film` |
+| `visual feedback` | `submit_feedback` |
 | none, ChatGPT only | `show_media` (a card with the result, on `/mcp/chatgpt`) |
 | none, ChatGPT only | `edit_theme` (a card to check and save a theme) |
 | none, ChatGPT only | `voice_studio` (a card that plays the takes of a voice and records a sample to clone) |
@@ -94,7 +94,7 @@ disagree, the server is right and this file is stale.
 
 **Models are not in this table, and never will be.** Both surfaces read
 `/api/v1/registry/`, so a model added to Visual Sandbox appears in
-`list_models` and in `vsb models` with nothing changed in either client.
+`list_models` and in `visual models` with nothing changed in either client.
 Never assume a model exists because you remember it; never assume one is
 missing because it is not named here. Call `list_models`.
 

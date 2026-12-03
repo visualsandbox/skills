@@ -2,7 +2,7 @@
 name: vsb-feedback
 description: >
   Send feedback to the Visual Sandbox team with the MCP tool submit_feedback
-  or `vsb feedback`: a bug, a result that missed what was asked, a missing
+  or `visual feedback`: a bug, a result that missed what was asked, a missing
   feature or model, something confusing, or praise. Trigger when the person
   says "tell them", "report this", "send feedback", "this is broken", "this
   should exist", "I love this", or when a tool fails in a way that is not
@@ -47,7 +47,7 @@ Over MCP:
 }
 ```
 
-With the CLI: `vsb feedback "<message>" --kind generation_quality --json`.
+With the CLI: `visual feedback "<message>" --kind generation_quality --json`.
 
 | `category` | Use it for |
 |------------|------------|

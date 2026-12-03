@@ -7,7 +7,7 @@ description: >
   shot. Trigger when the person asks for "the same character", "a recurring
   host", "an AI influencer", "a mascot", "consistent faces", "a cast for my
   film", or names a character they made before. Uses the MCP tools, or
-  `vsb characters` in the CLI.
+  `visual characters` in the CLI.
 license: Proprietary. See LICENSE for the terms.
 ---
 

@@ -4,7 +4,7 @@ description: >
   Run the ByteDance Seedance family in Visual Sandbox well: `video/seedance-2.5`
   (up to 30 reference images, reference video and audio lists), `video/seedance-2`
   (1080p and 4K), `video/seedance-2-fast`, and `video/seedance-2.0-mini`.
-  Trigger whenever the user is about to call `vsb run video/seedance-*`, names
+  Trigger whenever the user is about to call `visual run video/seedance-*`, names
   Seedance, or asks for reference-driven video: a cast held across shots, a
   motion copied from a clip, a voice from an audio file, a first and last frame,
   a video edit, or a video extension. Covers the flags, the reference numbering,
@@ -25,8 +25,8 @@ the prompt. This page only adds what is specific to Seedance.
 Verify the live schema and price before you assume anything:
 
 ```bash
-vsb schema video/seedance-2.5 --json
-vsb pricing video/seedance-2.5 --json
+visual schema video/seedance-2.5 --json
+visual pricing video/seedance-2.5 --json
 ```
 
 ## Pick a tier
@@ -59,15 +59,15 @@ Every tier takes the same fields:
 | `generate_audio` | Default `true`. Turn off for a silent shot. |
 | `aspect_ratio`, `resolution`, `duration`, `seed` | Per tier, see the table above. |
 
-Lists go in as JSON strings. Upload local files first; `vsb upload` accepts
+Lists go in as JSON strings. Upload local files first; `visual upload` accepts
 image, video and audio.
 
 ```bash
-CAST=$(vsb upload ./cast.jpg --json | jq -r '.url')
-SET=$(vsb upload ./set.jpg --json | jq -r '.url')
-MOVE=$(vsb upload ./move.mp4 --json | jq -r '.url')
+CAST=$(visual upload ./cast.jpg --json | jq -r '.url')
+SET=$(visual upload ./set.jpg --json | jq -r '.url')
+MOVE=$(visual upload ./move.mp4 --json | jq -r '.url')
 
-JOB=$(vsb run video/seedance-2.5 \
+JOB=$(visual run video/seedance-2.5 \
   --prompt "$(cat prompt.txt)" \
   --reference_images "[\"$CAST\",\"$SET\"]" \
   --reference_videos "[\"$MOVE\"]" \
@@ -114,7 +114,7 @@ quadruples the per-second price. Read the live table, then tell the user the
 number before you run:
 
 ```bash
-vsb pricing video/seedance-2.5 --json
+visual pricing video/seedance-2.5 --json
 ```
 
 Start at 480p and 5 seconds while the prompt is still moving. Raise
@@ -132,9 +132,9 @@ All examples use `--async` and the poll pattern from
 ### First and last frame
 
 ```bash
-A=$(vsb upload ./start.jpg --json | jq -r '.url')
-B=$(vsb upload ./end.jpg --json | jq -r '.url')
-JOB=$(vsb run video/seedance-2.5 \
+A=$(visual upload ./start.jpg --json | jq -r '.url')
+B=$(visual upload ./end.jpg --json | jq -r '.url')
+JOB=$(visual run video/seedance-2.5 \
   --prompt "The decorator rotates the turntable and pipes cream along both tiers, then moves both hands away from the cake." \
   --image "$A" --last_frame_image "$B" \
   --aspect_ratio adaptive --duration 6 \
@@ -148,9 +148,9 @@ pass `--ai_character true` (see Gotchas). For a real person, use
 the paths in [`vsb-video` → People who talk](../vsb-video/SKILL.md#people-who-talk-pick-the-sound-path-before-you-spend).
 
 ```bash
-FACE=$(vsb upload ./host.jpg --json | jq -r '.url')
-LINE=$(vsb upload ./line.mp3 --json | jq -r '.url')
-JOB=$(vsb run video/seedance-2.5 \
+FACE=$(visual upload ./host.jpg --json | jq -r '.url')
+LINE=$(visual upload ./line.mp3 --json | jq -r '.url')
+JOB=$(visual run video/seedance-2.5 \
   --prompt "Use [Image1] for the host's face, hair and jacket; do not use the image background. Use [Audio1] as the spoken line; do not generate new dialogue. Locked-off medium shot, no camera movement. The host looks into the camera and delivers [Audio1] with small natural gestures." \
   --reference_images "[\"$FACE\"]" --reference_audios "[\"$LINE\"]" \
   --aspect_ratio 9:16 --duration 8 \
@@ -183,16 +183,16 @@ It was proven on a series of 15 s talking-head clips in October 2026.
    The lips stay in sync, because the timing does not change.
 
 ```bash
-JOB=$(vsb run video/seedance-2.5 \
+JOB=$(visual run video/seedance-2.5 \
   --prompt "Animate [Image1] exactly as it is framed: the same shot, the same angle and the same distance from the first frame to the last. He is [Image1]: his face, hair, clothes and the room behind him. Use [Audio1] as his spoken line; do not generate new dialogue. He says every word of [Audio1] in full and in order. His lips move in exact sync with [Audio1]. 0-1s: he is silent and looks into the lens. 1-12s: he says [Audio1] into the lens like a relaxed host, with small head movements. After his last word: he smiles and holds still. No subtitles. No music; only his voice and quiet room tone." \
   --reference_images "[\"$FACE\"]" --reference_audios "[\"$LINE\"]" \
   --ai_character true --aspect_ratio 16:9 --resolution 720p --duration 15 \
   --async --json | jq -r '.job_id')
 # Wait for the job (see vsb-video), then take its video URL:
-CLIP=$(vsb status "$JOB" --result --json | jq -r '.result.urls[0]')
-NEW=$(vsb run audio/elevenlabs-voice-changer --audio "$CLIP" --my_voice narrator \
+CLIP=$(visual status "$JOB" --result --json | jq -r '.result.urls[0]')
+NEW=$(visual run audio/elevenlabs-voice-changer --audio "$CLIP" --my_voice narrator \
   --remove_background_noise true --json | jq -r '.result.urls[0]')
-vsb run tool/video-add-audio --video "$CLIP" --audio "$NEW" --mode replace --json
+visual run tool/video-add-audio --video "$CLIP" --audio "$NEW" --mode replace --json
 ```
 
 ### One realistic AI character across shots
@@ -213,14 +213,14 @@ run. Never use it with a photo of a real person.
    character. Change only the action, the place and the camera.
 
 ```bash
-FACE=$(vsb run image/gpt-image-2.5-flare --quality high --aspect_ratio 3:4 \
+FACE=$(visual run image/gpt-image-2.5-flare --quality high --aspect_ratio 3:4 \
   --prompt "Photorealistic studio portrait of a woman in her late twenties, shoulder-length dark wavy hair, natural skin texture, navy t-shirt, front-facing head and shoulders, soft even light, plain light-grey background." \
   --json | jq -r '.result.urls[0]')
-BODY=$(vsb run image/gpt-image-2.5-flare --quality high --aspect_ratio 9:16 \
+BODY=$(visual run image/gpt-image-2.5-flare --quality high --aspect_ratio 9:16 \
   --image_input "[\"$FACE\"]" \
   --prompt "The same woman from the reference, full body, standing, front view, navy t-shirt, mid-blue jeans, white sneakers, plain light-grey background, photorealistic studio photo." \
   --json | jq -r '.result.urls[0]')
-JOB=$(vsb run video/seedance-2.5 \
+JOB=$(visual run video/seedance-2.5 \
   --prompt "Use [Image1] for the woman's face and hair, and [Image2] for her body and outfit. She walks toward the camera on a sunny city street and smiles. Tracking shot at eye level." \
   --reference_images "[\"$FACE\", \"$BODY\"]" --ai_character true \
   --resolution 480p --duration 5 --aspect_ratio 16:9 \
@@ -236,9 +236,9 @@ face matched in every frame.
 ### Edit a clip
 
 ```bash
-CLIP=$(vsb upload ./ad.mp4 --json | jq -r '.url')
-JAR=$(vsb upload ./cream.jpg --json | jq -r '.url')
-JOB=$(vsb run video/seedance-2.5 \
+CLIP=$(visual upload ./ad.mp4 --json | jq -r '.url')
+JAR=$(visual upload ./cream.jpg --json | jq -r '.url')
+JOB=$(visual run video/seedance-2.5 \
   --prompt "Edit [Video1]: replace the perfume bottle with the face cream jar from [Image1]. Keep all original motion, camera work, lighting and audio. Except for the jar, every visible person, prop and background element in [Video1] remains unchanged." \
   --reference_videos "[\"$CLIP\"]" --reference_images "[\"$JAR\"]" \
   --aspect_ratio adaptive --duration -1 \
@@ -248,7 +248,7 @@ JOB=$(vsb run video/seedance-2.5 \
 ### Extend a clip forward
 
 ```bash
-JOB=$(vsb run video/seedance-2.5 \
+JOB=$(visual run video/seedance-2.5 \
   --prompt "Extend [Video1] forward. The first frame of the new segment continues from the last frame of [Video1]: same bee, same flower, same camera height, same light. Then the bee lifts off and the camera follows it to a second flower of the same kind." \
   --reference_videos "[\"$CLIP\"]" \
   --aspect_ratio adaptive --duration 5 \
@@ -263,13 +263,13 @@ right, pass its output URL as `draft_video`. The same video comes back at
 and only its owner can finish it.
 
 ```bash
-DRAFT=$(vsb run video/seedance-2.5 \
+DRAFT=$(visual run video/seedance-2.5 \
   --prompt "$(cat prompt.txt)" \
   --duration 5 --draft true \
   --async --json | jq -r '.job_id')
-URL=$(vsb status "$DRAFT" --result --json | jq -r '.result.urls[0]')
+URL=$(visual status "$DRAFT" --result --json | jq -r '.result.urls[0]')
 
-JOB=$(vsb run video/seedance-2.5 \
+JOB=$(visual run video/seedance-2.5 \
   --draft_video "$URL" \
   --async --json | jq -r '.job_id')
 ```

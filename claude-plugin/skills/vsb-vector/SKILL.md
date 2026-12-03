@@ -4,7 +4,7 @@ description: >
   Make, edit and animate SVG files with Visual Sandbox. Trigger when the
   user asks for an SVG, a vector, a logo, an icon, an animated logo or
   loading state, a cut file (Cricut, laser, CNC, embroidery), or wants to
-  "vectorize" a raster image via the vsb CLI. `vector/quiver-arrow-2` is
+  "vectorize" a raster image via the visual CLI. `vector/quiver-arrow-2` is
   the default: it writes an SVG from a prompt, vectorizes a raster, edits
   an SVG you already have, and animates one into a loop. For a detailed
   illustration, generate a flat raster with an image model first and
@@ -13,14 +13,14 @@ description: >
 license: Proprietary. See LICENSE for the terms.
 ---
 
-# Vector generation with vsb
+# Vector generation with visual
 
 > **On the MCP surface?** If the `visual-sandbox` MCP tools are in your
 > tool list, use `generate` and `get_job` instead of the shell commands
 > below. The route choice and the prompt craft on this page still apply.
-> See `vsb` → Two ways to run.
+> See `visual` → Two ways to run.
 
-Five live models. Verify with `vsb models --modality vector --json` before
+Five live models. Verify with `visual models --modality vector --json` before
 you trust this table.
 
 | Slug | Input | Cost | Good for |
@@ -32,7 +32,7 @@ you trust this table.
 | `vector/recraft-vectorize` | one raster image | A low price an SVG | Tracing any raster into editable paths. The second half of the illustration route. |
 
 **The Arrow 2 family is token-billed**, so the price moves with how much
-drawing the model does. `vsb pricing` shows a ceiling, and the user is
+drawing the model does. `visual pricing` shows a ceiling, and the user is
 charged for what the model actually produced, never more than the quote.
 Arrow 1.1 and Recraft V4.1 SVG are the flat-price generators.
 
@@ -43,7 +43,7 @@ Start every run in a **background shell** (Claude Code: `run_in_background:
 true`). All five models are sync. Recraft Vectorize finishes in seconds and
 Recraft V4.1 SVG in about 20; the Arrow 2 family takes about a minute, and
 Telos longer. Rules in
-`vsb` → Background generations.
+`visual` → Background generations.
 
 ## Ask first, then route
 
@@ -75,7 +75,7 @@ shapes and dropped elements. That is the case for route B.
 ## Route A: Quiver direct
 
 ```bash
-vsb run vector/quiver-arrow-2 \
+visual run vector/quiver-arrow-2 \
   --prompt "A paper plane icon. Flat geometric style, thick uniform 2px strokes, rounded joins. Exactly 2 colours: navy #1B2A49 and white. No gradients, no shading, no text. Centred, transparent background." \
   --json
 ```
@@ -108,12 +108,12 @@ write it.
 
 ```bash
 # 1. Flat raster. PNG is mandatory: JPG artifacts trace into hundreds of stray paths.
-RASTER=$(vsb run image/nano-banana-2 \
+RASTER=$(visual run image/nano-banana-2 \
   --prompt "Flat vector illustration of a fox reading a book under a tree. Exactly 5 colours: burnt orange #E0642B, cream #F6EFE3, forest green #2F5D3A, dark brown #3B2A1A, sky blue #BFD8E6. Solid fills only. No gradients, no shading, no texture, no outlines, no noise. Clean hard edges. Subject centred with margin. Plain white background. No text, no watermark." \
   --aspect_ratio 1:1 --output_format png --json | jq -r '.result.urls[0]')
 
 # 2. Trace it.
-vsb run vector/recraft-vectorize --image "$RASTER" --json
+visual run vector/recraft-vectorize --image "$RASTER" --json
 ```
 
 - **Transparent background wanted?** Run
@@ -133,12 +133,12 @@ vsb run vector/recraft-vectorize --image "$RASTER" --json
 ## Route C: vectorize only
 
 ```bash
-URL=$(vsb upload ./logo.png --json | jq -r '.url')
-vsb run vector/recraft-vectorize --image "$URL" --json
+URL=$(visual upload ./logo.png --json | jq -r '.url')
+visual run vector/recraft-vectorize --image "$URL" --json
 ```
 
 For a node on the canvas, take `output_urls[0]` from
-`vsb sandbox selection --json` as the `--image` value.
+`visual sandbox selection --json` as the `--image` value.
 
 ## Route D: edit an SVG that already exists
 
@@ -146,9 +146,9 @@ For a node on the canvas, take `output_urls[0]` from
 have no `svg` field at all.
 
 ```bash
-SVG=$(vsb run vector/quiver-arrow-2 --prompt "..." --json | jq -r '.result.urls[0]')
+SVG=$(visual run vector/quiver-arrow-2 --prompt "..." --json | jq -r '.result.urls[0]')
 
-vsb run vector/quiver-arrow-2 \
+visual run vector/quiver-arrow-2 \
   --svg "$SVG" \
   --prompt "Make the star rounded and fill it #FFD700. Leave everything else as it is." \
   --json
@@ -171,10 +171,10 @@ loop written into the file, so it plays in a browser with no JavaScript
 player and no video file.
 
 ```bash
-vsb run vector/quiver-arrow-2 --svg "$SVG" --json
+visual run vector/quiver-arrow-2 --svg "$SVG" --json
 
 # Steer what moves. --operation animate is required here:
-vsb run vector/quiver-arrow-2 \
+visual run vector/quiver-arrow-2 \
   --svg "$SVG" \
   --prompt "Spin the outer ring clockwise, forever. Hold the wordmark still." \
   --operation animate \
@@ -197,7 +197,7 @@ is over.
 
 ```bash
 # Distinct fills in the SVG. Download to a scratch dir; this is a check, not a user save.
-vsb run vector/recraft-vectorize --image "$RASTER" \
+visual run vector/recraft-vectorize --image "$RASTER" \
   --download "/tmp/vsb-vector/{request_id}.svg" --json > /tmp/vsb-vector/run.json
 grep -o 'fill="[^"]*"' /tmp/vsb-vector/*.svg | sort -u | wc -l
 ```
@@ -207,8 +207,8 @@ tints, posterize the raster and trace again. The retrace costs very little.
 
 ```bash
 magick /tmp/vsb-vector/raster.png -colors 5 +dither /tmp/vsb-vector/raster-5.png
-URL=$(vsb upload /tmp/vsb-vector/raster-5.png --json | jq -r '.url')
-vsb run vector/recraft-vectorize --image "$URL" --json
+URL=$(visual upload /tmp/vsb-vector/raster-5.png --json | jq -r '.url')
+visual run vector/recraft-vectorize --image "$URL" --json
 ```
 
 `magick` is ImageMagick. If it is missing, tighten the raster prompt
@@ -219,7 +219,7 @@ vsb run vector/recraft-vectorize --image "$URL" --json
 - Output is `.svg`. Download template: `--download "./out/{request_id}.svg"`.
 - `--download` only if the user opted into local saves. Otherwise hand
   back the share page `https://visualsandbox.com/share/<job_id>/`
-  (vsb critical rule 5).
+  (visual critical rule 5).
 - The SVG has real paths. It opens in Illustrator, Figma, and Inkscape,
   and it drops into Cricut, Glowforge, and LightBurn.
 - An animated SVG from route E is still one `.svg`. It loops in a
@@ -228,11 +228,11 @@ vsb run vector/recraft-vectorize --image "$URL" --json
 ## Cost estimation
 
 ```bash
-vsb pricing vector/quiver-arrow-2 --json
-vsb pricing vector/quiver-arrow-2-telos --json
-vsb pricing vector/quiver-arrow-1.1 --json
-vsb pricing vector/recraft-vectorize --json
-vsb pricing image/nano-banana-2 --json
+visual pricing vector/quiver-arrow-2 --json
+visual pricing vector/quiver-arrow-2-telos --json
+visual pricing vector/quiver-arrow-1.1 --json
+visual pricing vector/recraft-vectorize --json
+visual pricing image/nano-banana-2 --json
 ```
 
 The Arrow 2 family quotes a ceiling, not a fixed price. The bill lands at
@@ -245,7 +245,7 @@ route A on Arrow 2 is the cheaper of the two.
 ## Common gotchas
 
 - **Recraft's field is `image`, a single string.** Quiver's is `images`,
-  a list. Run `vsb schema vector/<slug> --json` before you guess.
+  a list. Run `visual schema vector/<slug> --json` before you guess.
 - **`svg` plus a prompt edits. `svg` alone animates.** Pass a prompt when
   you meant to animate and you get an edit back. Force it with
   `--operation animate`, `edit`, `generate` or `vectorize`.

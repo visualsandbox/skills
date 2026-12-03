@@ -15,28 +15,28 @@ license: Proprietary. See LICENSE for the terms.
 > **On the MCP surface?** If the `visual-sandbox` MCP tools are in your
 > tool list, use `generate` and `get_job` instead of the shell commands
 > below. The model choice and the prompt craft on this page still apply.
-> See [`vsb` → Two ways to run](../vsb/SKILL.md#two-ways-to-run-mcp-tools-or-the-cli).
+> See [`visual` → Two ways to run](../vsb/SKILL.md#two-ways-to-run-mcp-tools-or-the-cli).
 
 A preset is `{surface, model_slug, title, description, inputs, refs[],
-examples[]}` saved server-side. Anyone with the share URL can `vsb presets
+examples[]}` saved server-side. Anyone with the share URL can `visual presets
 get <uuid>` and re-run it. Same `preset_id` + same overridden inputs → the
 same kind of output (subject to model determinism).
 
 ## The six subcommands
 
 ```bash
-vsb presets list [--limit <n>] [--json]                       # your presets
-vsb presets get <uuid> [--json]                                # full detail
-vsb presets run <uuid> [--input k=v]... [--inputs-json '{}'] [--async] [--json]
-vsb presets create --from <preset.json> [--json]              # PresetIn shape
-vsb presets update <uuid> [--from <patch.json>] [--title <t>] [--description <d>] [--json]
-vsb presets delete <uuid> [--json]
+visual presets list [--limit <n>] [--json]                       # your presets
+visual presets get <uuid> [--json]                                # full detail
+visual presets run <uuid> [--input k=v]... [--inputs-json '{}'] [--async] [--json]
+visual presets create --from <preset.json> [--json]              # PresetIn shape
+visual presets update <uuid> [--from <patch.json>] [--title <t>] [--description <d>] [--json]
+visual presets delete <uuid> [--json]
 ```
 
 ## List and inspect
 
 ```bash
-vsb presets list --limit 5 --json | jq '.[] | {uuid, surface, model_slug, title}'
+visual presets list --limit 5 --json | jq '.[] | {uuid, surface, model_slug, title}'
 ```
 
 `get` returns the full preset including refs (file fields like image_url,
@@ -44,7 +44,7 @@ audio_url that were saved with the preset) and `examples` (output URLs from
 prior runs):
 
 ```bash
-vsb presets get 8a7f...uuid --json
+visual presets get 8a7f...uuid --json
 # {
 #   "uuid": "8a7f...",
 #   "surface": "imagine",
@@ -64,13 +64,13 @@ vsb presets get 8a7f...uuid --json
 The simplest form just re-runs with the saved inputs:
 
 ```bash
-vsb presets run 8a7f...uuid --json
+visual presets run 8a7f...uuid --json
 # → submits + returns { status: "submitted", job_id, slug, hint }
 ```
 
-Then wait with the poll loop from [vsb pattern 3](../vsb/SKILL.md#3-async--poll-video--audio) and fetch with `vsb status <job_id> --result --download "./out/{request_id}.{ext}" --json` — `--download` only if the user opted into local saves; otherwise drop it and hand back the share page `https://visualsandbox.com/share/<job_id>/` ([vsb critical rule 5](../vsb/SKILL.md#critical-rules-read-first)).
+Then wait with the poll loop from [visual pattern 3](../vsb/SKILL.md#3-async--poll-video--audio) and fetch with `visual status <job_id> --result --download "./out/{request_id}.{ext}" --json` — `--download` only if the user opted into local saves; otherwise drop it and hand back the share page `https://visualsandbox.com/share/<job_id>/` ([visual critical rule 5](../vsb/SKILL.md#critical-rules-read-first)).
 
-`vsb presets run` always submits async — it doesn't block. This keeps it
+`visual presets run` always submits async — it doesn't block. This keeps it
 behaviorally identical for fast image and slow video presets.
 
 ## Override inputs
@@ -80,7 +80,7 @@ Two override modes:
 ### `--input key=value` (repeatable, layers on top of saved inputs)
 
 ```bash
-vsb presets run 8a7f...uuid \
+visual presets run 8a7f...uuid \
   --input prompt="a tabby cat instead" \
   --input aspect_ratio=1:1 \
   --json
@@ -92,7 +92,7 @@ correctly. `--input n=4` becomes `{n: 4}` not `{n: "4"}`.
 ### `--inputs-json '{...}'` (full replacement, escape hatch)
 
 ```bash
-vsb presets run 8a7f...uuid \
+visual presets run 8a7f...uuid \
   --inputs-json '{"prompt":"a husky","seed":42,"aspect_ratio":"3:2"}' \
   --json
 ```
@@ -108,8 +108,8 @@ If a preset has a saved `image_url` ref and your overrides don't set
 own:
 
 ```bash
-NEW_URL=$(vsb upload ./different-photo.jpg --json | jq -r '.url')
-vsb presets run 8a7f...uuid --input image_url="$NEW_URL" --json
+NEW_URL=$(visual upload ./different-photo.jpg --json | jq -r '.url')
+visual presets run 8a7f...uuid --input image_url="$NEW_URL" --json
 ```
 
 ## Create a preset (from JSON)
@@ -131,13 +131,13 @@ vsb presets run 8a7f...uuid --input image_url="$NEW_URL" --json
 ```
 
 ```bash
-vsb presets create --from ./my-preset.json --json
+visual presets create --from ./my-preset.json --json
 # → returns { status: "created", uuid, share_url: "https://visualsandbox.com/p/<uuid>/" }
 ```
 
 `surface` is `imagine` for image presets, `video` for video presets (`flow`
 presets also carry `steps` + `user_fields` — superadmin builder feature; see
-below). The backend resolves the actual `<category>/<slug>` for `vsb run` via
+below). The backend resolves the actual `<category>/<slug>` for `visual run` via
 the registry — you only need to specify `surface + model_slug` here.
 
 ## Flow presets (surface=flow)
@@ -190,12 +190,12 @@ Never delete + recreate to change a preset — that churns the share URL.
 
 ```bash
 # Quick edits
-vsb presets update 8a7f...uuid --title "New title" --json
-vsb presets update 8a7f...uuid --description "New description" --json
+visual presets update 8a7f...uuid --title "New title" --json
+visual presets update 8a7f...uuid --description "New description" --json
 
 # Anything else via a partial PresetPatchIn JSON file:
 # { title?, description?, inputs?, steps?, user_fields?, example_urls? }
-vsb presets update 8a7f...uuid --from ./patch.json --json
+visual presets update 8a7f...uuid --from ./patch.json --json
 # → returns { status: "updated", uuid, share_url } — same uuid as before
 ```
 
@@ -207,7 +207,7 @@ vsb presets update 8a7f...uuid --from ./patch.json --json
 ## Delete
 
 ```bash
-vsb presets delete 8a7f...uuid --json
+visual presets delete 8a7f...uuid --json
 # 404 → exit code 1 with a clean "Preset not found: <uuid>" message
 ```
 
@@ -219,8 +219,8 @@ vsb presets delete 8a7f...uuid --json
 
 ## Common gotchas
 
-- **`vsb presets run` is always async.** Treat it like `vsb run --async` — get a `job_id`, then `vsb status`.
+- **`visual presets run` is always async.** Treat it like `visual run --async` — get a `job_id`, then `visual status`.
 - **Refs ≠ inputs.** Refs are file URLs saved with the preset. They auto-hydrate fields that you don't override. They never appear in `--input` output and they're not in the `inputs` dict you'd pass to `--inputs-json`.
 - **`--inputs-json` is destructive.** It wipes saved `inputs` (but not `refs`). Use sparingly — `--input k=v` (repeatable) is the safer override.
-- **Model deprecation breaks presets.** If a preset's `model_slug` is missing from the live registry, `vsb presets run` returns a clean error: "The preset may reference a deprecated or missing model." There's no auto-migration in v0.1.
+- **Model deprecation breaks presets.** If a preset's `model_slug` is missing from the live registry, `visual presets run` returns a clean error: "The preset may reference a deprecated or missing model." There's no auto-migration in v0.1.
 - **`inputs` is required on every surface — flow included.** A flow preset carries its real config in `steps`, but `create` still 422s ("Field required: payload.inputs") without a top-level `inputs`. Send `"inputs": {}`.

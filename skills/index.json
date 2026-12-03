@@ -1,36 +1,36 @@
 {
   "version": 1,
-  "bundle": "ec70aad8a504467903fa1972b1f55ff9a2f96b280c5bb0b0b3b0ddbd5c462b32",
+  "bundle": "6880ddacd320ae26ae913161c1f06366d90af7a52dfde10de83914726d0ec0f9",
   "skills": [
     {
       "name": "vsb",
-      "description": "Use the vsb CLI to generate AI media via Visual Sandbox — image, video, audio, 3D, vector. This is THE Visual Sandbox skill — its name is \"vsb\", not \"visual-sandbox\". Trigger when the user mentions \"Visual Sandbox\" in any form, \"vsb\", \"nano banana\", \"generate an image/video/audio\", \"run a model\", or asks to produce media via shell. Also trigger when the user wants a UI, a web page, a landing page, an app screen or a mock-up built: that is `vsb design` (free, editable layers), so read `vsb-design`. Covers both surfaces: the visual-sandbox MCP tools and the vsb CLI. Always pipe through --json when output will be parsed by an agent.",
+      "description": "Use the visual CLI to generate AI media via Visual Sandbox — image, video, audio, 3D, vector. This is THE Visual Sandbox skill — its name is \"vsb\", not \"visual-sandbox\". Trigger when the user mentions \"Visual Sandbox\" in any form, \"vsb\", \"visual CLI\", \"nano banana\", \"generate an image/video/audio\", \"run a model\", or asks to produce media via shell. Also trigger when the user wants a UI, a web page, a landing page, an app screen or a mock-up built: that is `visual design` (free, editable layers), so read `vsb-design`. Covers both surfaces: the visual-sandbox MCP tools and the visual CLI. Always pipe through --json when output will be parsed by an agent.",
       "files": [
         {
           "path": "references/full-reference.md",
-          "sha256": "6e3735c1b59dec5261f5970f612bc68c12a80553cc774b3bd98ef3ab12ca345f",
-          "bytes": 17197
+          "sha256": "75b1a697a3eaa5eb204abffc70888cdd87c52975173a050f9a5bc82b75258bc4",
+          "bytes": 17410
         },
         {
           "path": "references/mcp.md",
-          "sha256": "07e90d994e9947874d28e59fc6577e2b268767a34b301fd31a3f50133fb2fd11",
-          "bytes": 11626
+          "sha256": "69fa7c8eec0d149f27abbe6b9fabc467b9b2185671f57979de0d6942410824e3",
+          "bytes": 11800
         },
         {
           "path": "SKILL.md",
-          "sha256": "fc128960d486718bce8ff8c874401b4b51b086cf6da12a853f93bd827f761b2a",
-          "bytes": 38602
+          "sha256": "f160acfa8113491095e5cb16c74ef06e9ae1f2c6b63db9def996ae01faa015d8",
+          "bytes": 39056
         }
       ]
     },
     {
       "name": "vsb-3d",
-      "description": "Make a 3D model (one GLB file) with Visual Sandbox, from a prompt or from one image, and write the prompt well. Trigger when the user asks for a 3D model, a mesh, a GLB, a game asset, a prop, a 3D print, or wants to turn a photo into 3D via the vsb CLI. `3d/hunyuan-3d-3.1` is the default. Covers the model choice, the prompt slots for text to 3D, the photo rules for image to 3D, the prompt length limit of each model, and the async poll.",
+      "description": "Make a 3D model (one GLB file) with Visual Sandbox, from a prompt or from one image, and write the prompt well. Trigger when the user asks for a 3D model, a mesh, a GLB, a game asset, a prop, a 3D print, or wants to turn a photo into 3D via the visual CLI. `3d/hunyuan-3d-3.1` is the default. Covers the model choice, the prompt slots for text to 3D, the photo rules for image to 3D, the prompt length limit of each model, and the async poll.",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "099fbbf59c6c671cd3afaf94082f9873624953d081731b5f43048d811356e7ba",
-          "bytes": 4358
+          "sha256": "705cb2b94a5d11383f6abf92d3b802b4d092f158fcbde75f35b8be88a1ddd1a9",
+          "bytes": 4373
         }
       ]
     },
@@ -58,24 +58,24 @@
     },
     {
       "name": "vsb-audio",
-      "description": "Generate sound effects, full music tracks, spoken voiceovers and new voices designed from a description via Visual Sandbox. Trigger when the user wants short SFX, ambient audio, background music, a soundtrack, a voiceover, narration, text to speech or a custom voice via the vsb CLI. SFX and speech runs are quick; music scales with track length. Submit with `--async` then poll with `vsb status` for anything long.",
+      "description": "Generate sound effects, full music tracks, spoken voiceovers and new voices designed from a description via Visual Sandbox. Trigger when the user wants short SFX, ambient audio, background music, a soundtrack, a voiceover, narration, text to speech or a custom voice via the visual CLI. SFX and speech runs are quick; music scales with track length. Submit with `--async` then poll with `visual status` for anything long.",
       "renamed_from": "audio",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "3b6c70abee27cba5ae57d8a868cac564905df3c97395fd48ad5e1fd9490c01e5",
-          "bytes": 17204
+          "sha256": "92633184ff4fb7dca40ca5497f28dec51e3b0ba131e8c512a686437e45939992",
+          "bytes": 17303
         }
       ]
     },
     {
       "name": "vsb-characters",
-      "description": "Keep one person, mascot or product the same in every picture and video with Visual Sandbox characters. Make a character sheet, save it with create_character, give it a voice, and pass its pictures to every later shot. Trigger when the person asks for \"the same character\", \"a recurring host\", \"an AI influencer\", \"a mascot\", \"consistent faces\", \"a cast for my film\", or names a character they made before. Uses the MCP tools, or `vsb characters` in the CLI.",
+      "description": "Keep one person, mascot or product the same in every picture and video with Visual Sandbox characters. Make a character sheet, save it with create_character, give it a voice, and pass its pictures to every later shot. Trigger when the person asks for \"the same character\", \"a recurring host\", \"an AI influencer\", \"a mascot\", \"consistent faces\", \"a cast for my film\", or names a character they made before. Uses the MCP tools, or `visual characters` in the CLI.",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "de66bcaca701474d61f4a648d811f17ae689a597e4912c63b07572db759173da",
-          "bytes": 2698
+          "sha256": "20b0591e1d4d74f37f95142a63ff21a25f7bf9536438fb324bf20d78591c3d3b",
+          "bytes": 2701
         }
       ]
     },
@@ -92,50 +92,50 @@
     },
     {
       "name": "vsb-crop",
-      "description": "Trim or reframe one clip with `vsb video crop` — keep a piece of the time (`--start`, `--duration`), crop to a shape (`--aspect 9:16`), an exact box (`--rect`) or closer in (`--zoom`), and scale to a platform size (`--size`). Trigger when the user wants to \"trim this\", \"cut the first 5 seconds\", \"shorten the clip\", \"make it vertical\", \"crop to 9:16\", \"crop to square\", \"zoom in on the face\", or a clip must be shorter or a different shape before a model run or a join. Runs locally through ffmpeg: free, nothing uploaded. Pair with `vsb-cut` for joining clips and `vsb-speed` for retiming.",
+      "description": "Trim or reframe one clip with `visual video crop` — keep a piece of the time (`--start`, `--duration`), crop to a shape (`--aspect 9:16`), an exact box (`--rect`) or closer in (`--zoom`), and scale to a platform size (`--size`). Trigger when the user wants to \"trim this\", \"cut the first 5 seconds\", \"shorten the clip\", \"make it vertical\", \"crop to 9:16\", \"crop to square\", \"zoom in on the face\", or a clip must be shorter or a different shape before a model run or a join. Runs locally through ffmpeg: free, nothing uploaded. Pair with `vsb-cut` for joining clips and `vsb-speed` for retiming.",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "54e852bc50116777c9929150c9cf72dd94b1dee0496bd69dd04fe602c4402c09",
-          "bytes": 3934
+          "sha256": "e27cc84e1cc317664922ac74616da0347de49408643063759ba1348342c538cd",
+          "bytes": 3991
         }
       ]
     },
     {
       "name": "vsb-cut",
-      "description": "Join two or more clips with a named film transition using `vsb video cut` — jump cut, smash cut, dissolve, wipe, iris, cross-cutting, montage, split screen, J-cut and L-cut, 23 in all. Trigger when the user wants to \"cut these together\", \"add a transition\", \"join the clips\", \"make a montage\", \"split screen\", \"jump cut this\", or names any film transition. Runs locally through ffmpeg: free, instant, nothing uploaded. Pair it with `vsb-video` for generating the clips first.",
+      "description": "Join two or more clips with a named film transition using `visual video cut` — jump cut, smash cut, dissolve, wipe, iris, cross-cutting, montage, split screen, J-cut and L-cut, 23 in all. Trigger when the user wants to \"cut these together\", \"add a transition\", \"join the clips\", \"make a montage\", \"split screen\", \"jump cut this\", or names any film transition. Runs locally through ffmpeg: free, instant, nothing uploaded. Pair it with `vsb-video` for generating the clips first.",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "025b371f63d16691be4f02a0d4d9247c9e7c074ce994809ae21bc2e4c92d7309",
-          "bytes": 8334
+          "sha256": "34f338731a3fcde183591202489f38f2f196d47d9ba1ebdd38f1c8374f189eec",
+          "bytes": 8418
         }
       ]
     },
     {
       "name": "vsb-design",
-      "description": "Make designs on the Visual Sandbox canvas with `vsb design` (or the `create_design` MCP tool): web pages, app screens, cards, posters and vector drawings, organized in named layers like a Figma file, and exported as HTML, React, SVG or PNG. Trigger when the user wants to \"design a page\", \"mock up a screen\", \"make a landing page / hero / card\", \"make this UI\" or \"rebuild this page\" from a screenshot, \"draw a picture or an illustration in code\", \"make an SVG by drawing it\", \"put a design on the canvas\", \"export it to React\", or points at a layer they picked on the canvas (\"change this button\"). Free: nothing is generated and nothing is billed.",
+      "description": "Make designs on the Visual Sandbox canvas with `visual design` (or the `create_design` MCP tool): web pages, app screens, cards, posters and vector drawings, organized in named layers like a Figma file, and exported as HTML, React, SVG or PNG. Trigger when the user wants to \"design a page\", \"mock up a screen\", \"make a landing page / hero / card\", \"make this UI\" or \"rebuild this page\" from a screenshot, \"draw a picture or an illustration in code\", \"make an SVG by drawing it\", \"put a design on the canvas\", \"export it to React\", or points at a layer they picked on the canvas (\"change this button\"). Free: nothing is generated and nothing is billed.",
       "files": [
         {
           "path": "references/drawing.md",
-          "sha256": "2b41ddcdb2c634a0936e8341fb39c58e2a4e97fd3097741b8c769989289436ba",
-          "bytes": 4054
+          "sha256": "8cc810db8064dd1e5fca5005bcd1f4d180812121d5fed93ba25ea1ea339fd93e",
+          "bytes": 4069
         },
         {
           "path": "SKILL.md",
-          "sha256": "56b84f205099fdd3d30bdaf0711ab3bc8644c636fa46d1fcfb65f5aace231afa",
-          "bytes": 14652
+          "sha256": "3b527ef80a100fe48f77016a2346d9ea8941a7f67a81553108042b249ea63b4e",
+          "bytes": 14739
         }
       ]
     },
     {
       "name": "vsb-download",
-      "description": "Download a video from TikTok, Instagram, YouTube (any yt-dlp-supported site) via `vsb video download`, then actually understand it — tile its frames into one image with `vsb video frame`, read it, and reconstruct the dialogue from burned-in captions. Trigger when the user shares a video URL and asks \"what is this video about\", \"watch this\", \"summarize this video\", \"download this tiktok/reel/short\", or wants a local copy of a social video. Metadata-only lookups use `--info` (no download, no bytes).",
+      "description": "Download a video from TikTok, Instagram, YouTube (any yt-dlp-supported site) via `visual video download`, then actually understand it — tile its frames into one image with `visual video frame`, read it, and reconstruct the dialogue from burned-in captions. Trigger when the user shares a video URL and asks \"what is this video about\", \"watch this\", \"summarize this video\", \"download this tiktok/reel/short\", or wants a local copy of a social video. Metadata-only lookups use `--info` (no download, no bytes).",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "11d27f4a2267196bafdaf6d9c9978faf560ed9202b84115c441e917825aa811d",
-          "bytes": 5366
+          "sha256": "2b836f73514aa56f0de32c3c2a42ae64c717186dc8179cfe140d468daa3d1ac8",
+          "bytes": 5432
         }
       ]
     },
@@ -145,30 +145,30 @@
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "981e6bc457945565957fe998f7975d9169341841d656e765cb2674a0a6701a51",
-          "bytes": 3733
+          "sha256": "1e5145de154d5b1167907977d10ee3a87ad0bd857a27d3bbc0fe3362e81a9f05",
+          "bytes": 3736
         }
       ]
     },
     {
       "name": "vsb-feedback",
-      "description": "Send feedback to the Visual Sandbox team with the MCP tool submit_feedback or `vsb feedback`: a bug, a result that missed what was asked, a missing feature or model, something confusing, or praise. Trigger when the person says \"tell them\", \"report this\", \"send feedback\", \"this is broken\", \"this should exist\", \"I love this\", or when a tool fails in a way that is not the person's input or your own mistake. One report for each issue, never when the person asks you not to send one.",
+      "description": "Send feedback to the Visual Sandbox team with the MCP tool submit_feedback or `visual feedback`: a bug, a result that missed what was asked, a missing feature or model, something confusing, or praise. Trigger when the person says \"tell them\", \"report this\", \"send feedback\", \"this is broken\", \"this should exist\", \"I love this\", or when a tool fails in a way that is not the person's input or your own mistake. One report for each issue, never when the person asks you not to send one.",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "00d697816cd1a8086bc0b6ffc50c6c094af0a6603f4733c06ccea3553f63e32d",
-          "bytes": 2634
+          "sha256": "625522197cc9d8a9b55fb18b5d85ac2903fe826b5ce6b7a078711fdc3b48e984",
+          "bytes": 2640
         }
       ]
     },
     {
       "name": "vsb-film",
-      "description": "Make a short AI film end to end with Visual Sandbox: script, shot list, character and location sheets, start frames, one video per shot, dialogue, music and sound effects, edit, captions. Trigger when the user wants a short film, a story with several shots, a scene with the same character in every shot, a trailer, a music video, or \"make a film / episode / series\" with the vsb CLI. Gives the phases in order with the exact commands, a shot-list template, the budget step, and which model to use for which shot. Model craft lives in the sibling packs it links to.",
+      "description": "Make a short AI film end to end with Visual Sandbox: script, shot list, character and location sheets, start frames, one video per shot, dialogue, music and sound effects, edit, captions. Trigger when the user wants a short film, a story with several shots, a scene with the same character in every shot, a trailer, a music video, or \"make a film / episode / series\" with the visual CLI. Gives the phases in order with the exact commands, a shot-list template, the budget step, and which model to use for which shot. Model craft lives in the sibling packs it links to.",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "e32729b07398d9c89b6daa4a8ec83a36d56e79b3ca60452ad91b97385faae53d",
-          "bytes": 14882
+          "sha256": "070971f46fa0dbfae4fe1017c4b9b3aaea3d94dd62840497165a1a01d91f0615",
+          "bytes": 14999
         }
       ]
     },
@@ -185,36 +185,36 @@
     },
     {
       "name": "vsb-image",
-      "description": "Pick the right Visual Sandbox model for any image task and prompt it well. Trigger when the user wants to generate, edit, restyle, upscale, or remove the background from images via the vsb CLI. All execution goes through `vsb run image/<slug>` — sync, ~5–10s for the standard models. Always verify slugs with `vsb models --modality image --json` first.",
+      "description": "Pick the right Visual Sandbox model for any image task and prompt it well. Trigger when the user wants to generate, edit, restyle, upscale, or remove the background from images via the visual CLI. All execution goes through `visual run image/<slug>` — sync, ~5–10s for the standard models. Always verify slugs with `visual models --modality image --json` first.",
       "renamed_from": "image",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "9bc2595278ac49fbd53ab8f1805d2a15f8f07885f9dfc0f9cb2d23cb7a046f8b",
-          "bytes": 26454
+          "sha256": "c2c786a2ea5bd5b69904852cf775677e3013cbcc24224bbc33144413f72f209c",
+          "bytes": 26571
         }
       ]
     },
     {
       "name": "vsb-image-iteration",
-      "description": "Change an image more than once without it falling apart. Read this before the SECOND `vsb run` on the same picture — before chaining a sandbox node's `output_url` into the next run's `image_input`, before \"now make the shirt blue too\", and before any loop that feeds an output back in as an input. Covers generation loss (why every image model degrades on repeated edits), the four workflows that prevent it (prompt stacking, contact sheet, crop and composite, noise repair), and the `output_format` / `resolution` settings that decide the outcome. For writing the prompt itself, read [`vsb-image-prompting`](../vsb-image-prompting/SKILL.md) first.",
+      "description": "Change an image more than once without it falling apart. Read this before the SECOND `visual run` on the same picture — before chaining a sandbox node's `output_url` into the next run's `image_input`, before \"now make the shirt blue too\", and before any loop that feeds an output back in as an input. Covers generation loss (why every image model degrades on repeated edits), the four workflows that prevent it (prompt stacking, contact sheet, crop and composite, noise repair), and the `output_format` / `resolution` settings that decide the outcome. For writing the prompt itself, read [`vsb-image-prompting`](../vsb-image-prompting/SKILL.md) first.",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "87ba5e6c28b828d3bb1c53de16f2fdcee0a61ffb46ac652f30f1defffe998a03",
-          "bytes": 17372
+          "sha256": "cdd0d0533f9db116dded78524bcdc2612cec4175d2d4b5801a09bea8cf797239",
+          "bytes": 17408
         }
       ]
     },
     {
       "name": "vsb-image-prompting",
-      "description": "Canonical prompt-craft skill for every image model in Visual Sandbox (`image/nano-banana*`, `image/gpt-image-2.5-flare`, `image/gpt-image-2`, `image/flux-2-klein-9b`, future slugs). Read before writing any `vsb run image/<slug>` prompt — text-to-image or edit-with-reference. Covers the universal rules, the prompt-anatomy slot list, the reference-image keep / ignore formula (what to take from the reference, what to ignore — watermarks, text overlays, original lighting, original background), and the \"enumerate models before picking cheapest\" rule. Model-specific quirks live in sibling skills (`vsb-nano-banana`, `vsb-ugc-people`).",
+      "description": "Canonical prompt-craft skill for every image model in Visual Sandbox (`image/nano-banana*`, `image/gpt-image-2.5-flare`, `image/gpt-image-2`, `image/flux-2-klein-9b`, future slugs). Read before writing any `visual run image/<slug>` prompt — text-to-image or edit-with-reference. Covers the universal rules, the prompt-anatomy slot list, the reference-image keep / ignore formula (what to take from the reference, what to ignore — watermarks, text overlays, original lighting, original background), and the \"enumerate models before picking cheapest\" rule. Model-specific quirks live in sibling skills (`vsb-nano-banana`, `vsb-ugc-people`).",
       "renamed_from": "image-prompting",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "52034d8ce7e2fee0d0389580852e22a478910ca189f8413e9b9ceda1a0e29a1e",
-          "bytes": 8477
+          "sha256": "ffdc57d2944c5a89ed7eb54abeecb5292878cc74e0694864db0d3a2679b7e53e",
+          "bytes": 8504
         }
       ]
     },
@@ -231,37 +231,37 @@
     },
     {
       "name": "vsb-nano-banana",
-      "description": "Prompt the Nano Banana family (Google's Gemini Image — `image/nano-banana-2-lite`, `image/nano-banana`, `image/nano-banana-2`, `image/nano-banana-pro`) well. Trigger whenever the user is about to call `vsb run image/nano-banana*` or asks how to phrase a prompt for these models — covers the variant picker, edit-mode rules, text rendering, multi-reference blending, and the things this family gets wrong. For the universal prompt-anatomy rules and reference-image subject-anchor pattern, read [`vsb-image-prompting`](../vsb-image-prompting/SKILL.md) first — this skill only adds nano-banana-specific quirks on top.",
+      "description": "Prompt the Nano Banana family (Google's Gemini Image — `image/nano-banana-2-lite`, `image/nano-banana`, `image/nano-banana-2`, `image/nano-banana-pro`) well. Trigger whenever the user is about to call `visual run image/nano-banana*` or asks how to phrase a prompt for these models — covers the variant picker, edit-mode rules, text rendering, multi-reference blending, and the things this family gets wrong. For the universal prompt-anatomy rules and reference-image subject-anchor pattern, read [`vsb-image-prompting`](../vsb-image-prompting/SKILL.md) first — this skill only adds nano-banana-specific quirks on top.",
       "renamed_from": "nano-banana",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "a17002975bc36eb10fd2a30c57f6b24cc45c237efb6acb039e478bd70443ef09",
-          "bytes": 9704
+          "sha256": "8350d77912c0fad66732cc556e2b780210522a208bfb35b6e736dfb2c5c69ecd",
+          "bytes": 9737
         }
       ]
     },
     {
       "name": "vsb-p-video",
-      "description": "Prompt and run Pruna AI's P-Video family well. `video/p-video` is the cheapest video model in Visual Sandbox, with a built-in `draft` toggle that drops cost ~4×, and two newer tiers sit above it. Trigger whenever the user is about to call `vsb run video/p-video*` or asks \"cheapest video model\", \"draft video\", \"iterate fast\", or \"lots of video variations\". Always ask the user **draft or standard** before running. Pairs with the parent [`vsb-video`](../vsb-video/SKILL.md) skill for the async + poll pattern.",
+      "description": "Prompt and run Pruna AI's P-Video family well. `video/p-video` is the cheapest video model in Visual Sandbox, with a built-in `draft` toggle that drops cost ~4×, and two newer tiers sit above it. Trigger whenever the user is about to call `visual run video/p-video*` or asks \"cheapest video model\", \"draft video\", \"iterate fast\", or \"lots of video variations\". Always ask the user **draft or standard** before running. Pairs with the parent [`vsb-video`](../vsb-video/SKILL.md) skill for the async + poll pattern.",
       "renamed_from": "p-video",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "7dac84dce5dab3ca0060bd98deb655de31b327195c06f98d67cd9cb87c0df4e1",
-          "bytes": 8155
+          "sha256": "09a2bedc10dbe51f3791861654dcd534628590dafabc57ffc9712c301ec72fd8",
+          "bytes": 8188
         }
       ]
     },
     {
       "name": "vsb-p-video-prompting",
-      "description": "Canonical prompt-craft skill for Pruna AI's P-Video family in Visual Sandbox: `video/p-video`, `video/p-video-2` and `video/p-video-2-pro`. Read before writing any `vsb run video/p-video*` prompt — text-to-video, image-to-video, or audio-conditioned. Covers the official Pruna slot formula (Subject / Action / Scene / Camera / Lighting / Style / Audio), the image-to-video narration pattern for talking avatars, the DO/DON'T list straight from Pruna's docs, and the `prompt_upsampling` override rule. Pairs with [`vsb-p-video`](../vsb-p-video/SKILL.md) for runtime (draft toggle, pricing, schema, async + poll).",
+      "description": "Canonical prompt-craft skill for Pruna AI's P-Video family in Visual Sandbox: `video/p-video`, `video/p-video-2` and `video/p-video-2-pro`. Read before writing any `visual run video/p-video*` prompt — text-to-video, image-to-video, or audio-conditioned. Covers the official Pruna slot formula (Subject / Action / Scene / Camera / Lighting / Style / Audio), the image-to-video narration pattern for talking avatars, the DO/DON'T list straight from Pruna's docs, and the `prompt_upsampling` override rule. Pairs with [`vsb-p-video`](../vsb-p-video/SKILL.md) for runtime (draft toggle, pricing, schema, async + poll).",
       "renamed_from": "p-video-prompting",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "38a770ebefcf285c15939d119c6407fe4663c1c7227c7a4246e0e80188e7f42f",
-          "bytes": 9626
+          "sha256": "8b834b6f2bce1a714be58100bf416049fa71347d12abcc04db2ec13a70246f01",
+          "bytes": 9632
         }
       ]
     },
@@ -272,8 +272,8 @@
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "42007376011754882f589a3ea5313ab697d44b42c59e297c423a3248d0e6f020",
-          "bytes": 8922
+          "sha256": "ddf730768f461f3f37075162096598a781de9690a90fd9b1132eb3090c613e0c",
+          "bytes": 9009
         }
       ]
     },
@@ -290,18 +290,18 @@
     },
     {
       "name": "vsb-seedance",
-      "description": "Run the ByteDance Seedance family in Visual Sandbox well: `video/seedance-2.5` (up to 30 reference images, reference video and audio lists), `video/seedance-2` (1080p and 4K), `video/seedance-2-fast`, and `video/seedance-2.0-mini`. Trigger whenever the user is about to call `vsb run video/seedance-*`, names Seedance, or asks for reference-driven video: a cast held across shots, a motion copied from a clip, a voice from an audio file, a first and last frame, a video edit, or a video extension. Covers the flags, the reference numbering, the locked aspect and duration rules per task, the price jump for a reference video, and the safety filter. Prompt craft lives in [`vsb-seedance-prompting`](../vsb-seedance-prompting/SKILL.md). Pairs with [`vsb-video`](../vsb-video/SKILL.md) for the async + poll pattern.",
+      "description": "Run the ByteDance Seedance family in Visual Sandbox well: `video/seedance-2.5` (up to 30 reference images, reference video and audio lists), `video/seedance-2` (1080p and 4K), `video/seedance-2-fast`, and `video/seedance-2.0-mini`. Trigger whenever the user is about to call `visual run video/seedance-*`, names Seedance, or asks for reference-driven video: a cast held across shots, a motion copied from a clip, a voice from an audio file, a first and last frame, a video edit, or a video extension. Covers the flags, the reference numbering, the locked aspect and duration rules per task, the price jump for a reference video, and the safety filter. Prompt craft lives in [`vsb-seedance-prompting`](../vsb-seedance-prompting/SKILL.md). Pairs with [`vsb-video`](../vsb-video/SKILL.md) for the async + poll pattern.",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "0bfda82ade174c87c70b5f6a87fe835af6a03cc08fa3ea96fb89cac96bc7145a",
-          "bytes": 18046
+          "sha256": "edb6b0489a614b6853e477842be47e6e9009f759ab55e10c2e4e935d52f3a5c2",
+          "bytes": 18133
         }
       ]
     },
     {
       "name": "vsb-seedance-prompting",
-      "description": "Canonical prompt-craft skill for the ByteDance Seedance family in Visual Sandbox (`video/seedance-2.5`, `video/seedance-2`, `video/seedance-2-fast`, `video/seedance-2.0-mini`). Read before writing any `vsb run video/seedance-*` prompt: text-to-video, reference-to-video, first and last frame, keyframes, storyboard, blockout, video edit, audio edit, or video extension. Built from the official Seedance 2.5 and 2.0 prompt guides. Covers the prompt shape (summary, shot list, notes), the asset binding rule, timestamps versus shot numbers, camera language, action and emotion writing, sound notation, negative control, and the 2.0 versus 2.5 differences. Templates and worked examples live in [references/templates.md](references/templates.md). Runtime, flags and locked parameters live in [`vsb-seedance`](../vsb-seedance/SKILL.md).",
+      "description": "Canonical prompt-craft skill for the ByteDance Seedance family in Visual Sandbox (`video/seedance-2.5`, `video/seedance-2`, `video/seedance-2-fast`, `video/seedance-2.0-mini`). Read before writing any `visual run video/seedance-*` prompt: text-to-video, reference-to-video, first and last frame, keyframes, storyboard, blockout, video edit, audio edit, or video extension. Built from the official Seedance 2.5 and 2.0 prompt guides. Covers the prompt shape (summary, shot list, notes), the asset binding rule, timestamps versus shot numbers, camera language, action and emotion writing, sound notation, negative control, and the 2.0 versus 2.5 differences. Templates and worked examples live in [references/templates.md](references/templates.md). Runtime, flags and locked parameters live in [`vsb-seedance`](../vsb-seedance/SKILL.md).",
       "files": [
         {
           "path": "references/templates.md",
@@ -310,8 +310,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "017e4d1a5487de021e4a3028b4c5d86b339f452634c8eaf1e215005ac3c566c3",
-          "bytes": 11791
+          "sha256": "272d318aa2e4e8f97b01ee1910779e793f79298737c3698c802810ae9fba2b8c",
+          "bytes": 11797
         }
       ]
     },
@@ -343,30 +343,30 @@
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "4e3c008f1ceac902a3d38f9b348bd347a79964b117356c653756927cf1e720e5",
-          "bytes": 10210
+          "sha256": "2cba2f0780356f585f73442545faac31b30511d52e7964a8584585dd59faa44c",
+          "bytes": 10231
         }
       ]
     },
     {
       "name": "vsb-speed",
-      "description": "Bend time in a clip with `vsb video speed` — slow motion, fast motion, speed ramp, motion blur, low shutter, freeze frame, reverse, boomerang, stutter, step printing, stop motion and a seamless infinite loop. Trigger when the user wants to \"slow this down\", \"speed it up\", \"reverse it\", \"make it loop\", \"freeze on that\", \"add motion blur\", \"boomerang this\", or names any time-and-motion technique. Runs locally through ffmpeg: free, nothing uploaded. Pair with `vsb-video` for generating the clip and `vsb-cut` for joining clips.",
+      "description": "Bend time in a clip with `visual video speed` — slow motion, fast motion, speed ramp, motion blur, low shutter, freeze frame, reverse, boomerang, stutter, step printing, stop motion and a seamless infinite loop. Trigger when the user wants to \"slow this down\", \"speed it up\", \"reverse it\", \"make it loop\", \"freeze on that\", \"add motion blur\", \"boomerang this\", or names any time-and-motion technique. Runs locally through ffmpeg: free, nothing uploaded. Pair with `vsb-video` for generating the clip and `vsb-cut` for joining clips.",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "b5ffb25e47f20865918c45f8b90b8dc5c67bb22e2007b853e80854f6e3fdd09a",
-          "bytes": 4837
+          "sha256": "60faf593f1afc1702238f464bf844cdff940a177f733382a9ca3552ecdb22fff",
+          "bytes": 4879
         }
       ]
     },
     {
       "name": "vsb-subtitles",
-      "description": "Add TikTok/CapCut-style word-by-word captions to any video with `vsb video subtitles` — transcribes via Visual Sandbox's `audio/scribe` (ElevenLabs Scribe, word-level timestamps), builds .ass subtitles in one of five caption styles (TikTok word-by-word, MrBeast, highlight, Hormozi, or a rounded box), and burns them in with local ffmpeg. Trigger when the user says \"add subtitles\", \"add captions\", \"caption this video\", \"burn subs\", asks for a caption style, or wants a transcript of a video with timestamps. Accepts a local file or a TikTok/Instagram/YouTube URL.",
+      "description": "Add TikTok/CapCut-style word-by-word captions to any video with `visual video subtitles` — transcribes via Visual Sandbox's `audio/scribe` (ElevenLabs Scribe, word-level timestamps), builds .ass subtitles in one of five caption styles (TikTok word-by-word, MrBeast, highlight, Hormozi, or a rounded box), and burns them in with local ffmpeg. Trigger when the user says \"add subtitles\", \"add captions\", \"caption this video\", \"burn subs\", asks for a caption style, or wants a transcript of a video with timestamps. Accepts a local file or a TikTok/Instagram/YouTube URL.",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "ae7eea122784ccf8b27c1b6ff6bc087e76991ce15ec7bebc5cbd4acdeea7d629",
-          "bytes": 5953
+          "sha256": "cc016f91a0fe7a582be7c5ad0de237ac0838c5d25438720a072e996ec7ddd28a",
+          "bytes": 6001
         }
       ]
     },
@@ -394,12 +394,12 @@
     },
     {
       "name": "vsb-timeline",
-      "description": "Build an edit on a timeline with `vsb video timeline` — lay shots end to end, join them with transitions, trim them, put music or a voice under them, and lay a logo or a title on top. The timeline is a JSON file that survives between commands and between sessions, so the edit can be read back, changed and rendered later. Trigger when the user wants to \"edit these together\", \"put this on a timeline\", \"add music under it\", \"put a title over that shot\", \"make it shorter\", \"what is on the timeline\", or is assembling more than two clips. Runs locally through ffmpeg: free, nothing uploaded. Pair with `vsb-video` for generating the shots and `vsb-cut` for a single named film transition.",
+      "description": "Build an edit on a timeline with `visual video timeline` — lay shots end to end, join them with transitions, trim them, put music or a voice under them, and lay a logo or a title on top. The timeline is a JSON file that survives between commands and between sessions, so the edit can be read back, changed and rendered later. Trigger when the user wants to \"edit these together\", \"put this on a timeline\", \"add music under it\", \"put a title over that shot\", \"make it shorter\", \"what is on the timeline\", or is assembling more than two clips. Runs locally through ffmpeg: free, nothing uploaded. Pair with `vsb-video` for generating the shots and `vsb-cut` for a single named film transition.",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "7e698b065699a4e85adbb643542267d9281ea15463c4f3567f512abf7d09c6e2",
-          "bytes": 12352
+          "sha256": "46837729bdd4fef53aea962126da1ecbaa535a92463920a6a902437f024ee868",
+          "bytes": 12502
         }
       ]
     },
@@ -416,13 +416,13 @@
     },
     {
       "name": "vsb-ugc-people",
-      "description": "Prompt AI image models to produce UGC-style photos of a single person for 9:16 paid ad creative (TikTok, Reels, Shorts). Covers two distinct formats — selfie / phone-camera POV (handheld, hook shot) and locked-off talking-head testimonial (single frame meant to look like a real creator on a tripod). Trigger when the user asks for \"UGC ad\", \"AI influencer photo\", \"creator selfie\", \"talking head ad frame\", \"ugc style\", \"fake iPhone photo of a person\", or is about to run `vsb run image/<slug>` for a person shot intended to look like real UGC. Pairs with the `vsb-nano-banana` skill for prompt craft and the `vsb-image` skill for picking a model.",
+      "description": "Prompt AI image models to produce UGC-style photos of a single person for 9:16 paid ad creative (TikTok, Reels, Shorts). Covers two distinct formats — selfie / phone-camera POV (handheld, hook shot) and locked-off talking-head testimonial (single frame meant to look like a real creator on a tripod). Trigger when the user asks for \"UGC ad\", \"AI influencer photo\", \"creator selfie\", \"talking head ad frame\", \"ugc style\", \"fake iPhone photo of a person\", or is about to run `visual run image/<slug>` for a person shot intended to look like real UGC. Pairs with the `vsb-nano-banana` skill for prompt craft and the `vsb-image` skill for picking a model.",
       "renamed_from": "ugc-people",
       "files": [
         {
           "path": "references/model-notes.md",
-          "sha256": "9b9d00667412b07e7befef5c7bd7eb918bd9a915b7a55fcb4ff823b5e0947525",
-          "bytes": 8992
+          "sha256": "2e92bf3d84b509f2e07be6c23b5a252cd2090a5a84d7c83caaae096bf05568f5",
+          "bytes": 9013
         },
         {
           "path": "references/selfie-pov.md",
@@ -436,31 +436,31 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "94b320d2005f84dcf8c766a7901c15a13e7b6c55f85aeb1fdc405f375cb486d2",
-          "bytes": 9862
+          "sha256": "a0a58ca96d90dac68e1eb1389b5f16cede9000713802eda858295795a48c9893",
+          "bytes": 9877
         }
       ]
     },
     {
       "name": "vsb-vector",
-      "description": "Make, edit and animate SVG files with Visual Sandbox. Trigger when the user asks for an SVG, a vector, a logo, an icon, an animated logo or loading state, a cut file (Cricut, laser, CNC, embroidery), or wants to \"vectorize\" a raster image via the vsb CLI. `vector/quiver-arrow-2` is the default: it writes an SVG from a prompt, vectorizes a raster, edits an SVG you already have, and animates one into a loop. For a detailed illustration, generate a flat raster with an image model first and trace it with `vector/recraft-vectorize`. Always ask the user how many colours the SVG must have before you run anything.",
+      "description": "Make, edit and animate SVG files with Visual Sandbox. Trigger when the user asks for an SVG, a vector, a logo, an icon, an animated logo or loading state, a cut file (Cricut, laser, CNC, embroidery), or wants to \"vectorize\" a raster image via the visual CLI. `vector/quiver-arrow-2` is the default: it writes an SVG from a prompt, vectorizes a raster, edits an SVG you already have, and animates one into a loop. For a detailed illustration, generate a flat raster with an image model first and trace it with `vector/recraft-vectorize`. Always ask the user how many colours the SVG must have before you run anything.",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "b9538978968b2883293920a6022e8937fe06be4ec625c6c1614ad86e44d352dc",
-          "bytes": 12770
+          "sha256": "a7f08be3cde397bfc1e906ee9a41f8cd7b22106116b0e91ed489bfe3a26893f0",
+          "bytes": 12848
         }
       ]
     },
     {
       "name": "vsb-video",
-      "description": "Generate or edit video with Visual Sandbox. Trigger when the user wants text-to-video, image-to-video, or motion-control video via the vsb CLI. Always uses async + status polling — video runs take 30s–3min. Verify slugs with `vsb models --modality video --json`. Read it before any video in which people speak: it picks the speech and lip-sync path, and the price of each.",
+      "description": "Generate or edit video with Visual Sandbox. Trigger when the user wants text-to-video, image-to-video, or motion-control video via the visual CLI. Always uses async + status polling — video runs take 30s–3min. Verify slugs with `visual models --modality video --json`. Read it before any video in which people speak: it picks the speech and lip-sync path, and the price of each.",
       "renamed_from": "video",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "ddfb31cdf492a36711734c24d731bae96b7252e5245318104ade2aa8ca60e7dc",
-          "bytes": 32935
+          "sha256": "116b25e04813472a9cf1bc00d426994a87ed2a9a2c6beceba7c67d6be660eebb",
+          "bytes": 33073
         }
       ]
     },

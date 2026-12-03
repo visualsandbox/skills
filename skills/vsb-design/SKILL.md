@@ -1,7 +1,7 @@
 ---
 name: vsb-design
 description: >
-  Make designs on the Visual Sandbox canvas with `vsb design` (or the
+  Make designs on the Visual Sandbox canvas with `visual design` (or the
   `create_design` MCP tool): web pages, app screens, cards, posters and vector
   drawings, organized in named layers like a Figma file, and exported as HTML,
   React, SVG or PNG. Trigger when the user wants to "design a page", "mock up
@@ -26,26 +26,26 @@ The canvas, the HTML export and the React export are drawn by the same
 browser engine from the same document, so they match pixel for pixel.
 
 ```bash
-vsb design new hero.html --name "Landing hero" --width 1440 --height 900
-vsb design export "Landing hero" -f png -o hero.png   # look at it, then fix it
-vsb design update "Landing hero" hero.html --version 1
-vsb design export "Landing hero" -f react             # landing-hero.jsx
+visual design new hero.html --name "Landing hero" --width 1440 --height 900
+visual design export "Landing hero" -f png -o hero.png   # look at it, then fix it
+visual design update "Landing hero" hero.html --version 1
+visual design export "Landing hero" -f react             # landing-hero.jsx
 ```
 
 ## The loop
 
 1. Write the file: `page.html`, or `drawing.js` for a drawing. Build a page
    with more than one section in sections (see below).
-2. `vsb design new <file> --name "<what it is>" --width <px> --height <px>`.
-3. `vsb design export <design> -f png -o check.png`, and **look at the PNG**.
+2. `visual design new <file> --name "<what it is>" --width <px> --height <px>`.
+3. `visual design export <design> -f png -o check.png`, and **look at the PNG**.
    Read it with your image tool. Never report a design you have not looked at.
    Read the `warnings` the write printed too.
-4. Fix what is wrong, then `vsb design update <design> <file> --version <n>`.
+4. Fix what is wrong, then `visual design update <design> <file> --version <n>`.
 5. Give the person the canvas link the command printed.
 
 `<design>` is the node uuid or the design's name. `--version` is the version
 you last read. When the person changed the design since, the write is refused
-with a 409: read it again (`vsb design get`) and apply your change to that.
+with a 409: read it again (`visual design get`) and apply your change to that.
 
 **The person edits by hand too.** On the canvas they reorder layers inside
 auto layout and by dragging rows in the layer tree, move and resize layers
@@ -62,10 +62,10 @@ section at a time, so the person sees it grow and can stop you early.
 
 1. Write the outline: the whole `<style>` block, the root, and one empty
    frame for each section, each with its `data-name`.
-2. `vsb design new outline.html`, then give the person the canvas link.
+2. `visual design new outline.html`, then give the person the canvas link.
 3. Write the sections from top to bottom, one file each. The root element
    of the file carries the `data-name` of its section.
-4. `vsb design update Home hero.html --layer Hero --version <n>` for each
+4. `visual design update Home hero.html --layer Hero --version <n>` for each
    section. Each write adds one to the version.
 5. Export the PNG after the last section, and look at it.
 
@@ -89,14 +89,14 @@ A card, a screen or a drawing is one write. Over MCP, the order is the same:
 
 | Command | Does |
 |---|---|
-| `vsb design` | List the designs on this canvas |
-| `vsb design new <file>` | Put a design on the canvas. `.html`, `.svg`, a `.js` drawing, or `-` for stdin |
-| `vsb design layers [design]` | Print the layer tree, with each layer's index and kind. The picked layer is marked |
-| `vsb design get [design]` | Print the HTML. `--layer <path>` prints one layer, `--layer picked` the one the person picked. `-o file` writes it |
-| `vsb design update <design> <file>` | Replace the design. `--layer <path>` replaces one layer only |
-| `vsb design move <design> --layer <path> --before\|--after\|--into <path>` | Rearrange: move one layer to another place. Nothing else is rewritten |
-| `vsb design export [design] -f html\|react\|svg\|png` | Save a file. `--scale 2` for a retina PNG. PNG needs Chrome. `--layer <path>` saves one frame alone as html |
-| `vsb design delete <design>` | Delete the design and its node. No undo, so name the design; it never means the picked one |
+| `visual design` | List the designs on this canvas |
+| `visual design new <file>` | Put a design on the canvas. `.html`, `.svg`, a `.js` drawing, or `-` for stdin |
+| `visual design layers [design]` | Print the layer tree, with each layer's index and kind. The picked layer is marked |
+| `visual design get [design]` | Print the HTML. `--layer <path>` prints one layer, `--layer picked` the one the person picked. `-o file` writes it |
+| `visual design update <design> <file>` | Replace the design. `--layer <path>` replaces one layer only |
+| `visual design move <design> --layer <path> --before\|--after\|--into <path>` | Rearrange: move one layer to another place. Nothing else is rewritten |
+| `visual design export [design] -f html\|react\|svg\|png` | Save a file. `--scale 2` for a retina PNG. PNG needs Chrome. `--layer <path>` saves one frame alone as html |
+| `visual design delete <design>` | Delete the design and its node. No undo, so name the design; it never means the picked one |
 
 `[design]` may be left out on the commands that read: it is then the design
 the person picked or selected on the canvas.
@@ -161,7 +161,7 @@ the design out with flexbox, not with coordinates.
 ## Write the HTML so it draws the same everywhere
 
 - **Send the body, not a page:** a `<style>` block, then one root element the
-  size of the artboard. `vsb` wraps it in the page. A full page also works.
+  size of the artboard. `visual` wraps it in the page. A full page also works.
 - **Style the root element, not `body`.** The React export has no `<body>`,
   so a `body { }` rule does not reach it.
 - **Set `font-family` on the root.** Load web fonts with an `@import` from
@@ -171,7 +171,7 @@ the design out with flexbox, not with coordinates.
 - **Classes in the `<style>` block, not Tailwind.** Nothing runs in a design,
   so Tailwind classes resolve to nothing.
 - **No scripts, no forms, no event handlers.** Nothing runs; the export drops them.
-- **Images by `https` URL.** Generate a picture with `vsb run` first, then put
+- **Images by `https` URL.** Generate a picture with `visual run` first, then put
   its URL in an `<img>` layer. A logo or an icon can be an inline `<svg>`: name each shape in it.
 
 Common artboards: 1440 × 900 (desktop hero), 1440 × 3200 (desktop page),
@@ -207,9 +207,9 @@ Read the layer, change it, and write back only it. The rest of the document
 stays byte for byte, and a big design does not travel twice.
 
 ```bash
-vsb design get "Landing hero" --layer CTAs -o ctas.html
+visual design get "Landing hero" --layer CTAs -o ctas.html
 # edit ctas.html — keep data-name="CTAs" on its root element
-vsb design update "Landing hero" ctas.html --layer CTAs --version 4
+visual design update "Landing hero" ctas.html --layer CTAs --version 4
 ```
 
 The file replaces the whole layer element, the tag with its `data-name`
@@ -223,23 +223,23 @@ its row in the layer tree. "Make this bigger", "change this", "move this
 under the headline" mean that frame.
 
 ```bash
-vsb design get --layer picked -o part.html   # the picked frame, from the selected design
+visual design get --layer picked -o part.html   # the picked frame, from the selected design
 # prints: Wrote part.html  layer Hero/Body/CTAs, v7
-vsb design update <design> part.html --layer Hero/Body/CTAs --version 7
+visual design update <design> part.html --layer Hero/Body/CTAs --version 7
 ```
 
 Read with `picked`, then **write to the path the read printed, never to
 `picked`**: the person may pick another frame while you work, and a write to
 `picked` would land on it. The server refuses `picked` in a write.
-`vsb sandbox selection --json` shows the same pick as `layer`.
+`visual sandbox selection --json` shows the same pick as `layer`.
 
 ## Rearrange
 
 Move a layer to another place without rewriting its parent:
 
 ```bash
-vsb design move Home --layer Hero/Logos --before Hero/CTAs --version 7
-vsb design move Home --layer Footer/Links --into Hero/Nav --version 8
+visual design move Home --layer Hero/Logos --before Hero/CTAs --version 7
+visual design move Home --layer Footer/Links --into Hero/Nav --version 8
 ```
 
 `--before` and `--after` put it beside another layer; `--into` puts it last
@@ -249,7 +249,7 @@ box the layout reflows around it. A layer cannot move into itself.
 ## Drawings
 
 A `.js` file is a drawing. Its default export gets a Canvas 2D context, and
-`vsb` records every call as SVG, so the result is a vector file that you can
+`visual` records every call as SVG, so the result is a vector file that you can
 also draw on a `<canvas>`. The file runs on your machine; nothing runs on the
 server.
 

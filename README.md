@@ -18,12 +18,12 @@ That adds the `visual-sandbox` MCP server at `https://visualsandbox.com/mcp`.
 The first tool call opens a browser, you press Approve, and it is connected.
 No token to copy. Then `/image a red bicycle in the rain` works straight away.
 
-**A skill library for the `vsb` CLI.** Each skill is a single `SKILL.md` (plus
+**A skill library for the `visual` CLI.** Each skill is a single `SKILL.md` (plus
 optional `references/`) with YAML frontmatter the agent runtime reads to decide
-when the skill applies. The CLI embeds them in its binary and `vsb setup`
+when the skill applies. The CLI embeds them in its binary and `visual setup`
 writes them to `~/.claude/skills/`.
 
-Both surfaces do the same work. The `vsb` trunk skill opens with
+Both surfaces do the same work. The `visual` trunk skill opens with
 [Two ways to run](skills/vsb/SKILL.md#two-ways-to-run-mcp-tools-or-the-cli),
 which sends an agent holding MCP tools to
 [the MCP reference](skills/vsb/references/mcp.md) and everyone else to the CLI.
@@ -48,7 +48,7 @@ the asset library and brand themes (`search_assets`, `update_asset`,
 `list_themes`, `get_theme`, `update_theme`, `extract_theme`), film projects
 (`create_film_project`, `get_film_project`, `update_film_project`,
 `list_film_projects`, `assemble_film`), `render_html_video`,
-`render_html_image` and `submit_feedback` — one for each `vsb` command. Add the
+`render_html_image` and `submit_feedback` — one for each `visual` command. Add the
 server on its own, without the plugin:
 
 ```bash
@@ -61,7 +61,7 @@ Every generation is charged to the connected account. Nothing is free.
 
 | Skill | Purpose |
 |-------|---------|
-| [`vsb`](skills/vsb/) | Top-level guide to the `vsb` CLI — auth, run, status, presets, agent rules |
+| [`vsb`](skills/vsb/) | Top-level guide to the `visual` CLI — auth, run, status, presets, agent rules |
 | [`vsb-image`](skills/vsb-image/) | Pick the right image model and prompt it well |
 | [`vsb-video`](skills/vsb-video/) | Generate / edit video — async + status polling |
 | [`vsb-audio`](skills/vsb-audio/) | Generate sound effects, ambient audio, speech |
@@ -106,24 +106,24 @@ Every generation is charged to the connected account. Nothing is free.
 ```bash
 # One-shot install of the binary + default skill bundle + auth
 curl -fsSL https://visualsandbox.com/install.sh | sh
-vsb setup
+visual setup
 ```
 
-`vsb setup` writes the default bundle (`vsb`, `vsb-presets`, `vsb-image`, `vsb-image-prompting`, `vsb-video`, `vsb-audio`) into `~/.claude/skills/` so Claude Code finds them in every project. Pass `--project` to install into `./.claude/skills/` instead (committable, per-project, shared via git).
+`visual setup` writes the default bundle (`visual`, `vsb-presets`, `vsb-image`, `vsb-image-prompting`, `vsb-video`, `vsb-audio`) into `~/.claude/skills/` so Claude Code finds them in every project. Pass `--project` to install into `./.claude/skills/` instead (committable, per-project, shared via git).
 
 ```bash
 # Skills only — skip auth (re-run after editing locally)
-vsb setup --skills-only
+visual setup --skills-only
 
 # Pick individual skills
-vsb skills install nano-banana
-vsb skills install ugc-people --project
+visual skills install nano-banana
+visual skills install ugc-people --project
 
 # Refresh installed skills to the latest version baked into the binary
-vsb skills update
+visual skills update
 ```
 
-Agents working with `vsb` should follow [`cli-install.md`](cli-install.md) for the full install playbook — covers PATH issues, token recovery, and the first-run verify.
+Agents working with `visual` should follow [`cli-install.md`](cli-install.md) for the full install playbook — covers PATH issues, token recovery, and the first-run verify.
 
 ### Other agents
 
@@ -161,22 +161,22 @@ skills/
 
 ## How the CLI consumes this
 
-`vsb` embeds these skills directly into the binary at build time — every
+`visual` embeds these skills directly into the binary at build time — every
 release ships a snapshot of `skills/`, sha256-verified against `index.json`.
-`vsb setup` / `vsb skills install` write from the embedded bundle with
+`visual setup` / `visual skills install` write from the embedded bundle with
 zero network calls.
 
 Power users can opt into the live registry instead of the embedded copy:
 
 ```bash
-vsb skills install nano-banana --remote
+visual skills install nano-banana --remote
 # or for the whole session:
-VSB_SKILLS_REMOTE=1 vsb setup --skills-only
+VISUAL_SKILLS_REMOTE=1 visual setup --skills-only
 ```
 
 Remote mode pulls from `https://raw.githubusercontent.com/visualsandbox/skills/main/skills/`,
-caches in `~/.vsb/skills-cache/`, and verifies sha256 against the live `index.json`.
-Pin to a tag, branch, or sha with `VSB_SKILLS_REF=v0.3 vsb setup --skills-only`.
+caches in `~/.visual/skills-cache/`, and verifies sha256 against the live `index.json`.
+Pin to a tag, branch, or sha with `VISUAL_SKILLS_REF=v0.3 visual setup --skills-only`.
 
 ## Contributing
 

@@ -4,7 +4,7 @@ description: >
   Canonical prompt-craft skill for every image model in Visual Sandbox
   (`image/nano-banana*`, `image/gpt-image-2.5-flare`, `image/gpt-image-2`,
   `image/flux-2-klein-9b`, future
-  slugs). Read before writing any `vsb run image/<slug>` prompt — text-to-image
+  slugs). Read before writing any `visual run image/<slug>` prompt — text-to-image
   or edit-with-reference. Covers the universal rules, the prompt-anatomy slot
   list, the reference-image keep / ignore formula (what to take from the
   reference, what to ignore — watermarks, text overlays, original lighting,
@@ -88,11 +88,11 @@ Pro tier of nano-banana takes up to 14 refs. Standard models: 1–3.
 **data**, not memory. Prices change weekly. Memorized prices go stale.
 
 ```bash
-vsb models --modality image --json \
+visual models --modality image --json \
   | jq -r '.models[] | "\(.category)/\(.slug)"' \
   | while read s; do
       printf "%-50s " "$s"
-      vsb pricing "$s" --json 2>/dev/null \
+      visual pricing "$s" --json 2>/dev/null \
         | jq -r '.user_cost_estimate // "tiered(\(.tiers | length // 0))"'
     done | sort -k2 -n
 ```
@@ -100,7 +100,7 @@ vsb models --modality image --json \
 Models with `user_cost_estimate: null` are **tiered** (cost depends on
 quality/resolution input, e.g. `nano-banana-pro`, `gpt-image-2.5-flare`,
 `gpt-image-2`). Don't drop
-them — inspect `vsb pricing <slug> --json` to read the tier table and pick
+them — inspect `visual pricing <slug> --json` to read the tier table and pick
 the cheapest tier you can live with.
 
 Cheapest row wins **only when the user asked for cheapest and the task is
@@ -115,7 +115,7 @@ premium run beats three cheap retries.
 Then verify the pick supports refs:
 
 ```bash
-vsb schema image/<slug> --json | jq '.inputs.image_input'
+visual schema image/<slug> --json | jq '.inputs.image_input'
 ```
 
 `null` → no reference editing. Bump up the ladder until you find one.
@@ -124,10 +124,10 @@ vsb schema image/<slug> --json | jq '.inputs.image_input'
 as repeated flags (`--image_input a --image_input b`) or as a JSON-array
 string (`--image_input '["a","b"]'`). The CLI auto-wraps a single bare
 string, but mixed forms with other agents may emit a single bare value —
-use `vsb run <slug> --help` to confirm the array shape before composing
+use `visual run <slug> --help` to confirm the array shape before composing
 the command.
 
-(Future: `vsb pricing --modality image --all` should ship as a built-in — see vsb CLI backlog.)
+(Future: `visual pricing --modality image --all` should ship as a built-in — see visual CLI backlog.)
 
 ## Vocabulary banks (one-liners)
 
@@ -148,7 +148,7 @@ the command.
 
 ## Pre-flight checklist
 
-Before `vsb run`:
+Before `visual run`:
 
 1. Subject named (age / hair / skin / build)?
 2. Camera + lens + light + grade picked?

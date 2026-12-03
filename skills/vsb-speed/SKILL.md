@@ -1,7 +1,7 @@
 ---
 name: vsb-speed
 description: >
-  Bend time in a clip with `vsb video speed` — slow motion, fast motion, speed
+  Bend time in a clip with `visual video speed` — slow motion, fast motion, speed
   ramp, motion blur, low shutter, freeze frame, reverse, boomerang,
   stutter, step printing, stop motion and a seamless infinite loop.
   Trigger when the user wants to "slow this down", "speed it up",
@@ -12,7 +12,7 @@ description: >
 license: Proprietary. See LICENSE for the terms.
 ---
 
-# Bend time with vsb
+# Bend time with visual
 
 Twelve of the twenty-one techniques on
 [visualsandbox.com/cinematic-techniques/time-and-motion/](https://visualsandbox.com/cinematic-techniques/time-and-motion/)
@@ -20,8 +20,8 @@ are a transform of footage you already have. This command makes those, locally,
 for nothing.
 
 ```bash
-vsb video speed slow-motion horse.mp4 --factor 4 --json
-vsb video speed --list --json      # the twelve, and the nine that need the model
+visual video speed slow-motion horse.mp4 --factor 4 --json
+visual video speed --list --json      # the twelve, and the nine that need the model
 ```
 
 **ffmpeg must be installed.** `brew install ffmpeg` on macOS.
@@ -48,7 +48,7 @@ vsb video speed --list --json      # the twelve, and the nine that need the mode
 `bullet-time`, `frozen-in-motion`, `moonwalk`, `time-lapse`,
 `timelapse-landscape`, `timelapse-human`, `timelapse-glam`, `long-take` and
 `one-er` need the model. Asking for one by name returns the reason and the
-`vsb run video/p-video` line to use instead, so there is no flag to hunt for.
+`visual run video/p-video` line to use instead, so there is no flag to hunt for.
 
 The short version: ffmpeg cannot orbit frozen action, cannot hold one figure
 still while the rest of the frame moves, and cannot turn ten seconds into an
@@ -61,7 +61,7 @@ were really shot gets filled with repeats. That judders. `--smooth` draws the
 missing frames instead, with motion interpolation:
 
 ```bash
-vsb video speed slow-motion clip.mp4 --factor 4 --smooth
+visual video speed slow-motion clip.mp4 --factor 4 --smooth
 ```
 
 It is far better to watch and much slower to render — about twenty seconds of
@@ -74,7 +74,7 @@ once.
 a quarter of life, 2 is double.
 
 ```bash
-vsb video speed speed-ramp chase.mp4 --ramp 0:1,4:0.2,8:1
+visual video speed speed-ramp chase.mp4 --ramp 0:1,4:0.2,8:1
 ```
 
 The speed glides between the points rather than stepping, because the clip is
@@ -90,7 +90,7 @@ you named.
 frame the player loops back to is the frame already on screen.
 
 ```bash
-vsb video speed infinite-loop sun.mp4 --blend 1
+visual video speed infinite-loop sun.mp4 --blend 1
 ```
 
 The clip loses the blend from its length. Keep the light and the background
@@ -104,11 +104,11 @@ command's.
 - **A boomerang has no sound.** Reversed audio is a noise. `reverse-motion`
   keeps it, because there the reversal is the point.
 - **`reverse` holds the whole clip in memory.** Fine for ten seconds of 1080p,
-  not for a long file. Trim first with `vsb video crop`.
+  not for a long file. Trim first with `visual video crop`.
 - **`stop-motion` and `stutter` are the same engine.** The difference is the
   step and the absence of blur. Stop motion reads because nothing smears.
 - **Smear before you step.** `step-printing` does this for you: the trails come
   from the motion that was really there, so averaging the held frames
   afterwards would change nothing.
-- **`vsb video speed` is CLI-only.** The MCP server is hosted and cannot reach local
-  files, the same as `vsb video cut`, `vsb video crop`, `vsb video subtitles` and `vsb video download`.
+- **`visual video speed` is CLI-only.** The MCP server is hosted and cannot reach local
+  files, the same as `visual video cut`, `visual video crop`, `visual video subtitles` and `visual video download`.

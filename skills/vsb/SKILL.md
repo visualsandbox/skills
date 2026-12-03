@@ -1,21 +1,23 @@
 ---
 name: vsb
 description: >
-  Use the vsb CLI to generate AI media via Visual Sandbox — image, video,
+  Use the visual CLI to generate AI media via Visual Sandbox — image, video,
   audio, 3D, vector. This is THE Visual Sandbox skill — its name is "vsb",
   not "visual-sandbox". Trigger when the user mentions "Visual Sandbox" in
-  any form, "vsb", "nano banana", "generate an image/video/audio", "run a
+  any form, "vsb", "visual CLI", "nano banana", "generate an image/video/audio", "run a
   model", or asks to produce media via shell. Also trigger when the user
   wants a UI, a web page, a landing page, an app screen or a mock-up built:
-  that is `vsb design` (free, editable layers), so read `vsb-design`.
-  Covers both surfaces: the visual-sandbox MCP tools and the vsb CLI.
+  that is `visual design` (free, editable layers), so read `vsb-design`.
+  Covers both surfaces: the visual-sandbox MCP tools and the visual CLI.
   Always pipe through --json when output will be parsed by an agent.
 license: Proprietary. See LICENSE for the terms.
 ---
 
-# Visual Sandbox: the MCP tools and the vsb CLI
+# Visual Sandbox: the MCP tools and the visual CLI
 
-`vsb` is the Visual Sandbox command-line tool. Pretty output for humans, structured JSON for agents. Every successful run charges the configured account — costs are real.
+`visual` is the Visual Sandbox command-line tool. Pretty output for humans, structured JSON for agents. Every successful run charges the configured account — costs are real.
+
+`vsb` is its old name and runs the same binary. If `visual` is not found, run `vsb` once: it updates itself and adds `visual`.
 
 For full reference (every command, every flag, every exit code), see
 [references/full-reference.md](references/full-reference.md).
@@ -32,7 +34,7 @@ image comes back in the answer, and there is nothing to download. Read
 and the four CLI rules that do not apply there (background shells,
 `--download`, `open -a Preview`, `--json`).
 
-**Otherwise use the `vsb` CLI, described below.**
+**Otherwise use the `visual` CLI, described below.**
 
 Pick one surface for a task and stay on it. Everything about prompt craft,
 model choice, cost and share links is the same either way.
@@ -40,28 +42,28 @@ model choice, cost and share links is the same either way.
 ## Critical rules (read first)
 
 1. **Always pass `--json` when an agent will read the output.** Pretty mode is human-only and is unstable across versions. (Output also auto-switches to JSON when stdout is piped — but be explicit.)
-2. **Never invent slugs.** Use `vsb models "<query>" --json` to discover, then `vsb schema <category>/<slug> --json` to verify before `vsb run`.
+2. **Never invent slugs.** Use `visual models "<query>" --json` to discover, then `visual schema <category>/<slug> --json` to verify before `visual run`.
 3. **Slugs are `<category>/<name>`.** Examples: `image/nano-banana`, `video/veo-3.1`, `audio/elevenlabs-sound-fx`. Some names contain a slash (`vector/google/gemini-3.1-pro`) — keep them as one token.
-4. **Inspect schema before running.** `vsb schema <slug> --json` shows exact field names, types, defaults, enums, and which are required.
+4. **Inspect schema before running.** `visual schema <slug> --json` shows exact field names, types, defaults, enums, and which are required.
 5. **Local saves are opt-in — ask the user first, including where.** Never pass `--download` by default. Every run already lands on their canvas at `https://visualsandbox.com/sandbox/`, so a local copy is optional. Ask once per session ("Want these saved locally? Current folder or somewhere else?") and remember the answer — bare `--download` writes to the current working directory; pass a path (`--download ./renders/`) to save elsewhere. When they do want files, use `--download`, never `curl` — the CLI handles auth headers, redirects, and naming templates (`{request_id}`, `{index}`, `{ext}`).
-   When the user did **not** opt into local saves, present the result as its share page, not a raw CDN URL: `https://visualsandbox.com/share/<job_id>/` (against local dev, same path on the dev host, e.g. `http://127.0.0.1:8000/share/<job_id>/`). The `job_id` from `vsb run`/`vsb status` *is* the generation uuid the share page expects. Raw `cdn.visualsandbox.com` URLs are for machine use only — chaining a result into the next run (`--image_urls`, `image_input`), never as the user-facing "here's your image" link.
-6. **Never run a generation in the foreground.** Start every `vsb run` in a background shell (Claude Code: `run_in_background: true`), note the id, and keep working — the harness notifies you when it exits. Image is sync (~5–10s) so the background shell itself is the wait; video and audio are async, so add `--async` and poll. A generation must never hold the turn hostage — see [Background generations](#background-generations-keep-the-conversation-free).
-7. **Estimate cost first.** `vsb pricing <category>/<slug> --json` returns `user_cost_estimate`. Show it to the user before running expensive video models. Before a batch of more than about $10, say the full price of the batch and run one pilot first. For a video in which people speak, read [`vsb-video` → People who talk](../vsb-video/SKILL.md#people-who-talk-pick-the-sound-path-before-you-spend) before the first run.
-8. **Auth.** Run `vsb setup` once — opens a browser to issue an API key, writes it to `~/.vsb/config.json`. Or set `VSB_API_KEY` in the env / `.env`. `vsb pricing` and most write endpoints require auth.
-9. **Every `vsb run` auto-attaches to the user's live sandbox.** Each completed generation becomes a draggable node on `https://visualsandbox.com/sandbox/`. To opt out for a one-off script, pass `--no-sandbox`. To target a non-default sandbox, pass `--sandbox-uuid <uuid>`. Runs with `n>1` (currently `image/gpt-image-2` and `image/gpt-image-2.5-flare`) drop **one node per output image**; each gets its own `output_index` (0..N-1) so every variant is reachable on the canvas.
+   When the user did **not** opt into local saves, present the result as its share page, not a raw CDN URL: `https://visualsandbox.com/share/<job_id>/` (against local dev, same path on the dev host, e.g. `http://127.0.0.1:8000/share/<job_id>/`). The `job_id` from `visual run`/`visual status` *is* the generation uuid the share page expects. Raw `cdn.visualsandbox.com` URLs are for machine use only — chaining a result into the next run (`--image_urls`, `image_input`), never as the user-facing "here's your image" link.
+6. **Never run a generation in the foreground.** Start every `visual run` in a background shell (Claude Code: `run_in_background: true`), note the id, and keep working — the harness notifies you when it exits. Image is sync (~5–10s) so the background shell itself is the wait; video and audio are async, so add `--async` and poll. A generation must never hold the turn hostage — see [Background generations](#background-generations-keep-the-conversation-free).
+7. **Estimate cost first.** `visual pricing <category>/<slug> --json` returns `user_cost_estimate`. Show it to the user before running expensive video models. Before a batch of more than about $10, say the full price of the batch and run one pilot first. For a video in which people speak, read [`vsb-video` → People who talk](../vsb-video/SKILL.md#people-who-talk-pick-the-sound-path-before-you-spend) before the first run.
+8. **Auth.** Run `visual setup` once — opens a browser to issue an API key, writes it to `~/.visual/config.json`. Or set `VISUAL_API_KEY` in the env / `.env`. `visual pricing` and most write endpoints require auth.
+9. **Every `visual run` auto-attaches to the user's live sandbox.** Each completed generation becomes a draggable node on `https://visualsandbox.com/sandbox/`. To opt out for a one-off script, pass `--no-sandbox`. To target a non-default sandbox, pass `--sandbox-uuid <uuid>`. Runs with `n>1` (currently `image/gpt-image-2` and `image/gpt-image-2.5-flare`) drop **one node per output image**; each gets its own `output_index` (0..N-1) so every variant is reachable on the canvas.
     **Name that canvas after the work.** See rule 13.
-    **File each result into a folder.** The sandbox keeps every file in folders in the cloud. Pass `--folder <name>` to `vsb run` (one level, no slash, such as `logos` or `scene-2`). `vsb sandbox nodes --json` shows each item's `folder`; use a folder the person already has when one fits. With no `--folder`, a result goes to `outputs`. `--download` then saves the file to `./<folder>/<name>`. Never move an item the person placed; `vsb sandbox organize` only when they ask to tidy.
-10. **Selection-aware prompts.** When the user's request references "this", "him", "the image", "selected", "that one" — or anything that implies a subject already on screen — call `vsb sandbox selection --json` first. Returns the node(s) the user has selected on the canvas: prompt, model, output URL. Pass the `output_url` as the input image to the next `vsb run` (e.g. `--image_urls "[\"<url>\"]"` for nano-banana). If selection is empty, ask the user to click a node before continuing.
+    **File each result into a folder.** The sandbox keeps every file in folders in the cloud. Pass `--folder <name>` to `visual run` (one level, no slash, such as `logos` or `scene-2`). `visual sandbox nodes --json` shows each item's `folder`; use a folder the person already has when one fits. With no `--folder`, a result goes to `outputs`. `--download` then saves the file to `./<folder>/<name>`. Never move an item the person placed; `visual sandbox organize` only when they ask to tidy.
+10. **Selection-aware prompts.** When the user's request references "this", "him", "the image", "selected", "that one" — or anything that implies a subject already on screen — call `visual sandbox selection --json` first. Returns the node(s) the user has selected on the canvas: prompt, model, output URL. Pass the `output_url` as the input image to the next `visual run` (e.g. `--image_urls "[\"<url>\"]"` for nano-banana). If selection is empty, ask the user to click a node before continuing.
     **Chain it once, never twice.** That `output_url` is a generated image; feeding a generated image back in as `image_input` a second time compounds quality loss on every pass. Before a second edit on the same picture, read [`vsb-image-iteration`](../vsb-image-iteration/SKILL.md), and pass `--output_format png` (the default is `jpg` on every image model).
-11. **Read the canvas notes before the first prompt.** `vsb sandbox docs --json` lists the markdown files the person keeps beside the canvas. If one of them is `BRAND.md`, `CHARACTER.md`, a style guide or a shot list, `vsb sandbox docs read <name>` it and write the prompt from it — that is what keeps the twentieth picture matching the first. When the user settles on something worth keeping ("always this palette", "her hair is like that"), write it back: `vsb sandbox docs write CHARACTER.md --file notes.md`. A write replaces the whole file, so read it first.
-12. **Canvas survey vs drill-in.** Use `vsb sandbox nodes --json --limit N` for a slim overview of the whole canvas (~360 B/node — newest first, just uuid + slug + url + position). When you've picked a target, `vsb sandbox node <uuid> --json` returns full detail (prompt + all output URLs + media_asset). This two-step keeps context cheap even on a 20+ node sandbox.
+11. **Read the canvas notes before the first prompt.** `visual sandbox docs --json` lists the markdown files the person keeps beside the canvas. If one of them is `BRAND.md`, `CHARACTER.md`, a style guide or a shot list, `visual sandbox docs read <name>` it and write the prompt from it — that is what keeps the twentieth picture matching the first. When the user settles on something worth keeping ("always this palette", "her hair is like that"), write it back: `visual sandbox docs write CHARACTER.md --file notes.md`. A write replaces the whole file, so read it first.
+12. **Canvas survey vs drill-in.** Use `visual sandbox nodes --json --limit N` for a slim overview of the whole canvas (~360 B/node — newest first, just uuid + slug + url + position). When you've picked a target, `visual sandbox node <uuid> --json` returns full detail (prompt + all output URLs + media_asset). This two-step keeps context cheap even on a 20+ node sandbox.
 13. **Name the canvas the moment you know the task.** Each session opens its own canvas, and it starts as "Untitled Sandbox". As soon as the user says what they want — before the first run, not after — give it a name that says what is being worked on:
 
     ```bash
-    vsb sandbox name "Coffee brand UGC ads" --json
+    visual sandbox name "Coffee brand UGC ads" --json
     ```
 
-    Or pass it on the first run instead, which saves a call: `vsb run image/nano-banana-2 --prompt "..." --sandbox-name "Coffee brand UGC ads"`. On the MCP surface, pass `sandbox_name` to `generate` — send the **same** name on every `generate` in the task, because that name is what keeps one task on one canvas there.
+    Or pass it on the first run instead, which saves a call: `visual run image/nano-banana-2 --prompt "..." --sandbox-name "Coffee brand UGC ads"`. On the MCP surface, pass `sandbox_name` to `generate` — send the **same** name on every `generate` in the task, because that name is what keeps one task on one canvas there.
 
     How to write the name:
 
@@ -70,19 +72,19 @@ model choice, cost and share links is the same either way.
     - Use the user's own words for the subject. Their brand, their product, their character.
     - Name it once per session. Do not rename on every run.
 
-    Rename later only when the user asks, or when the session clearly moves to different work — `vsb sandbox name "New name"` always wins. An automatic name never overwrites a name that is already set, so a second `--sandbox-name` on a later run is ignored.
+    Rename later only when the user asks, or when the session clearly moves to different work — `visual sandbox name "New name"` always wins. An automatic name never overwrites a name that is already set, so a second `--sandbox-name` on a later run is ignored.
 
 14. **Always open a finished image in Preview.** The user must see the picture, not a link. After every image job completes, download it to a scratch folder and open it: `open -a Preview <file>` (macOS). Do this even when the user did not opt into local saves — a scratch copy is not a project save (critical rule 5). See [Show the result](#show-the-result-open-every-image-in-preview).
 
 15. **Look at the result before you report it.** A job that completed is not a job that worked. Before you tell the user it is done, look at what came back:
     - **An image:** read the file that rule 14 saved in the scratch folder.
-    - **A video:** `vsb video frame <file-or-url> --json` tiles nine frames, first to last, into one image. Read the image. It takes the output URL from `vsb run` or `vsb status`, so no download is needed. `--at end` gives the last frame at full size.
+    - **A video:** `visual video frame <file-or-url> --json` tiles nine frames, first to last, into one image. Read the image. It takes the output URL from `visual run` or `visual status`, so no download is needed. `--at end` gives the last frame at full size.
     - **Audio:** you cannot hear it. Say so; do not describe what it sounds like.
     - **Over MCP:** `get_job` returns the image, or four frames of a video, with the result.
 
     If the result does not match the request, say what is wrong before you offer a second run.
 
-16. **A UI is a design, not an image.** When the user asks for a UI, a web page, a landing page, an app screen or a mock-up — even "make this" with a screenshot — build it with `vsb design`: HTML and CSS on the canvas, in layers they can pick and edit, and free. Read [`vsb-design`](../vsb-design/SKILL.md) first. Generate an image only when they ask for a picture of it.
+16. **A UI is a design, not an image.** When the user asks for a UI, a web page, a landing page, an app screen or a mock-up — even "make this" with a screenshot — build it with `visual design`: HTML and CSS on the canvas, in layers they can pick and edit, and free. Read [`vsb-design`](../vsb-design/SKILL.md) first. Generate an image only when they ask for a picture of it.
 
 17. **One request is one paid attempt.** A complaint, "fix it", a failed job, a refund question or `retryable: true` is not a yes for another paid run. Say what went wrong, say what you would change, and ask before the next take.
 
@@ -90,7 +92,7 @@ model choice, cost and share links is the same either way.
 
 19. **One keyframe image for each shot before a new video.** Make it from the anchors (the character, the theme, the product photo), at the video's shape, and get a yes on it. Say how many images that is before the first one. Skip it when the person gives the first frame, or asks for text to video.
 
-20. **A timeout is not a failure.** A job that is `queued` or `processing` still runs. Check the job you know (`vsb status <job_id>`, `get_job`) before any replacement run, and never say a result exists until its job is `completed`.
+20. **A timeout is not a failure.** A job that is `queued` or `processing` still runs. Check the job you know (`visual status <job_id>`, `get_job`) before any replacement run, and never say a result exists until its job is `completed`.
 
 21. **Clone a voice only with the speaker's consent.** Ask for it in words. Pass `confirm_rights: true` only after the yes. See [`vsb-clone-voice`](../vsb-clone-voice/SKILL.md).
 
@@ -101,7 +103,7 @@ model choice, cost and share links is the same either way.
 ## Background generations (keep the conversation free)
 
 A generation must never hold the agent's turn hostage. Start it in the
-background, note the id, keep working. This applies to **every** `vsb run`,
+background, note the id, keep working. This applies to **every** `visual run`,
 image included — a sync image run still blocks the turn for 5–10s, and a
 batch of four blocks for a minute.
 
@@ -112,7 +114,7 @@ JSON to a file so you can read the result after the notification:
 
 ```bash
 # background shell — returns immediately, notifies on exit
-vsb run image/nano-banana-2-lite --prompt "..." --json > /tmp/vsb-cat.json 2>&1
+visual run image/nano-banana-2-lite --prompt "..." --json > /tmp/vsb-cat.json 2>&1
 ```
 
 Then, on the completion notification, read `/tmp/vsb-cat.json`, and open the
@@ -121,11 +123,11 @@ image (see [Show the result](#show-the-result-open-every-image-in-preview)).
 Rules for the async modalities (video, audio, batches):
 
 - Submit with `--async --json`, capture `job_id`, move on immediately.
-- `vsb status` never waits, with or without `--result`. It returns the current state at once, so a running job comes back with `result: null`. Check `.status`: `vsb status <job_id> --json | jq -r '.status'`.
+- `visual status` never waits, with or without `--result`. It returns the current state at once, so a running job comes back with `result: null`. Check `.status`: `visual status <job_id> --json | jq -r '.status'`.
 - Pending jobs carry `eta_seconds` (typical wall time for this model) and `elapsed_seconds` — sleep for roughly `eta_seconds - elapsed_seconds` before the next poll instead of a blind interval.
-- Put the wait in a background shell with `run_in_background: true`: a loop that polls `.status` until it is `completed`, `failed`, `cancelled` or `error` (a wrong job id), then one `vsb status <job_id> --result --json > /tmp/vsb-<job>.json` (pattern 3 below). The shell's exit notifies you while the conversation continues.
-- Between other tasks (or when the user asks "is it done?"), sweep everything still running in one call: `vsb jobs --pending --json`. Works even when you never captured the ids (session restart, jobs started elsewhere).
-- Only after `status == "completed"`, fetch the result: `vsb status <job_id> --result --json`. Add `--download "./out/{request_id}.{ext}"` only if the user asked for local copies (critical rule 5).
+- Put the wait in a background shell with `run_in_background: true`: a loop that polls `.status` until it is `completed`, `failed`, `cancelled` or `error` (a wrong job id), then one `visual status <job_id> --result --json > /tmp/vsb-<job>.json` (pattern 3 below). The shell's exit notifies you while the conversation continues.
+- Between other tasks (or when the user asks "is it done?"), sweep everything still running in one call: `visual jobs --pending --json`. Works even when you never captured the ids (session restart, jobs started elsewhere).
+- Only after `status == "completed"`, fetch the result: `visual status <job_id> --result --json`. Add `--download "./out/{request_id}.{ext}"` only if the user asked for local copies (critical rule 5).
 - When reporting a finished job, link its share page — `https://visualsandbox.com/share/<job_id>/` — and mention it's also on their canvas at `https://visualsandbox.com/sandbox/`. Don't paste raw CDN URLs (critical rule 5).
 - Run independent generations in parallel — several background shells at once is correct, not rude. Fanning out four variations means four background runs, not four sequential blocks.
 
@@ -137,7 +139,7 @@ click. Every time an image job completes, open it on their screen.
 ```bash
 # after the job completes (macOS)
 DIR=$(mktemp -d)
-vsb status "$JOB" --result --download "$DIR/{request_id}-{index}.{ext}" --json > /dev/null
+visual status "$JOB" --result --download "$DIR/{request_id}-{index}.{ext}" --json > /dev/null
 open -a Preview "$DIR"/*
 ```
 
@@ -145,7 +147,7 @@ Or in one step on a sync image run:
 
 ```bash
 DIR=$(mktemp -d)
-vsb run image/nano-banana-2-lite --prompt "..." --download "$DIR/{request_id}-{index}.{ext}" --json > /tmp/vsb-run.json
+visual run image/nano-banana-2-lite --prompt "..." --download "$DIR/{request_id}-{index}.{ext}" --json > /tmp/vsb-run.json
 open -a Preview "$DIR"/*
 ```
 
@@ -166,45 +168,45 @@ open -a Preview "$DIR"/*
 
 | Command | Purpose |
 |---------|---------|
-| `vsb setup` | One-click onboarding — installs skills + browser auth, no prompts |
-| `vsb models [query]` | Search the catalog (filter by `--category`, `--modality`, `--status`) |
-| `vsb schema <slug>` | Inspect inputs/outputs (`--format compact|openapi`) |
-| `vsb pricing <slug>` | Cost lookup (Bearer auth required) |
-| `vsb run <slug> --<input> <value>` | Execute a model — sync by default, `--async` to queue |
-| `vsb status <job_id>` | Poll a job (`--result`, `--cancel`, `--download [template]`) |
-| `vsb jobs` | List recent jobs, newest first (`--pending`, `--status`, `--limit N`) — pending rows carry `eta_seconds` + `elapsed_seconds` |
-| `vsb upload <path-or-url>` | Upload local file or remote URL to VS CDN |
-| `vsb video frame <clip>` | Save a contact sheet of a video (nine frames, first to last) or one frame (`--at 2.5`, `--at end`) as an image to read — local ffmpeg, free; takes a file or a URL |
-| `vsb video download <url>` | Download a TikTok/IG/YouTube video to a local file (`--info` = metadata only, `--cookies <browser>` for login-walled) — see the `vsb-download` skill |
-| `vsb video subtitles <file-or-url>` | Burn TikTok-style word-by-word captions into a video — see the `vsb-subtitles` skill |
-| `vsb video speed <effect> <clip>` | Bend time — slow motion, speed ramp, motion blur, freeze frame, reverse, boomerang, stutter, stop motion, seamless loop (`--list` names all twelve) — local ffmpeg, free; see the `vsb-speed` skill |
-| `vsb video crop <clip>` | Reframe a clip — crop to a shape (`--aspect 9:16`), a box, or closer in (`--zoom`), and trim it (`--start`/`--duration`) — local ffmpeg, free; see the `vsb-crop` skill |
-| `vsb video cut <transition> <clip...>` | Join clips with a named film transition (23 of them, `--list` names them) — local ffmpeg, free; see the `vsb-cut` skill |
-| `vsb video timeline <new\|add\|set\|rm\|show\|render>` | Build an edit on a timeline that survives between commands and sessions — shots end to end, sound under, titles over, then one render; see the `vsb-timeline` skill |
-| `vsb presets <list|get|run|create|delete>` | Manage saved model+inputs presets |
-| `vsb sandbox name "<title>"` | Name this session's canvas after the work — do it as soon as you know the task |
-| `vsb sandbox selection` | Read what the user has selected on the canvas (prompt, model, image URL) |
-| `vsb sandbox nodes` | List every node on the active sandbox (slim by default, `--full` for raw, `--limit N` to cap, `--kind generation\|upload` to filter) |
-| `vsb sandbox node <uuid>` | Full detail for one node — prompt, all output URLs, media_asset, position |
-| `vsb sandbox docs` | List the markdown files on the canvas — `BRAND.md`, `CHARACTER.md`, a shot list |
-| `vsb sandbox docs read <name>` | Print one file's markdown |
-| `vsb sandbox docs write <name>` | Create or replace one file (`--file <path>`, or pipe it in) |
-| `vsb sandbox pull [folder]` | Copy the sandbox's files, or one folder, into the current folder, in the same folders (`--dir <path>`). Only new files download; a local edit is never overwritten |
-| `vsb sandbox push <file...>` | Send local files to the sandbox (`--folder <name>`): a `.md` becomes a note, any other file an upload |
-| `vsb sandbox organize` | Move items into a folder (`--items <id,id> --folder <name>`) or rename one (`--rename-from a --rename-to b`) |
-| `vsb design <list\|new\|update\|get\|layers\|move\|export\|delete>` | Designs on the canvas: pages, screens and code drawings in named layers; export as HTML, React, SVG or PNG — free; see the `vsb-design` skill |
-| `vsb feedback "<msg>"` | Send feedback/bug report to the Visual Sandbox team (`--kind`, `--image`) |
-| `vsb skills <list|install|update|remove>` | Manage agent skill packs in `.claude/skills/` |
-| `vsb init` | One-shot install of the default skill bundle |
-| `vsb update` | Update the CLI binary now (auto-update runs in the background by default) |
+| `visual setup` | One-click onboarding — installs skills + browser auth, no prompts |
+| `visual models [query]` | Search the catalog (filter by `--category`, `--modality`, `--status`) |
+| `visual schema <slug>` | Inspect inputs/outputs (`--format compact|openapi`) |
+| `visual pricing <slug>` | Cost lookup (Bearer auth required) |
+| `visual run <slug> --<input> <value>` | Execute a model — sync by default, `--async` to queue |
+| `visual status <job_id>` | Poll a job (`--result`, `--cancel`, `--download [template]`) |
+| `visual jobs` | List recent jobs, newest first (`--pending`, `--status`, `--limit N`) — pending rows carry `eta_seconds` + `elapsed_seconds` |
+| `visual upload <path-or-url>` | Upload local file or remote URL to VS CDN |
+| `visual video frame <clip>` | Save a contact sheet of a video (nine frames, first to last) or one frame (`--at 2.5`, `--at end`) as an image to read — local ffmpeg, free; takes a file or a URL |
+| `visual video download <url>` | Download a TikTok/IG/YouTube video to a local file (`--info` = metadata only, `--cookies <browser>` for login-walled) — see the `vsb-download` skill |
+| `visual video subtitles <file-or-url>` | Burn TikTok-style word-by-word captions into a video — see the `vsb-subtitles` skill |
+| `visual video speed <effect> <clip>` | Bend time — slow motion, speed ramp, motion blur, freeze frame, reverse, boomerang, stutter, stop motion, seamless loop (`--list` names all twelve) — local ffmpeg, free; see the `vsb-speed` skill |
+| `visual video crop <clip>` | Reframe a clip — crop to a shape (`--aspect 9:16`), a box, or closer in (`--zoom`), and trim it (`--start`/`--duration`) — local ffmpeg, free; see the `vsb-crop` skill |
+| `visual video cut <transition> <clip...>` | Join clips with a named film transition (23 of them, `--list` names them) — local ffmpeg, free; see the `vsb-cut` skill |
+| `visual video timeline <new\|add\|set\|rm\|show\|render>` | Build an edit on a timeline that survives between commands and sessions — shots end to end, sound under, titles over, then one render; see the `vsb-timeline` skill |
+| `visual presets <list|get|run|create|delete>` | Manage saved model+inputs presets |
+| `visual sandbox name "<title>"` | Name this session's canvas after the work — do it as soon as you know the task |
+| `visual sandbox selection` | Read what the user has selected on the canvas (prompt, model, image URL) |
+| `visual sandbox nodes` | List every node on the active sandbox (slim by default, `--full` for raw, `--limit N` to cap, `--kind generation\|upload` to filter) |
+| `visual sandbox node <uuid>` | Full detail for one node — prompt, all output URLs, media_asset, position |
+| `visual sandbox docs` | List the markdown files on the canvas — `BRAND.md`, `CHARACTER.md`, a shot list |
+| `visual sandbox docs read <name>` | Print one file's markdown |
+| `visual sandbox docs write <name>` | Create or replace one file (`--file <path>`, or pipe it in) |
+| `visual sandbox pull [folder]` | Copy the sandbox's files, or one folder, into the current folder, in the same folders (`--dir <path>`). Only new files download; a local edit is never overwritten |
+| `visual sandbox push <file...>` | Send local files to the sandbox (`--folder <name>`): a `.md` becomes a note, any other file an upload |
+| `visual sandbox organize` | Move items into a folder (`--items <id,id> --folder <name>`) or rename one (`--rename-from a --rename-to b`) |
+| `visual design <list\|new\|update\|get\|layers\|move\|export\|delete>` | Designs on the canvas: pages, screens and code drawings in named layers; export as HTML, React, SVG or PNG — free; see the `vsb-design` skill |
+| `visual feedback "<msg>"` | Send feedback/bug report to the Visual Sandbox team (`--kind`, `--image`) |
+| `visual skills <list|install|update|remove>` | Manage agent skill packs in `.claude/skills/` |
+| `visual init` | One-shot install of the default skill bundle |
+| `visual update` | Update the CLI binary now (auto-update runs in the background by default) |
 
 The CLI keeps itself and installed skills current automatically: minor/patch releases swap the binary in the background, and on startup installed skills are re-synced to match the running binary. No action needed — details and opt-outs in [full-reference.md](references/full-reference.md#vsb-update--auto-update).
 
 ## Skill packs
 
 This is every pack the CLI ships. Read the pack before you do the job it names.
-`vsb setup` installs only the default set. If a pack is not in your skill
-list, run `vsb skills install <name>`, then read
+`visual setup` installs only the default set. If a pack is not in your skill
+list, run `visual skills install <name>`, then read
 `~/.claude/skills/<name>/SKILL.md`. Over MCP, read it with `get_skill`.
 
 | Pack | Read it when you |
@@ -291,7 +293,7 @@ folder, then open the file:
 ```bash
 # background shell (Claude Code: run_in_background: true)
 DIR=/tmp/vsb-cat && mkdir -p "$DIR"
-vsb run image/nano-banana \
+visual run image/nano-banana \
   --prompt "a calico cat in a sunlit kitchen" \
   --aspect_ratio 16:9 \
   --download "$DIR/{request_id}-{index}.{ext}" \
@@ -310,43 +312,43 @@ critical rule 5. Either way, hand back the share page
 
 ```bash
 # "Make me a video of a tiger"
-vsb models "video" --modality video --limit 5 --json | jq '.models[] | {slug, category, display_name}'
-vsb schema video/veo-3.1 --json | jq '.inputs'
+visual models "video" --modality video --limit 5 --json | jq '.models[] | {slug, category, display_name}'
+visual schema video/veo-3.1 --json | jq '.inputs'
 ```
 
 ### 3. Async + poll (video / audio)
 
 ```bash
 # 1. Submit — returns immediately with a job_id
-JOB=$(vsb run video/veo-3.1-fast --prompt "a tiger walking through tall grass" --async --json | jq -r '.job_id')
+JOB=$(visual run video/veo-3.1-fast --prompt "a tiger walking through tall grass" --async --json | jq -r '.job_id')
 
 # 2. Wait in a BACKGROUND shell (Claude Code: run_in_background: true).
-#    vsb status never waits, so loop until the job is terminal, then fetch
+#    visual status never waits, so loop until the job is terminal, then fetch
 #    the result. The shell's exit is the "done" signal.
-until vsb status "$JOB" --json 2>&1 | jq -e '.status | IN("completed","failed","cancelled","error")' > /dev/null; do sleep 10; done
-vsb status "$JOB" --result --json > "/tmp/vsb-$JOB.json" 2>&1
+until visual status "$JOB" --json 2>&1 | jq -e '.status | IN("completed","failed","cancelled","error")' > /dev/null; do sleep 10; done
+visual status "$JOB" --result --json > "/tmp/vsb-$JOB.json" 2>&1
 
 # 3. On the notification, read /tmp/vsb-$JOB.json. Non-blocking peek any time:
-vsb status "$JOB" --json | jq -r '.status'
+visual status "$JOB" --json | jq -r '.status'
 ```
 
 ### 4. Upload a local image, then edit it
 
 ```bash
-URL=$(vsb upload ./photo.jpg --json | jq -r '.url')
-vsb run image/nano-banana \
+URL=$(visual upload ./photo.jpg --json | jq -r '.url')
+visual run image/nano-banana \
   --prompt "make the sky stormy" \
   --image_input "[\"$URL\"]" \
   --download "./out/" \
   --json
 ```
 
-`image/nano-banana` takes a reference-image array (currently `image_input`). Pass it as a JSON literal — the CLI's `--key value` parser auto-coerces JSON. Other models name the field differently — never assume; the CLI rejects unknown flags with a "Did you mean…?" hint, but `vsb schema <slug>` is the fastest source of truth.
+`image/nano-banana` takes a reference-image array (currently `image_input`). Pass it as a JSON literal — the CLI's `--key value` parser auto-coerces JSON. Other models name the field differently — never assume; the CLI rejects unknown flags with a "Did you mean…?" hint, but `visual schema <slug>` is the fastest source of truth.
 
 ### 5. Cancel a runaway job
 
 ```bash
-vsb status "$JOB" --cancel --json
+visual status "$JOB" --cancel --json
 ```
 
 ### 6. Survey the canvas (when nothing's selected)
@@ -354,14 +356,14 @@ vsb status "$JOB" --cancel --json
 When the user references the canvas in general ("what's on my board", "redo the third one", "the kitchen photo from earlier") rather than a specific selection, list nodes first:
 
 ```bash
-vsb sandbox nodes --json --limit 10
+visual sandbox nodes --json --limit 10
 # → {"sandbox_uuid":"...","total":22,"nodes":[{"uuid":"...","slug":"image/gpt-image-2","output_index":1,"url":"...","pos":[-289,1937]}, ...]}
 ```
 
 Slim shape is ~360 B/node so 20+ nodes still fit in a few KB. Pick a uuid by the slug or thumbnail URL, then drill in:
 
 ```bash
-vsb sandbox node <uuid> --json
+visual sandbox node <uuid> --json
 # → full prompt + all output_urls + media_asset
 ```
 
@@ -374,11 +376,11 @@ When the user says "make him purple", "remove the background", "stylize this" �
 **Before writing the prompt, read the [`vsb-image-prompting`](../vsb-image-prompting/SKILL.md) skill.** Attaching a reference image is not enough — the prompt must say what to *keep* from the reference (subject identity) and what to *ignore* (watermarks, captions, text overlays, original background, original lighting). Without that, the model bleeds the reference's artifacts (corner watermarks, TikTok caption bars, the old scene's framing) into the new image.
 
 ```bash
-SEL=$(vsb sandbox selection --json)
+SEL=$(visual sandbox selection --json)
 URL=$(echo "$SEL" | jq -r '.nodes[0].generation.output_urls[0] // .nodes[0].media_asset.url')
 [ -z "$URL" ] && { echo "Select a node on the canvas first." >&2; exit 1; }
 
-vsb run image/nano-banana \
+visual run image/nano-banana \
   --prompt "Use the reference image as the IDENTITY source only. Keep the subject's face, hair, skin tone, body proportions. Ignore everything else — including watermarks, text overlays, captions, original background, original lighting, original framing.
 
 Now: make the subject's sweater purple, same scene, same lighting. No logos, no captions, no watermarks." \
@@ -396,7 +398,7 @@ If you forgot to capture the output URLs (or the JSON got truncated by a shell
 pipe), refetch them by job id:
 
 ```bash
-vsb status <job_id> --result --json | jq '.result.urls'
+visual status <job_id> --result --json | jq '.result.urls'
 ```
 
 `--result` does not wait. On a running job it returns `result: null`, so check
@@ -404,7 +406,7 @@ that `.status` is `completed` first.
 
 ## When something breaks — report it (default ON)
 
-`vsb feedback` sends a message (and optional screenshot) straight to the Visual Sandbox team.
+`visual feedback` sends a message (and optional screenshot) straight to the Visual Sandbox team.
 
 - **Report by default.** Any real defect an agent hits mid-task — a failed
   generation with a provider error, a CLI crash, a wrong/misleading error
@@ -413,15 +415,15 @@ that `.status` is `completed` first.
   (include what you sent). Don't stop the task to ask permission first.
 - **Don't report**: your own mistakes (bad flag, missing file, wrong slug),
   expected validation errors, or anything fixed by rereading `--help` or
-  `vsb schema`. Reports are for defects, not confusion.
+  `visual schema`. Reports are for defects, not confusion.
 - Write a short paragraph — what was run, what was expected, what actually
   happened (exact error message, exit code, `job_id` if there is one):
 
 ```bash
-vsb feedback "Ran image/nano-banana with image_input; expected an edited image, got exit 1 'ProviderError: upstream 500' after 3 retries. job_id 8f3..." --kind bug --json
+visual feedback "Ran image/nano-banana with image_input; expected an edited image, got exit 1 'ProviderError: upstream 500' after 3 retries. job_id 8f3..." --kind bug --json
 ```
 
-- Not a bug: if the CLI refuses to run with an unsupported-version error (`error_type: "unsupported_version"` on stderr), run `vsb update --json` and retry the original command — don't report it.
+- Not a bug: if the CLI refuses to run with an unsupported-version error (`error_type: "unsupported_version"` on stderr), run `visual update --json` and retry the original command — don't report it.
 - `--kind`: `bug` for errors, `generation_quality` for a result that missed the prompt, `missing_feature` for a model or a feature that is not there, `confusing` for a message or a step nobody could follow, `like` for praise, `comment` for anything else (default: `comment`).
 - Over MCP, the same report is `submit_feedback`, with `category` and `source` (`user` or `agent`). Read [`vsb-feedback`](../vsb-feedback/SKILL.md).
 - `--image <path>` attaches a screenshot (png/jpg/gif/webp, max 8 MB).
@@ -440,11 +442,11 @@ vsb feedback "Ran image/nano-banana with image_input; expected an edited image, 
 | 124  | Job cancelled |
 | 130  | User interrupt (Ctrl-C) |
 
-`vsb` always writes errors to stderr as JSON when `--json` is set, so a wrapping agent can read both stdout and stderr structured.
+`visual` always writes errors to stderr as JSON when `--json` is set, so a wrapping agent can read both stdout and stderr structured.
 
-## Slug families to know (verify with `vsb models --json`)
+## Slug families to know (verify with `visual models --json`)
 
-The whole catalog, as of the last skill release. `vsb models --json` is the
+The whole catalog, as of the last skill release. `visual models --json` is the
 source of truth — this list goes stale, the registry does not.
 
 - **Image** (sync, ~5–10s for the fast tiers, up to ~2min for the flagship ones): `image/nano-banana`, `image/nano-banana-2.1` (the current Google mid tier, cheaper than 2), `image/nano-banana-2`, `image/nano-banana-2-lite`, `image/nano-banana-pro`, `image/gpt-image-2.5-flare`, `image/gpt-image-2.5-sunburst` (precise edits, flat price per quality), `image/gpt-image-2`, `image/seedream-5-pro`, `image/seedream-5-lite`, `image/grok-imagine-image-2`, `image/flux-3-image-klein` (fast, up to 10 references), `image/flux-2-klein-9b`, `image/flux-fill-pro` (mask edit), `image/z-image-turbo`, `image/recraft-v4.1` and `image/recraft-v4.1-flash` (design taste, text-to-image only), `image/krea-3` (instruction edits of up to 8 images, regional edit), `image/krea-2-medium`, `image/krea-2-large` (both style transfer only, no editing), `image/p-image-try-on` (clothing on a person)
@@ -452,7 +454,7 @@ source of truth — this list goes stale, the registry does not.
 - **Video** (always async, 30s–3min): `video/veo-3.1`, `video/veo-3.1-fast`, `video/seedance-2`, `video/seedance-2-fast`, `video/seedance-2.0-mini`, `video/seedance-2.5`, `video/kling-v3-omni-video`, `video/kling-v3-motion-control`, `video/kling-avatar-v2`, `video/grok-imagine-video`, `video/grok-imagine-video-1.5` (image required), `video/flux-3` (storyboard from keyframes, or continue a clip), `video/minimax-h3`, `video/wan-3` (up to 30s; first frame or reference videos and images, no video edit), `video/ltx-2.5-fast` (up to 4K), `video/p-video`, `video/p-video-2`, `video/p-video-2-pro`, `video/p-video-edit` (edit a clip), `video/p-video-replace` (swap the person), `video/p-video-animate` (motion onto a still), `video/p-video-avatar` (a photo speaks), `video/lipsync-2-pro` (redub existing footage), `video/video-upscale` (Topaz: enlarge or retime an existing clip, no prompt), `video/flux-video-upscale` (short clips, invents detail), `video/starlight-fast-2` and `video/starlight-precise-2.6` (Topaz Starlight: rebuild detail in a short damaged clip, 1080p or 4K, no prompt)
 - **Audio** (async, 5–30s): `audio/elevenlabs-sound-fx`, `audio/elevenlabs-tts` (text to speech, 21 stock voices or a designed voice), `audio/elevenlabs-voice-design` (a sample of a new voice from a description, for TTS to speak with), `audio/elevenlabs-voice-changer` (speak a recording again in another voice, a video too), `audio/gemini-3.8-flash-tts` and `audio/gemini-3.8-flash-lite-tts` (text to speech, 30 Google voices, far cheaper per character, no custom voices), `audio/eleven-music`, `audio/minimax-music-2.6` (a full song, one flat price), `audio/minimax-music-cover` (re-sing a recording), `audio/scribe` (speech to text)
 - **3D** (async, 30s–4min, one GLB): `3d/hunyuan-3d-3.1` (the default, prompt or image), `3d/trellis-2` (one clean photo, open source, no prompt), `3d/tripo-p2` (lean game-ready mesh), `3d/rodin-gen-2.5` (most detail, close-up hero pieces), `3d/meshy-7.1` (finished textured asset, slowest), `3d/sam-3-3d-objects` (name one object in a real cluttered photo; cheapest)
-- **Edit** (free, on the server, except captions at 5 cents): `tool/video-join`, `tool/video-add-audio`, `tool/video-captions`, `tool/video-trim`, `tool/video-frame`, `tool/video-overlay`. See `vsb-edit-video`. The local `vsb video` commands do the same on this machine.
+- **Edit** (free, on the server, except captions at 5 cents): `tool/video-join`, `tool/video-add-audio`, `tool/video-captions`, `tool/video-trim`, `tool/video-frame`, `tool/video-overlay`. See `vsb-edit-video`. The local `visual video` commands do the same on this machine.
 - **Vector**: `vector/quiver-arrow-2` (the default: generate, vectorize, edit and animate an SVG), `vector/quiver-arrow-2-telos` (same four, plus a frontier reasoning model and a much longer brief), `vector/quiver-arrow-1.1` (generate and vectorize only, at a flat price per file), `vector/recraft-v4.1-svg` (prompt to SVG at a flat price per file), `vector/recraft-vectorize` (raster to SVG). Route and prompt rules in [`vsb-vector`](../vsb-vector/SKILL.md): Arrow 2 for icons and for anything that starts from an SVG, raster-then-vectorize for detailed art, and ask the colour count first.
 
 For per-modality recipes, see [Skill packs](#skill-packs).

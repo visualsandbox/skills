@@ -8,7 +8,7 @@ description: >
   check each result against it. Trigger when the person says "brand book",
   "brand guidelines", "set up our brand", "copy our brand", "upload our
   fonts", "on-brand", "use our logo", "does this match the brand", or names
-  a brand that has a home. Works with the MCP tools and with the `vsb` CLI.
+  a brand that has a home. Works with the MCP tools and with the `visual` CLI.
 license: Proprietary. See LICENSE for the terms.
 ---
 
@@ -71,7 +71,7 @@ Never invent a brand value. A value that you read from a file is a proposal
 until the person agrees to it.
 
 1. **Open the home.**
-   - CLI: `vsb sandbox new "<Brand> brand" --json`. Keep the `uuid`.
+   - CLI: `visual sandbox new "<Brand> brand" --json`. Keep the `uuid`.
    - MCP: the first `create_design` with `sandbox_name: "<Brand> brand"`
      opens it and returns `sandbox_uuid`. Make that design the color sheet
      of step 5.
@@ -84,7 +84,7 @@ until the person agrees to it.
    Lowercase is fine. The tree is one level deep: put the files of a
    folder inside a folder into the top folder, and put the name of the
    inner folder before a file name only when two files have one name.
-   - CLI: `vsb sandbox push logo/*.svg --folder logo --sandbox-uuid <uuid>`.
+   - CLI: `visual sandbox push logo/*.svg --folder logo --sandbox-uuid <uuid>`.
      Do the same for each folder. A `.md` file becomes a note.
    - MCP: `upload_media` with the file, `sandbox_uuid`, `folder` and `name`.
 4. **Write the notes.** Copy the rules in the brand's own words. Do not
@@ -92,7 +92,7 @@ until the person agrees to it.
    files. Write `BRAND.md` and `TYPE.md` yourself when the brand has none,
    from its other files, and say in each one where each part comes from.
 5. **Show one color sheet and get a yes.** Get the URL of each file from
-   `list_sandbox_items` (CLI: `vsb sandbox nodes --sandbox-uuid <uuid>
+   `list_sandbox_items` (CLI: `visual sandbox nodes --sandbox-uuid <uuid>
    --json`). Make one design (see [`vsb-design`](../vsb-design/SKILL.md)):
    each color with its name and hex, each logo file, and the alphabet in
    each font weight. It proves that the fonts and the logos load. Fix what
@@ -124,7 +124,7 @@ until the person agrees to it.
 
 ## The theme
 
-Call `update_theme` (CLI: `vsb themes set <Brand> --file theme.json
+Call `update_theme` (CLI: `visual themes set <Brand> --file theme.json
 --sandbox <uuid>`). Add `set_default` (CLI: `--default`) only when this is
 the person's main brand. It takes the default from another brand.
 
@@ -198,5 +198,5 @@ not check.
   folder. Tag it `approved` with `update_asset`.
 - When the person changes a rule, change the note and the theme in the same
   turn. `write_sandbox_doc` replaces the whole note, so read it first.
-- Work on the laptop: `vsb sandbox pull --sandbox-uuid <uuid>` copies the
-  home into a folder, and `vsb sandbox push` sends a changed file back.
+- Work on the laptop: `visual sandbox pull --sandbox-uuid <uuid>` copies the
+  home into a folder, and `visual sandbox push` sends a changed file back.

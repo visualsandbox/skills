@@ -1,6 +1,6 @@
 # Drawing with code
 
-A drawing is Canvas 2D code that `vsb` records as SVG. You write geometry with
+A drawing is Canvas 2D code that `visual` records as SVG. You write geometry with
 math, and the SVG keeps every shape as a vector. This page says what works,
 what does not, and how to make it look drawn by a hand, not by a machine.
 
@@ -75,7 +75,7 @@ has the full style of one).
 
 A drawing with fur and hatching is about 1.2 MB. The limit is 8 MB.
 
-- `vsb` rounds path numbers to 0.01 px, which halves the file.
+- `visual` rounds path numbers to 0.01 px, which halves the file.
 - **Put many strokes in one path:** `beginPath()`, a hundred `moveTo` and
   `lineTo` pairs, one `stroke()`. One path per tint, not one per stroke.
 - Clip once around a group of strokes, not once per stroke.
@@ -83,9 +83,9 @@ A drawing with fur and hatching is about 1.2 MB. The limit is 8 MB.
 ## Look at it
 
 ```bash
-vsb design new cat.js
-vsb design export "Cat plate" -f png -o cat.png   # then read cat.png
+visual design new cat.js
+visual design export "Cat plate" -f png -o cat.png   # then read cat.png
 ```
 
 Fix what reads wrong at full size and at a quarter size, then
-`vsb design update "Cat plate" cat.js --version <n>`.
+`visual design update "Cat plate" cat.js --version <n>`.

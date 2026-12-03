@@ -4,13 +4,13 @@ description: >
   Make a 3D model (one GLB file) with Visual Sandbox, from a prompt or from
   one image, and write the prompt well. Trigger when the user asks for a 3D
   model, a mesh, a GLB, a game asset, a prop, a 3D print, or wants to turn a
-  photo into 3D via the vsb CLI. `3d/hunyuan-3d-3.1` is the default. Covers
+  photo into 3D via the visual CLI. `3d/hunyuan-3d-3.1` is the default. Covers
   the model choice, the prompt slots for text to 3D, the photo rules for
   image to 3D, the prompt length limit of each model, and the async poll.
 license: Proprietary. See LICENSE for the terms.
 ---
 
-# 3D generation with vsb
+# 3D generation with visual
 
 > **On the MCP surface?** If the `visual-sandbox` MCP tools are in your
 > tool list, use `generate` and `get_job` instead of the shell commands
@@ -30,7 +30,7 @@ Each run makes one object as one GLB file with PBR textures. A run takes
 | One clean photo, open source, no prompt | `3d/trellis-2` | no prompt |
 | One object out of a real, cluttered photo, the cheapest | `3d/sam-3-3d-objects` | a short name only |
 
-Read the price and the inputs first: `vsb schema <slug> --json`.
+Read the price and the inputs first: `visual schema <slug> --json`.
 
 ## Image or prompt
 
@@ -92,8 +92,8 @@ carved skull. Scratches and worn edges. Stylized hand-painted game asset.
 ## Run
 
 ```bash
-vsb run 3d/hunyuan-3d-3.1 --prompt "A wooden treasure chest ..." --async --json
-vsb status <job_id> --json      # poll until status is "completed"
+visual run 3d/hunyuan-3d-3.1 --prompt "A wooden treasure chest ..." --async --json
+visual status <job_id> --json      # poll until status is "completed"
 ```
 
 Give the user the share page, `https://visualsandbox.com/share/<job_id>/`,

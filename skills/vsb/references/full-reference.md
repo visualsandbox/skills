@@ -1,6 +1,6 @@
-# vsb CLI — full reference
+# visual CLI — full reference
 
-Generated against vsb v0.1. The shape of every command, every flag. Use the
+Generated against visual v0.1. The shape of every command, every flag. Use the
 sibling `SKILL.md` for the short version + critical rules.
 
 ---
@@ -19,34 +19,34 @@ These work on every command:
 
 | Var | Purpose |
 |-----|---------|
-| `VSB_API_KEY` | Bearer key (issued by `vsb setup` or the in-product CLI Tokens page). |
-| `VSB_API_BASE` | Override base URL (default: `https://visualsandbox.com/api`). Useful for staging. |
-| `VSB_NO_UPDATE_CHECK` | Set to `1` to disable the version probe entirely. |
-| `VSB_NO_TELEMETRY` | Set to `1` to stop sending the anonymous install id (random UUID + version + platform) with the version probe. |
-| `VSB_NO_AUTO_UPDATE` | Set to `1` to disable the background binary auto-update and the startup skills auto-sync (banner still prints). |
+| `VISUAL_API_KEY` | Bearer key (issued by `visual setup` or the in-product CLI Tokens page). |
+| `VISUAL_API_BASE` | Override base URL (default: `https://visualsandbox.com/api`). Useful for staging. |
+| `VISUAL_NO_UPDATE_CHECK` | Set to `1` to disable the version probe entirely. |
+| `VISUAL_NO_TELEMETRY` | Set to `1` to stop sending the anonymous install id (random UUID + version + platform) with the version probe. |
+| `VISUAL_NO_AUTO_UPDATE` | Set to `1` to disable the background binary auto-update and the startup skills auto-sync (banner still prints). |
 | `NO_COLOR` | Disable ANSI colors. |
 
-`vsb setup` writes both to `~/.vsb/config.json`. The CLI also auto-loads
+`visual setup` writes both to `~/.visual/config.json`. The CLI also auto-loads
 `.env` from the working directory unless `--no-auto-load-env` is passed to
 `setup`.
 
 ---
 
-## `vsb setup`
+## `visual setup`
 
 Configure the CLI. Interactive by default; opens a local callback server +
 browser to issue a project-scoped key.
 
 ```
-vsb setup                                       # interactive wizard
-vsb setup --non-interactive --api-key <key>     # script-friendly
-vsb setup --output-format auto|json|standard    # set the default mode
-vsb setup --no-auto-load-env                    # skip dotenv on future runs
+visual setup                                       # interactive wizard
+visual setup --non-interactive --api-key <key>     # script-friendly
+visual setup --output-format auto|json|standard    # set the default mode
+visual setup --no-auto-load-env                    # skip dotenv on future runs
 ```
 
 ---
 
-## `vsb models [query]`
+## `visual models [query]`
 
 Search/list the model registry.
 
@@ -89,7 +89,7 @@ the slug in every entry.
 
 ---
 
-## `vsb schema <slug>`
+## `visual schema <slug>`
 
 Inspect inputs/outputs.
 
@@ -119,7 +119,7 @@ Inspect inputs/outputs.
 
 ---
 
-## `vsb pricing <slug>`
+## `visual pricing <slug>`
 
 Cost lookup for a model. **Bearer auth required** (API key.)
 
@@ -138,7 +138,7 @@ Cost units in v0.1: `image`, `second`, `svg`, `audio`, `model`, `video` (no `per
 
 ---
 
-## `vsb run <slug> [--<input> <value>...]`
+## `visual run <slug> [--<input> <value>...]`
 
 Execute a model. The CLI walks `argv` collecting every `--<key> <value>` and
 `--<key>=<value>` pair into a Pydantic input dict, then POSTs to
@@ -178,13 +178,13 @@ Async return:
   "status": "submitted",
   "job_id": "8f3...",
   "slug": "image/nano-banana",
-  "hint": "vsb status 8f3..."
+  "hint": "visual status 8f3..."
 }
 ```
 
 ---
 
-## `vsb status <job_id>`
+## `visual status <job_id>`
 
 Poll a job. By default returns `JobOut` as-is.
 
@@ -193,7 +193,7 @@ Poll a job. By default returns `JobOut` as-is.
 | `jobId` | positional |
 | `--result` | Wait until the job is completed, failed or cancelled, then include the full `result` blob (urls, cost, dimensions). Implied by `--download`. |
 | `--cancel` | POST to `/v1/jobs/<id>/cancel/`. Returns the cancelled job; exits 1 with a clear message if it had already finished (409). |
-| `--download [template]` | Download result media when status is `completed`. Same templating as `vsb run`. |
+| `--download [template]` | Download result media when status is `completed`. Same templating as `visual run`. |
 
 `JobOut`:
 
@@ -225,7 +225,7 @@ show the user (raw CDN urls are for chaining inputs only).
 
 ---
 
-## `vsb jobs`
+## `visual jobs`
 
 List your recent jobs, newest first. Wraps `GET /v1/jobs/`
 (cursor-paginated). This is how you find jobs when the `job_id` wasn't
@@ -241,19 +241,19 @@ captured — after a session restart, or to sweep everything still running.
 | `--cursor <c>` | Pagination cursor from a prior page |
 
 JSON shape: `{ "items": [JobOut, ...], "next_cursor": "..." }` — same `JobOut`
-as `vsb status`, so pending rows carry `eta_seconds` + `elapsed_seconds`.
+as `visual status`, so pending rows carry `eta_seconds` + `elapsed_seconds`.
 
 ```bash
-vsb jobs --pending --json          # everything still cooking, with ETAs
-vsb jobs --status failed --limit 5 # recent failures
+visual jobs --pending --json          # everything still cooking, with ETAs
+visual jobs --status failed --limit 5 # recent failures
 ```
 
 ---
 
-## `vsb upload <path-or-url>`
+## `visual upload <path-or-url>`
 
 Upload a local file or remote URL to Visual Sandbox storage. Returns the
-hosted CDN URL — pass that as an input to subsequent `vsb run` calls.
+hosted CDN URL — pass that as an input to subsequent `visual run` calls.
 
 ```json
 {
@@ -272,11 +272,11 @@ Allowed types: `image/*`, `video/*`, `audio/*`, `model/gltf*`. Anything else →
 
 ---
 
-## `vsb video download <url>`
+## `visual video download <url>`
 
 Download a video from TikTok, Instagram, YouTube — any yt-dlp-supported
 site — to a local file. Wraps a pinned, SHA-256-verified `yt-dlp`
-bootstrapped to `~/.vsb/tools/` on first use. No auth required. See the
+bootstrapped to `~/.visual/tools/` on first use. No auth required. See the
 `vsb-download` skill for the full understand-the-video pipeline (frame
 grids, caption reading).
 
@@ -293,17 +293,17 @@ and `file` (resolved local path).
 
 ---
 
-## `vsb presets`
+## `visual presets`
 
 Five subcommands. See the `vsb-presets` skill for the deep dive.
 
 | Command | Purpose |
 |---------|---------|
-| `vsb presets list [--limit <n>]` | List your presets |
-| `vsb presets get <uuid>` | Full preset (inputs, refs, examples) |
-| `vsb presets run <uuid> [--input k=v]... [--inputs-json '{...}'] [--async]` | Re-run a preset, optionally overriding inputs |
-| `vsb presets create --from <preset.json>` | Create from a `PresetIn` JSON file |
-| `vsb presets delete <uuid>` | Delete (returns exit 1 + clean message on 404) |
+| `visual presets list [--limit <n>]` | List your presets |
+| `visual presets get <uuid>` | Full preset (inputs, refs, examples) |
+| `visual presets run <uuid> [--input k=v]... [--inputs-json '{...}'] [--async]` | Re-run a preset, optionally overriding inputs |
+| `visual presets create --from <preset.json>` | Create from a `PresetIn` JSON file |
+| `visual presets delete <uuid>` | Delete (returns exit 1 + clean message on 404) |
 
 Override semantics for `run`:
 - Base = `preset.inputs`
@@ -313,29 +313,29 @@ Override semantics for `run`:
 
 ---
 
-## `vsb sandbox`
+## `visual sandbox`
 
 Work with the canvases this account owns. Every session opens its own canvas —
 a new terminal tab, or a new Claude Code conversation, gets a new one.
 
 | Command | Purpose |
 |---------|---------|
-| `vsb sandbox name "<title>"` | Name this session's canvas after the work it holds |
-| `vsb sandbox current` | Which canvas this session writes to, and its link |
-| `vsb sandbox list [--archived]` | Every canvas, most recently used first |
-| `vsb sandbox use <uuid\|name>` | Point this session at an existing canvas |
-| `vsb sandbox new [name]` | Start a fresh canvas and bind this session to it |
-| `vsb sandbox open [target]` | Print the link and open it in a browser (`--print` to skip the browser) |
-| `vsb sandbox selection` | What the user has selected on the canvas right now |
-| `vsb sandbox nodes` | Every node on the canvas (`--full`, `--limit N`, `--kind`) |
-| `vsb sandbox node <uuid>` | Full detail for one node |
+| `visual sandbox name "<title>"` | Name this session's canvas after the work it holds |
+| `visual sandbox current` | Which canvas this session writes to, and its link |
+| `visual sandbox list [--archived]` | Every canvas, most recently used first |
+| `visual sandbox use <uuid\|name>` | Point this session at an existing canvas |
+| `visual sandbox new [name]` | Start a fresh canvas and bind this session to it |
+| `visual sandbox open [target]` | Print the link and open it in a browser (`--print` to skip the browser) |
+| `visual sandbox selection` | What the user has selected on the canvas right now |
+| `visual sandbox nodes` | Every node on the canvas (`--full`, `--limit N`, `--kind`) |
+| `visual sandbox node <uuid>` | Full detail for one node |
 
 ### Naming
 
 A canvas starts as "Untitled Sandbox". Three things can name it, in order of
 strength:
 
-1. `vsb sandbox name "<title>"` — always wins, at any time.
+1. `visual sandbox name "<title>"` — always wins, at any time.
 2. `--sandbox-name "<title>"` on a run — lands only while the name is still a
    placeholder.
 3. The run's prompt — the fallback when nothing sent a title. It is a chopped
@@ -344,7 +344,7 @@ strength:
 An automatic name never overwrites a name that is already set.
 
 ```bash
-vsb sandbox name "Coffee brand UGC ads" --json
+visual sandbox name "Coffee brand UGC ads" --json
 # → {"uuid":"...","name":"Coffee brand UGC ads","url":"https://visualsandbox.com/sandbox/.../"}
 ```
 
@@ -352,7 +352,7 @@ Add `--sandbox-uuid <uuid>` to rename a canvas other than this session's.
 
 ---
 
-## `vsb feedback <message>`
+## `visual feedback <message>`
 
 Send feedback or a bug report to the Visual Sandbox team. Bearer auth required. Form-encoded POST to `/api/v1/feedback/`; lands in the team's Discord with `vsb-cli v<version> (<platform>-<arch>)` as the source tag.
 
@@ -362,7 +362,7 @@ Send feedback or a bug report to the Visual Sandbox team. Bearer auth required. 
 | `--image <path>` | Attach a screenshot — png/jpg/gif/webp, max 8 MB |
 
 ```bash
-vsb feedback "schema for video/seedance-2 lists a flag run rejects" --kind bug --image ./error.png --json
+visual feedback "schema for video/seedance-2 lists a flag run rejects" --kind bug --image ./error.png --json
 # → {"status":"sent","kind":"bug","message":"..."}
 ```
 
@@ -370,55 +370,55 @@ Exit 3 without an API key, exit 2 on invalid `--kind` or missing image file.
 
 ---
 
-## `vsb skills`
+## `visual skills`
 
 | Command | Purpose |
 |---------|---------|
-| `vsb skills list [query]` | List bundled skills, optionally filter by query |
-| `vsb skills install <name> [--force]` | Copy SKILL.md + references into `./.claude/skills/<name>/` |
-| `vsb skills update [name]` | Re-copy any skill whose bundled sha256 differs from installed |
-| `vsb skills remove <name>` | Delete from `.claude/skills/<name>/` and the manifest |
+| `visual skills list [query]` | List bundled skills, optionally filter by query |
+| `visual skills install <name> [--force]` | Copy SKILL.md + references into `./.claude/skills/<name>/` |
+| `visual skills update [name]` | Re-copy any skill whose bundled sha256 differs from installed |
+| `visual skills remove <name>` | Delete from `.claude/skills/<name>/` and the manifest |
 
 A manifest tracks installs at `./.agents/skills/.installed.json` (sha256 per file) so `update` is precise.
 
 v0.1 only writes to `.claude/skills/`. Cursor + AGENTS.md targets land in v0.2.
 
-## `vsb update` + auto-update
+## `visual update` + auto-update
 
 The skill packs inside a binary are pinned. `cli/skills-ref.json` names the exact `visualsandbox/skills` commit that was baked, and the build checks out that commit rather than whatever `main` holds when it runs. Changing a skill therefore takes two pushes, in order: push `skills`, then run `bun run gen` in the CLI repo and push the updated pin. Skip the order and `bun run gen` warns that the commit is not on the remote yet.
 
-`vsb update` downloads the latest GitHub release and atomically swaps the compiled binary in place. Dev installs (running under Bun) auto-update too: a background `git pull --ff-only && bun install && bun run gen` fires when the checkout is on `main` with no modified tracked files; a dirty tree or non-main branch falls back to a printed manual command.
+`visual update` downloads the latest GitHub release and atomically swaps the compiled binary in place. Dev installs (running under Bun) auto-update too: a background `git pull --ff-only && bun install && bun run gen` fires when the checkout is on `main` with no modified tracked files; a dirty tree or non-main branch falls back to a printed manual command.
 
 Auto-update is **on by default** and needs no action:
 
-- Every command fires a 1.5s-bounded version probe (cached 15 min in `~/.vsb/config.json`), so releases reach installs within minutes.
-- Newer minor/patch → a detached child downloads + swaps the binary in the background; the next `vsb` run is the new version. Logs to `~/.vsb/auto-update.log`. Spawns are throttled to one per 10 minutes.
-- Major bumps never auto-land — they wait for an explicit `vsb update`.
+- Every command fires a 1.5s-bounded version probe (cached 15 min in `~/.visual/config.json`), so releases reach installs within minutes.
+- Newer minor/patch → a detached child downloads + swaps the binary in the background; the next `visual` run is the new version. Logs to `~/.visual/auto-update.log`. Spawns are throttled to one per 10 minutes.
+- Major bumps never auto-land — they wait for an explicit `visual update`.
 - Below the server's `min_supported` floor the CLI refuses to run (structured JSON error on stderr in `--json` mode).
 - **Skills auto-sync**: on startup the CLI diffs installed skills in `~/.claude/skills/` and the project root against the embedded bundle (sha256, local-only, silent) and re-copies stale ones — installed skills always match the binary version.
-- Opt-outs: `VSB_NO_AUTO_UPDATE=1` (binary swap + skills sync), `VSB_NO_UPDATE_CHECK=1` (probe entirely). **Unset means on** — only the exact string `1` turns either off, so `0` and `false` leave auto-update running.
+- Opt-outs: `VISUAL_NO_AUTO_UPDATE=1` (binary swap + skills sync), `VISUAL_NO_UPDATE_CHECK=1` (probe entirely). **Unset means on** — only the exact string `1` turns either off, so `0` and `false` leave auto-update running.
 
 ### Is it working?
 
-`vsb version` answers it in one line, without reading any config by hand:
+`visual version` answers it in one line, without reading any config by hand:
 
 ```
-vsb 0.2.32
+visual 0.2.32
 auto-update: on · checked 3m ago · last update 2d ago (0.2.30 → 0.2.32)
 ```
 
-- `off (VSB_NO_AUTO_UPDATE=1 is set)` names the variable that decided, so it can be found and removed.
+- `off (VISUAL_NO_AUTO_UPDATE=1 is set)` names the variable that decided, so it can be found and removed.
 - `off (source checkout, working tree has local changes)` is the dev-install case — commit or stash, then it pulls again.
-- `never updated itself` means the updater has never swapped this binary. On a machine that sits idle between releases that is normal: the probe only fires when a `vsb` command runs, so a box nobody touched for a month stays on its old version until the next command.
+- `never updated itself` means the updater has never swapped this binary. On a machine that sits idle between releases that is normal: the probe only fires when a `visual` command runs, so a box nobody touched for a month stays on its old version until the next command.
 - `--json` carries the same facts as an `auto_update` object (`enabled`, `reason`, `last_checked_at`, `last_update`).
 
-Every live probe writes a line to `~/.vsb/auto-update.log`, including `check: already current`. A silent log therefore means the check is not running at all, rather than running and finding nothing. The file is trimmed to its newest 200 lines.
+Every live probe writes a line to `~/.visual/auto-update.log`, including `check: already current`. A silent log therefore means the check is not running at all, rather than running and finding nothing. The file is trimmed to its newest 200 lines.
 
 ---
 
-## `vsb init`
+## `visual init`
 
-One-shot install of the default skill bundle (`vsb`, `vsb-presets`, `vsb-image`, `vsb-image-prompting`, `vsb-video`, `vsb-p-video`, `vsb-audio`) into the current project. Equivalent to running `vsb skills install` for each.
+One-shot install of the default skill bundle (`visual`, `vsb-presets`, `vsb-image`, `vsb-image-prompting`, `vsb-video`, `vsb-p-video`, `vsb-audio`) into the current project. Equivalent to running `visual skills install` for each.
 
 | Flag | Description |
 |------|-------------|

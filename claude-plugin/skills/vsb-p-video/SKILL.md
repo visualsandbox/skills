@@ -4,7 +4,7 @@ description: >
   Prompt and run Pruna AI's P-Video family well. `video/p-video` is the
   cheapest video model in Visual Sandbox, with a built-in `draft` toggle that
   drops cost ~4×, and two newer tiers sit above it. Trigger whenever the user
-  is about to call `vsb run video/p-video*` or asks "cheapest video model",
+  is about to call `visual run video/p-video*` or asks "cheapest video model",
   "draft video", "iterate fast", or "lots of video variations". Always ask the
   user **draft or standard** before running.
   Pairs with the parent [`vsb-video`](../vsb-video/SKILL.md) skill for the async +
@@ -49,8 +49,8 @@ before writing any prompt.
 Verify the live schema before assuming fields:
 
 ```bash
-vsb schema video/p-video --json
-vsb pricing video/p-video --json
+visual schema video/p-video --json
+visual pricing video/p-video --json
 ```
 
 ## Always ask first: draft or standard?
@@ -73,7 +73,7 @@ to land the prompt + composition, then run **the exact same args with
 ## Pricing reference
 
 The rate a second, against a 720p draft (read the live figure with
-`estimate_cost`, or `vsb pricing video/p-video --json`):
+`estimate_cost`, or `visual pricing video/p-video --json`):
 
 | Resolution | Mode | Rate |
 |------------|------|-----|
@@ -136,7 +136,7 @@ All examples use `--async` + status poll — video runs take 30s–3min. See
 ### Text-to-video, draft (iteration)
 
 ```bash
-JOB=$(vsb run video/p-video \
+JOB=$(visual run video/p-video \
   --prompt "A street vendor in Bangkok grilling skewers under a neon sign, smoke curling up, slow camera push-in" \
   --aspect_ratio 16:9 \
   --resolution 720p \
@@ -148,7 +148,7 @@ JOB=$(vsb run video/p-video \
 ### Same shot, locked in (standard)
 
 ```bash
-JOB=$(vsb run video/p-video \
+JOB=$(visual run video/p-video \
   --prompt "A street vendor in Bangkok grilling skewers under a neon sign, smoke curling up, slow camera push-in" \
   --aspect_ratio 16:9 \
   --resolution 720p \
@@ -163,8 +163,8 @@ runs if you want the standard render to match the draft composition.
 ### Image-to-video (first-frame seed)
 
 ```bash
-URL=$(vsb upload ./still.jpg --json | jq -r '.url')
-JOB=$(vsb run video/p-video \
+URL=$(visual upload ./still.jpg --json | jq -r '.url')
+JOB=$(visual run video/p-video \
   --prompt "She holds the phone steady, mouths a few words, free hand finishes tucking hair behind ear" \
   --image "$URL" \
   --aspect_ratio 9:16 \
@@ -180,9 +180,9 @@ to `16:9` and will crop a 9:16 selfie if you forget.
 ### Audio-conditioned (motion to sound)
 
 ```bash
-URL=$(vsb upload ./still.jpg --json | jq -r '.url')
-AUDIO=$(vsb upload ./beat.mp3 --json | jq -r '.url')
-JOB=$(vsb run video/p-video \
+URL=$(visual upload ./still.jpg --json | jq -r '.url')
+AUDIO=$(visual upload ./beat.mp3 --json | jq -r '.url')
+JOB=$(visual run video/p-video \
   --prompt "Subject dances in place, gentle body sway, head bobs to the beat" \
   --image "$URL" \
   --audio "$AUDIO" \

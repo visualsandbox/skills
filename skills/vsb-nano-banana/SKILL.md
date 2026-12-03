@@ -4,7 +4,7 @@ renamed_from: nano-banana
 description: >
   Prompt the Nano Banana family (Google's Gemini Image — `image/nano-banana-2-lite`,
   `image/nano-banana`, `image/nano-banana-2`, `image/nano-banana-pro`) well. Trigger whenever the
-  user is about to call `vsb run image/nano-banana*` or asks how to phrase a
+  user is about to call `visual run image/nano-banana*` or asks how to phrase a
   prompt for these models — covers the variant picker, edit-mode rules, text
   rendering, multi-reference blending, and the things this family gets
   wrong. For the universal prompt-anatomy rules and reference-image
@@ -27,7 +27,7 @@ drawing, so the natural-language scene-description approach in
 The same endpoint handles text-to-image AND edits: pass `image_input` (an
 array) to switch into edit mode.
 
-Verify the live schema first: `vsb schema image/nano-banana --json`.
+Verify the live schema first: `visual schema image/nano-banana --json`.
 
 ## Picking a variant
 
@@ -39,7 +39,7 @@ Verify the live schema first: `vsb schema image/nano-banana --json`.
 | `image/nano-banana-pro` | 4K-capable, sharpest text + typography, best for posters, infographics, packaging mockups, editorial work, and multi-reference character blending (up to 14 refs). Slowest + priciest of the three. |
 
 All three share the same `image_input` array, `aspect_ratio` enum, and
-`output_format` enum. Confirm with `vsb schema` before assuming.
+`output_format` enum. Confirm with `visual schema` before assuming.
 
 ## Image edits (`image_input` set)
 
@@ -135,7 +135,7 @@ Adds to the model-agnostic failure modes in
 ### Photoreal portrait (text-to-image)
 
 ```bash
-vsb run image/nano-banana \
+visual run image/nano-banana \
   --prompt "A 28-year-old florist standing in her shop doorway at golden hour. She wears a denim apron over a cream linen shirt. Shot on Fujifilm X-T5, 35mm, f/1.8 shallow depth of field. Warm rim light from the right, soft fill from the open window. Photoreal, cinematic muted teal-and-orange grading, slight sensor grain." \
   --aspect_ratio 4:5 \
   --output_format jpg \
@@ -146,8 +146,8 @@ vsb run image/nano-banana \
 ### Edit with reference (`image_input`)
 
 ```bash
-URL=$(vsb upload ./product.jpg --json | jq -r '.url')
-vsb run image/nano-banana \
+URL=$(visual upload ./product.jpg --json | jq -r '.url')
+visual run image/nano-banana \
   --prompt "Use the reference image as the PRODUCT source only. Keep the mug's pattern, colour, handle shape, and reflections exactly as they are. Ignore everything else from the reference — including any watermarks, text overlays, original background, and original lighting.
 
 Now place this mug on a sunny tropical beach with sand and ocean waves in the background. Photoreal, natural midday daylight, soft shadow on the sand. No logos, no captions, no watermarks." \
@@ -160,7 +160,7 @@ Now place this mug on a sunny tropical beach with sand and ocean waves in the ba
 ### Poster with crisp typography (Pro)
 
 ```bash
-vsb run image/nano-banana-pro \
+visual run image/nano-banana-pro \
   --prompt "A minimal travel poster. Composition: 9:16 vertical, full-bleed. Background: silhouette of a mountain range at dusk, indigo-to-magenta sky. Foreground typography: the word 'PATAGONIA' rendered in bold, white, condensed sans-serif font, baseline aligned at the bottom third. Subline reads 'Edge of the World' in a smaller serif italic directly underneath. Cinematic, slight film grain." \
   --aspect_ratio 9:16 \
   --output_format png \
@@ -171,10 +171,10 @@ vsb run image/nano-banana-pro \
 ### Multi-reference character blend (Pro shines here)
 
 ```bash
-A=$(vsb upload ./pose.jpg --json | jq -r '.url')
-B=$(vsb upload ./style.jpg --json | jq -r '.url')
-C=$(vsb upload ./background.jpg --json | jq -r '.url')
-vsb run image/nano-banana-pro \
+A=$(visual upload ./pose.jpg --json | jq -r '.url')
+B=$(visual upload ./style.jpg --json | jq -r '.url')
+C=$(visual upload ./background.jpg --json | jq -r '.url')
+visual run image/nano-banana-pro \
   --prompt "Render a single image. Use Image A as the IDENTITY source — keep the subject's face, hair, skin tone, and body proportions exactly. Use Image B as the STYLE source — match its color grade, grain, and lighting feel, but ignore its subject. Use Image C as the BACKGROUND source — match the environment, but ignore any people or text in it. Cinematic, high-detail, no watermarks, no captions." \
   --image_input "[\"$A\",\"$B\",\"$C\"]" \
   --aspect_ratio match_input_image \

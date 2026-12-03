@@ -30,9 +30,9 @@ pick on the canvas, and a new size is a new layout, not a new photo.
 
 | Step | MCP tool | CLI |
 |---|---|---|
-| Photo | `generate` with `image/nano-banana-2` | `vsb run image/nano-banana-2` |
-| Layers on the canvas | `create_design`, `update_design` | `vsb design new`, `vsb design update` |
-| PNG of one size | `export_design` as `html`, then `render_html_image` with the same `width` and `height` | `vsb design export <design> -f png`, or `vsb run tool/html-image` |
+| Photo | `generate` with `image/nano-banana-2` | `visual run image/nano-banana-2` |
+| Layers on the canvas | `create_design`, `update_design` | `visual design new`, `visual design update` |
+| PNG of one size | `export_design` as `html`, then `render_html_image` with the same `width` and `height` | `visual design export <design> -f png`, or `visual run tool/html-image` |
 
 `render_html_image` and the design tools are free. A render takes about three
 seconds. Read [`vsb-design`](../vsb-design/SKILL.md) for the layer rules and
@@ -180,8 +180,8 @@ face or over the product.
   fixed size. Pass it to `render_html_image` with the same `width` and
   `height`. Read `metrics.warnings`: a font or a photo that did not load
   shows there.
-- **CLI:** `vsb design export "<design>" -f png -o feed.png`, or render a
-  file with `vsb run tool/html-image --html "$(cat feed.html)" --width 1080 --height 1350`.
+- **CLI:** `visual design export "<design>" -f png -o feed.png`, or render a
+  file with `visual run tool/html-image --html "$(cat feed.html)" --width 1080 --height 1350`.
 - A render that fails with "The page did not load in 30 s" met a slow load
   of the 2K photo. Render again: a failed render costs nothing.
 - Look at every PNG before you report it. Check that no word is cut at an

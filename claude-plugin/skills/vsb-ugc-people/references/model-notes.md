@@ -5,7 +5,7 @@ operator reviews and side-by-side comparisons across 2026. Verify the live
 catalog before relying on any slug:
 
 ```bash
-vsb models --modality image --json | jq '.models[] | {slug, category, owner}'
+visual models --modality image --json | jq '.models[] | {slug, category, owner}'
 ```
 
 ## Nano Banana / Nano Banana Pro (Gemini 3.x Image)
@@ -77,8 +77,8 @@ vsb models --modality image --json | jq '.models[] | {slug, category, owner}'
 
 ## Flux 1.1 Pro / Flux 2 (Black Forest Labs)
 
-**Slug:** look for `image/flux-1.1-pro` or similar under `vsb models`.
-**May not be in the current Visual Sandbox catalog** — verify with `vsb
+**Slug:** look for `image/flux-1.1-pro` or similar under `visual models`.
+**May not be in the current Visual Sandbox catalog** — verify with `visual
 models --modality image --json` before assuming availability. If it's not
 there, prefer GPT-image 2.
 
@@ -109,7 +109,7 @@ there, prefer GPT-image 2.
 
 ## Midjourney v7 (v8 preview)
 
-**Slug:** typically not exposed via vsb (Midjourney has no public API).
+**Slug:** typically not exposed via visual (Midjourney has no public API).
 Pair with a base-character workflow if needed.
 
 **Strengths.**
@@ -136,9 +136,9 @@ Pair with a base-character workflow if needed.
 - For lifestyle-but-aspirational shots where some art-direction is
   acceptable.
 
-## Higgsfield Soul / Soul 2 (reference, not in vsb)
+## Higgsfield Soul / Soul 2 (reference, not in visual)
 
-**Not a vsb model.** Included here because operators reference Higgsfield as
+**Not a visual model.** Included here because operators reference Higgsfield as
 the current UX target for "UGC people" workflows.
 
 **Why it matters for this skill.**
@@ -176,7 +176,7 @@ running multi-shot AI UGC ads in 2026:
 
 1. **Generate a base reference image** with the most flattering model for
    the face you want (often Midjourney or Higgsfield Soul; Nano Banana Pro
-   if staying in vsb).
+   if staying in visual).
 2. **Feed that reference back in** for every subsequent generation
    (`image_input` array on Nano Banana, `--cref` on Midjourney,
    `@reference` token on Seedance / Kling).

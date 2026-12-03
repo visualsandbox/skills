@@ -3,30 +3,30 @@ name: vsb-image
 description: >
   Pick the right Visual Sandbox model for any image task and prompt it well.
   Trigger when the user wants to generate, edit, restyle, upscale, or remove
-  the background from images via the vsb CLI. All execution goes through
-  `vsb run image/<slug>` — sync, ~5–10s for the standard models. Always
-  verify slugs with `vsb models --modality image --json` first.
+  the background from images via the visual CLI. All execution goes through
+  `visual run image/<slug>` — sync, ~5–10s for the standard models. Always
+  verify slugs with `visual models --modality image --json` first.
 license: Proprietary. See LICENSE for the terms.
 ---
 
-# Image generation with vsb
+# Image generation with visual
 
 > **On the MCP surface?** If the `visual-sandbox` MCP tools are in your
 > tool list, use `generate` and `get_job` instead of the shell commands
 > below. The model choice and the prompt craft on this page still apply.
-> See `vsb` → Two ways to run.
+> See `visual` → Two ways to run.
 
-Image runs are sync — `vsb run image/<slug>` blocks until done (typically
+Image runs are sync — `visual run image/<slug>` blocks until done (typically
 5–10s). No `--async` needed, but **still start the run in a background shell**
 (Claude Code: `run_in_background: true`) so the turn stays free and parallel
-variations fan out (vsb critical rule 6).
+variations fan out (visual critical rule 6).
 
 Pipe `--json` and `--download "<template>"` to capture results, then
 **open every finished image in Preview** — `open -a Preview <file>` — so the
 user sees the picture instead of a link
-(vsb critical rule 12). Download
+(visual critical rule 12). Download
 to a scratch folder (`mktemp -d`) for that; a **project** save still needs the
-opt-in from vsb critical rule 5.
+opt-in from visual critical rule 5.
 Hand back the share page `https://visualsandbox.com/share/<job_id>/`, never a
 raw CDN URL.
 
@@ -54,7 +54,7 @@ raw CDN URL.
 
 ## Picking a model
 
-Verify the live catalog with `vsb models --modality image --json | jq '.models[] | {slug, category, owner}'`.
+Verify the live catalog with `visual models --modality image --json | jq '.models[] | {slug, category, owner}'`.
 
 | Task | Default slug | Why |
 |------|--------------|-----|
@@ -102,7 +102,7 @@ The higher price costs less than three failed retries on a cheap model.
 ### Nano Banana family (text-to-image)
 
 ```bash
-vsb run image/nano-banana \
+visual run image/nano-banana \
   --prompt "a calico cat curled on a sunlit windowsill, soft morning light, shallow depth of field" \
   --aspect_ratio 16:9 \
   --output_format jpg \
@@ -112,16 +112,16 @@ vsb run image/nano-banana \
 
 Nano Banana likes concrete nouns + lighting + camera language. Aspect ratios
 (`1:1`, `16:9`, `3:2`, `4:3`, `5:4`, `4:5`, `3:4`, `2:3`, `9:16`, `21:9`) are
-strict enums — use `vsb schema image/nano-banana --json` to confirm before
+strict enums — use `visual schema image/nano-banana --json` to confirm before
 passing.
 
 ### Nano Banana (image edit — multi-ref)
 
 ```bash
-URL1=$(vsb upload ./photo.jpg --json | jq -r '.url')
-URL2=$(vsb upload ./reference.jpg --json | jq -r '.url')
+URL1=$(visual upload ./photo.jpg --json | jq -r '.url')
+URL2=$(visual upload ./reference.jpg --json | jq -r '.url')
 
-vsb run image/nano-banana \
+visual run image/nano-banana \
   --prompt "Use Image A (cat photo) as the IDENTITY source — keep the cat's fur pattern, eye color, and proportions exactly. Use Image B (windowsill photo) as the BACKGROUND source — match the location and ambient light, but ignore any other subjects in it. Render: the cat from Image A curled up on the windowsill from Image B, matching the windowsill's ambient lighting. No logos, no captions, no watermarks." \
   --image_input "[\"$URL1\",\"$URL2\"]" \
   --aspect_ratio match_input_image \
@@ -135,8 +135,8 @@ see [`vsb-image-prompting`](../vsb-image-prompting/SKILL.md) §Multi-reference f
 the full template.
 
 Pass JSON-array inputs as a literal — `parseValue` auto-coerces. The exact
-field name (e.g. `image_input`) is whatever `vsb schema image/nano-banana
---json` returns; never guess. `vsb run` pre-validates flags against the
+field name (e.g. `image_input`) is whatever `visual schema image/nano-banana
+--json` returns; never guess. `visual run` pre-validates flags against the
 schema and rejects unknown keys with a "Did you mean…?" hint before any
 charge is incurred.
 
@@ -144,12 +144,12 @@ charge is incurred.
 reference.
 
 You can pass server-side paths directly too — any `/media/predictions/...`
-URL from a prior `vsb run` works without re-uploading.
+URL from a prior `visual run` works without re-uploading.
 
 ### GPT Image 2 (typography, posters, mockups)
 
 ```bash
-vsb run image/gpt-image-2 \
+visual run image/gpt-image-2 \
   --prompt "minimal poster: bold serif headline 'NORTHWIND' on a kraft paper background, registration marks in the corners" \
   --quality high \
   --aspect_ratio 3:4 \
@@ -170,10 +170,10 @@ on a sign, or a retouch. Fields are `image` (a single string, not an array),
 `mask`, and `outpaint`.
 
 ```bash
-SRC=$(vsb upload ./kitchen.jpg --json | jq -r '.url')
-MASK=$(vsb upload ./kitchen-mask.png --json | jq -r '.url')
+SRC=$(visual upload ./kitchen.jpg --json | jq -r '.url')
+MASK=$(visual upload ./kitchen-mask.png --json | jq -r '.url')
 
-vsb run image/flux-fill-pro \
+visual run image/flux-fill-pro \
   --prompt "a white marble countertop, same warm window light, same grain" \
   --image "$SRC" \
   --mask "$MASK" \
@@ -204,9 +204,9 @@ changes the dimensions.
 ### Krea 3 (instruction edit and regional edit)
 
 ```bash
-SRC=$(vsb upload ./living-room.jpg --json | jq -r '.url')
+SRC=$(visual upload ./living-room.jpg --json | jq -r '.url')
 
-vsb run image/krea-3 \
+visual run image/krea-3 \
   --prompt "Change the sofa to deep green velvet. Keep everything else the same." \
   --image_input "[\"$SRC\"]" \
   --regional_edit true \
@@ -233,7 +233,7 @@ first.
 ### Seedream 5 Pro (up to 10 references)
 
 ```bash
-vsb run image/seedream-5-pro \
+visual run image/seedream-5-pro \
   --prompt "the bottle from Image A on the marble surface from Image B, studio softbox light" \
   --image_input "[\"$URL1\",\"$URL2\"]" \
   --resolution 2K \
@@ -247,7 +247,7 @@ One endpoint covers generate and edit, the same as Nano Banana. Iterate at
 ### Grok Imagine 2.0 (layout and typography, flat price at any size)
 
 ```bash
-vsb run image/grok-imagine-image-2 \
+visual run image/grok-imagine-image-2 \
   --prompt "a vintage travel poster for Kyoto, Mount Fuji behind cherry blossoms, art deco typography reading 'KYOTO', rich flat color blocks" \
   --aspect_ratio 2:3 \
   --resolution 2K \
@@ -259,8 +259,8 @@ To edit, pass one reference through `--image`. The field is a **single
 string**, not an array, so this model cannot composite several references.
 
 ```bash
-URL=$(vsb upload ./storefront.jpg --json | jq -r '.url')
-vsb run image/grok-imagine-image-2 \
+URL=$(visual upload ./storefront.jpg --json | jq -r '.url')
+visual run image/grok-imagine-image-2 \
   --prompt "make the sky a dramatic sunset" \
   --image "$URL" \
   --json
@@ -288,7 +288,7 @@ catalog, so this is the model for site headers and tall mobile banners.
 ### Z-Image Turbo (cheapest, text-to-image only)
 
 ```bash
-vsb run image/z-image-turbo \
+visual run image/z-image-turbo \
   --prompt "a neon ramen shop sign that reads 'MIDNIGHT', wet asphalt reflection, night" \
   --aspect_ratio 3:2 \
   --output_megapixels 2 \
@@ -302,8 +302,8 @@ sits on. Long paragraphs break down.
 ### Background removal
 
 ```bash
-URL=$(vsb upload ./product-photo.jpg --json | jq -r '.url')
-vsb run image-enhance/pixelcut-remove-background \
+URL=$(visual upload ./product-photo.jpg --json | jq -r '.url')
+visual run image-enhance/pixelcut-remove-background \
   --image "$URL" \
   --download "./out/cutout.png" \
   --json
@@ -316,7 +316,7 @@ When the person names what to keep, or the subject is small in a busy scene,
 use SAM 3.1 and name the thing to keep in `--prompt`:
 
 ```bash
-vsb run image-enhance/sam-3-1-remove-background \
+visual run image-enhance/sam-3-1-remove-background \
   --image "$URL" \
   --prompt "lighthouse" \
   --download "./out/lighthouse.png" \
@@ -330,7 +330,7 @@ floats in a wide empty picture. After every removal, ask the person:
 "Want me to crop it close around the subject?" On a yes, crop it. It is free.
 
 ```bash
-vsb run tool/crop-to-subject \
+visual run tool/crop-to-subject \
   --image "$CUTOUT_URL" \
   --padding 0 \
   --download "./out/cutout-cropped.png" \
@@ -341,14 +341,14 @@ Over MCP, call `crop_to_subject` with the same `image` and `padding`.
 
 Note the category is `image-enhance`, not `image`, and every remover
 + `upscale` takes a single string field (currently `image`) — different from
-Nano Banana's array. SAM 3.1 also needs `prompt`. Always run `vsb schema image-enhance/<slug> --json` first
+Nano Banana's array. SAM 3.1 also needs `prompt`. Always run `visual schema image-enhance/<slug> --json` first
 to confirm field names; the CLI rejects unknown flags with a "Did you mean…?"
 hint before submitting.
 
 ## Cost estimation
 
 ```bash
-vsb pricing image/nano-banana --json | jq '.user_cost_estimate'
+visual pricing image/nano-banana --json | jq '.user_cost_estimate'
 # the price of one image
 ```
 
@@ -360,7 +360,7 @@ megapixel or per resolution tier, so `user_cost_estimate` comes back `null`
 and the tier table holds the numbers. Read it before you pick a size:
 
 ```bash
-vsb pricing image/z-image-turbo --json | jq '.tiers'
+visual pricing image/z-image-turbo --json | jq '.tiers'
 ```
 
 ## Common gotchas
@@ -377,7 +377,7 @@ vsb pricing image/z-image-turbo --json | jq '.tiers'
   input to the next fill. `krea-3` has no `output_format` field. Pass
   `--output_format png` whenever the output may become an input.
 
-- **Input field names vary by model** — Nano Banana uses an array (currently `image_input`), most enhance models take a single string (currently `image`), GPT Image 2 has its own shape. `vsb run` pre-validates against the schema, so just `vsb schema <slug>` once and copy the exact field name.
+- **Input field names vary by model** — Nano Banana uses an array (currently `image_input`), most enhance models take a single string (currently `image`), GPT Image 2 has its own shape. `visual run` pre-validates against the schema, so just `visual schema <slug>` once and copy the exact field name.
 - **`aspect_ratio: "match_input_image"` only makes sense in edit mode** (when reference images are set). For text-to-image alone it falls back to a default.
 - **`output_format` defaults to `jpg`.** If you want transparent PNG (e.g. for compositing), set `--output_format png` and remember the alpha channel is only meaningful for edit/cutout flows.
 - **`z-image-turbo`, `recraft-v4.1` and `recraft-v4.1-flash` cannot edit.**
@@ -392,4 +392,4 @@ vsb pricing image/z-image-turbo --json | jq '.tiers'
 - **`grok-imagine-image-2` takes `image` as a single string too,** so it edits
   from one reference and cannot composite. Pick `seedream-5-pro` or
   `nano-banana-2-lite` when the job needs several references.
-- **Don't loop `vsb run` inside a tight shell loop** — use a small batch (≤5 in parallel via `&`) to respect the provider's rate limit.
+- **Don't loop `visual run` inside a tight shell loop** — use a small batch (≤5 in parallel via `&`) to respect the provider's rate limit.

@@ -2,7 +2,7 @@
 name: vsb-subtitles
 description: >
   Add TikTok/CapCut-style word-by-word captions to any video with
-  `vsb video subtitles` — transcribes via Visual Sandbox's `audio/scribe`
+  `visual video subtitles` — transcribes via Visual Sandbox's `audio/scribe`
   (ElevenLabs Scribe, word-level timestamps), builds .ass subtitles in
   one of five caption styles (TikTok word-by-word, MrBeast, highlight,
   Hormozi, or a rounded box), and burns them in with local ffmpeg.
@@ -13,7 +13,7 @@ description: >
 license: Proprietary. See LICENSE for the terms.
 ---
 
-# Subtitle a video with vsb
+# Subtitle a video with visual
 
 One command does the whole pipeline: download (if URL) → probe duration →
 extract audio → transcribe via `audio/scribe` → build kinetic captions →
@@ -23,14 +23,14 @@ only paid step).
 ## Command surface
 
 ```bash
-vsb video subtitles ./clip.mp4 --json                 # local file → ./clip-subtitled.mp4
-vsb video subtitles "https://www.tiktok.com/@user/video/123" --json
-vsb video subtitles ./clip.mp4 --preset beast --json  # MrBeast-style captions
-vsb video subtitles ./clip.mp4 --preset box --json    # white text on a rounded dark box
-vsb video subtitles ./clip.mp4 --preset box --words 1 --json  # one word per box
-vsb video subtitles ./clip.mp4 -o ./out.mp4 --language en --json
-vsb video subtitles ./clip.mp4 --font "Montserrat ExtraBold" --font-size 42 --json
-vsb video subtitles ./clip.mp4 --no-uppercase --json  # keep original casing
+visual video subtitles ./clip.mp4 --json                 # local file → ./clip-subtitled.mp4
+visual video subtitles "https://www.tiktok.com/@user/video/123" --json
+visual video subtitles ./clip.mp4 --preset beast --json  # MrBeast-style captions
+visual video subtitles ./clip.mp4 --preset box --json    # white text on a rounded dark box
+visual video subtitles ./clip.mp4 --preset box --words 1 --json  # one word per box
+visual video subtitles ./clip.mp4 -o ./out.mp4 --language en --json
+visual video subtitles ./clip.mp4 --font "Montserrat ExtraBold" --font-size 42 --json
+visual video subtitles ./clip.mp4 --no-uppercase --json  # keep original casing
 ```
 
 - Output lands next to the input as `<name>-subtitled.mp4` unless `-o` is set.
@@ -47,10 +47,10 @@ no API call, no cost. The workflow for correcting ASR mistakes (brand
 names, homophones like "paid"/"pay"):
 
 ```bash
-vsb video subtitles ./clip.mp4 --json                          # first pass, pays ~1¢
+visual video subtitles ./clip.mp4 --json                          # first pass, pays ~1¢
 # edit clip-subtitled.transcript.json: fix the "text" of wrong words,
 # delete hallucinated ones — KEEP the start/end timestamps
-vsb video subtitles ./clip.mp4 --transcript ./fixed.json --json  # re-burn, free
+visual video subtitles ./clip.mp4 --transcript ./fixed.json --json  # re-burn, free
 ```
 
 Same flag also covers restyling passes (`--font-size`, `--no-uppercase`)
@@ -59,7 +59,7 @@ without paying twice.
 ## Cost
 
 Transcription is billed per hour of audio (`audio/scribe`), so a typical
-short-form clip costs about a cent. `vsb pricing audio/scribe` shows the
+short-form clip costs about a cent. `visual pricing audio/scribe` shows the
 current rate; the JSON output reports the exact `cost` charged.
 
 ## Caption styles
@@ -92,9 +92,9 @@ lines of near-equal length, so the box stays neat.
 
 `--font` / `--font-size` override the preset's defaults. `--uppercase` /
 `--no-uppercase` override the preset's casing. Fonts load from the system
-or from `~/.vsb/fonts` (drop .ttf files there — no install needed); libass
+or from `~/.visual/fonts` (drop .ttf files there — no install needed); libass
 silently falls back to a default sans when a font is missing, so captions
-never fail on fonts. `beast` needs Komika Axis in `~/.vsb/fonts` for the
+never fail on fonts. `beast` needs Komika Axis in `~/.visual/fonts` for the
 authentic look.
 
 Cheap style comparison: burn each preset once with `--transcript` reuse —
@@ -106,7 +106,7 @@ Need only the transcript (subtitles for something else, a summary, search)?
 Call the model directly and skip the render:
 
 ```bash
-vsb run audio/scribe --audio ./clip.mp3 --duration_seconds 54 --json
+visual run audio/scribe --audio ./clip.mp3 --duration_seconds 54 --json
 ```
 
 `duration_seconds` is required — it sets the exact price up front. Probe it

@@ -15,7 +15,7 @@ license: Proprietary. See LICENSE for the terms.
 
 Every edit is its own tool. It returns a job id, like `generate`; show the
 result with `show_media`. Each edit is also a tool model that `generate` and
-`vsb run` can run.
+`visual run` can run.
 
 Use the MCP tools only.
 

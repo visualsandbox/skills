@@ -2,23 +2,23 @@
 name: vsb-video
 description: >
   Generate or edit video with Visual Sandbox. Trigger when the user wants
-  text-to-video, image-to-video, or motion-control video via the vsb CLI.
+  text-to-video, image-to-video, or motion-control video via the visual CLI.
   Always uses async + status polling — video runs take 30s–3min. Verify slugs
-  with `vsb models --modality video --json`. Read it before any video in which
+  with `visual models --modality video --json`. Read it before any video in which
   people speak: it picks the speech and lip-sync path, and the price of each.
 license: Proprietary. See LICENSE for the terms.
 ---
 
-# Video generation with vsb
+# Video generation with visual
 
 > **On the MCP surface?** If the `visual-sandbox` MCP tools are in your
 > tool list, use `generate` and `get_job` instead of the shell commands
 > below. The model choice and the prompt craft on this page still apply.
-> See `vsb` → Two ways to run.
+> See `visual` → Two ways to run.
 
-Video runs are slow (30s–3min). **Always use `--async`**, then poll with `vsb status`. Don't block a sync `vsb run` on a 2-minute job — the CLI will sit there and re-poll, blowing your terminal session.
+Video runs are slow (30s–3min). **Always use `--async`**, then poll with `visual status`. Don't block a sync `visual run` on a 2-minute job — the CLI will sit there and re-poll, blowing your terminal session.
 
-Agents: don't block the conversation on a running job either — start it, keep talking, check later. Put the wait loop in a **background shell** (Claude Code: `run_in_background: true`), so the harness notifies you when the job lands. `vsb status` never waits on its own. Rules in `vsb` → Background generations.
+Agents: don't block the conversation on a running job either — start it, keep talking, check later. Put the wait loop in a **background shell** (Claude Code: `run_in_background: true`), so the harness notifies you when the job lands. `visual status` never waits on its own. Rules in `visual` → Background generations.
 
 ## Rules for every paid video run
 
@@ -39,7 +39,7 @@ Agents: don't block the conversation on a running job either — start it, keep 
   speaker's consent.
 - **The top models are not on every account yet.** Seedance 2.5, 2.0 and 2.0
   Fast, Veo 3.1 and 3.1 Fast, Kling 3.0 Omni and FLUX 3 can refuse with
-  `model_locked` (CLI exit 4). `list_models` and `vsb models --json` mark
+  `model_locked` (CLI exit 4). `list_models` and `visual models --json` mark
   them `locked: true`. Say so in one friendly line, and offer P-Video 2,
   which every account can run. Run it only after a yes.
 
@@ -47,7 +47,7 @@ Agents: don't block the conversation on a running job either — start it, keep 
 
 ```bash
 # 1. Submit
-JOB=$(vsb run video/veo-3.1-fast \
+JOB=$(visual run video/veo-3.1-fast \
   --prompt "a tiger walking through tall grass at golden hour, camera tracks alongside" \
   --aspect_ratio 16:9 \
   --duration 8 \
@@ -55,36 +55,36 @@ JOB=$(vsb run video/veo-3.1-fast \
 
 echo "Job: $JOB"
 
-# 2. Wait in a BACKGROUND shell. vsb status never waits, so loop until the
+# 2. Wait in a BACKGROUND shell. visual status never waits, so loop until the
 #    job is terminal. The shell's exit is the "done" signal.
-until vsb status "$JOB" --json 2>&1 | jq -e '.status | IN("completed","failed","cancelled","error")' > /dev/null; do sleep 10; done
-vsb status "$JOB" --result --download "./out/{request_id}.{ext}" --json > "/tmp/vsb-$JOB.json" 2>&1
+until visual status "$JOB" --json 2>&1 | jq -e '.status | IN("completed","failed","cancelled","error")' > /dev/null; do sleep 10; done
+visual status "$JOB" --result --download "./out/{request_id}.{ext}" --json > "/tmp/vsb-$JOB.json" 2>&1
 
 # 3. On the notification, read /tmp/vsb-$JOB.json. Non-blocking peek any time:
-vsb status "$JOB" --json | jq -r '.status'
+visual status "$JOB" --json | jq -r '.status'
 
 # 4. Look at it before you report it: nine frames, first to last, in one image.
 #    Pass the downloaded file, or the output URL from the JSON.
-vsb video frame ./out/"$JOB".mp4 --json   # → out/<job>-frames.jpg — read it
+visual video frame ./out/"$JOB".mp4 --json   # → out/<job>-frames.jpg — read it
 ```
 
 Read the contact sheet before you tell the user the clip is done. A completed
 job can still hold a frozen subject, a warped face or the wrong action.
 `--at end` gives the last frame at full size, which is also the start frame for
-the next shot (vsb critical rule 15).
+the next shot (visual critical rule 15).
 
 Status can be `queued | in_progress | completed | failed | cancelled`. Open the
 finished clip for the user with `open <file>` (the default player, not Preview
-— Preview is for images, vsb critical rule 14).
+— Preview is for images, visual critical rule 14).
 
 `--download` only if the user opted into local saves — otherwise fetch with
 `--result --json` alone and hand back the share page
 `https://visualsandbox.com/share/<job_id>/`, never a raw CDN URL
-(vsb critical rule 5).
+(visual critical rule 5).
 
 ## Picking a model
 
-Verify with `vsb models --modality video --json | jq '.models[] | {slug, category, owner}'`.
+Verify with `visual models --modality video --json | jq '.models[] | {slug, category, owner}'`.
 
 | Task | Default slug | Notes |
 |------|--------------|-------|
@@ -125,7 +125,7 @@ sound at all. A wrong pick costs the whole batch.
 
 ### Which model does what
 
-Prices are per second of output at 720p, from `vsb pricing` in October 2026.
+Prices are per second of output at 720p, from `visual pricing` in October 2026.
 Read them live before you quote.
 
 | Slug | Photoreal faces | Speech it writes | Takes your voice track | $/s | Use it for |
@@ -252,25 +252,25 @@ then gets a different audio, and Seedance changes the voice from shot to shot.
    ffprobe -v error -select_streams a -show_entries stream=codec_name,duration -of csv=p=0 clip.mp4
    ```
 
-5. **Mix with `vsb video timeline`** (`vsb-timeline`):
+5. **Mix with `visual video timeline`** (`vsb-timeline`):
    shots on the base layer, voices, effects and music on the audio layer.
 
 ## Veo 3.1 (text-to-video, image-to-video)
 
 ```bash
 # Text-to-video
-JOB=$(vsb run video/veo-3.1-fast \
+JOB=$(visual run video/veo-3.1-fast \
   --prompt "a hummingbird hovering near a red flower in slow motion, sunlight filtering through leaves" \
   --aspect_ratio 16:9 \
   --duration 8 \
   --async --json | jq -r '.job_id')
 
 # Image-to-video — pass the still image to seed the first frame (verify the exact
-# field name with `vsb schema video/<slug>`; currently `image` for veo + kling).
+# field name with `visual schema video/<slug>`; currently `image` for veo + kling).
 # IMPORTANT: always pass --aspect_ratio matching the source image. Most video
 # models default to 16:9 and will silently crop/letterbox a portrait seed.
-URL=$(vsb upload ./still.jpg --json | jq -r '.url')
-JOB=$(vsb run video/veo-3.1-fast \
+URL=$(visual upload ./still.jpg --json | jq -r '.url')
+JOB=$(visual run video/veo-3.1-fast \
   --prompt "the woman turns her head and smiles" \
   --image "$URL" \
   --aspect_ratio 9:16 \
@@ -281,11 +281,11 @@ JOB=$(vsb run video/veo-3.1-fast \
 ### Matching source aspect
 
 When the seed comes from a sandbox node, read its aspect off the live canvas
-instead of guessing — `vsb sandbox selection --json | jq -r '.nodes[0].generation.aspect_ratio'`
+instead of guessing — `visual sandbox selection --json | jq -r '.nodes[0].generation.aspect_ratio'`
 gives you `"9:16"`, `"16:9"`, `"1:1"`, etc. Pass that string straight into
 `--aspect_ratio`. For an uploaded local file, use `sips -g pixelWidth -g pixelHeight ./still.jpg`
 (macOS) or `identify -format "%wx%h" ./still.jpg` (ImageMagick) and pick the
-nearest ratio in the model's `enum` (`vsb schema video/<slug> --json | jq '.inputs.aspect_ratio.enum'`).
+nearest ratio in the model's `enum` (`visual schema video/<slug> --json | jq '.inputs.aspect_ratio.enum'`).
 
 Veo prompts work best when they describe **camera + subject + motion**. "Static
 shot of a tiger" is a hint to keep the camera still; "tracking shot following
@@ -295,7 +295,7 @@ the tiger" implies movement.
 
 ```bash
 # Text-to-video, base model only.
-JOB=$(vsb run video/grok-imagine-video \
+JOB=$(visual run video/grok-imagine-video \
   --prompt "a surfer drops into a heavy wave at dawn, camera tracks alongside, spray and board chatter" \
   --aspect_ratio 16:9 \
   --resolution 720p \
@@ -303,8 +303,8 @@ JOB=$(vsb run video/grok-imagine-video \
   --async --json | jq -r '.job_id')
 
 # Image-to-video. 1.5 requires --image; the base model treats it as optional.
-IMG=$(vsb upload ./frame.jpg --json | jq -r '.url')
-JOB=$(vsb run video/grok-imagine-video-1.5 \
+IMG=$(visual upload ./frame.jpg --json | jq -r '.url')
+JOB=$(visual run video/grok-imagine-video-1.5 \
   --image "$IMG" \
   --prompt "slow push in, she turns to the camera and smiles, rain on the window" \
   --aspect_ratio auto \
@@ -333,24 +333,24 @@ resolutions, so 720p is the default and 1080p costs no more.
 ## Kling motion control (image → video with directed motion)
 
 ```bash
-URL=$(vsb upload ./portrait.jpg --json | jq -r '.url')
-JOB=$(vsb run video/kling-v3-motion-control \
+URL=$(visual upload ./portrait.jpg --json | jq -r '.url')
+JOB=$(visual run video/kling-v3-motion-control \
   --image "$URL" \
   --prompt "the wind blows her hair to the right" \
   --duration 5 \
   --async --json | jq -r '.job_id')
 ```
 
-Run `vsb schema video/kling-v3-motion-control --json` first — it has
+Run `visual schema video/kling-v3-motion-control --json` first — it has
 specific motion-control fields beyond `prompt`.
 
 ## Kling Avatar 2.0 (portrait + audio → talking head)
 
 ```bash
-IMG=$(vsb upload ./host.jpg --json | jq -r '.url')
-AUD=$(vsb upload ./line.mp3 --json | jq -r '.url')
+IMG=$(visual upload ./host.jpg --json | jq -r '.url')
+AUD=$(visual upload ./line.mp3 --json | jq -r '.url')
 
-JOB=$(vsb run video/kling-avatar-v2 \
+JOB=$(visual run video/kling-avatar-v2 \
   --image "$IMG" \
   --audio "$AUD" \
   --mode std \
@@ -371,7 +371,7 @@ the unused part when the clip finishes.
 ## Kling 3.0 Omni (references, reference video, multi-shot)
 
 ```bash
-JOB=$(vsb run video/kling-v3-omni-video \
+JOB=$(visual run video/kling-v3-omni-video \
   --prompt "the woman in the first image walks into the cafe from the second image and orders" \
   --reference_images "[\"$URL1\",\"$URL2\"]" \
   --duration 10 \
@@ -389,7 +389,7 @@ JOB=$(vsb run video/kling-v3-omni-video \
 - Native audio turns off when a reference video is attached, because the
   reference supplies the track. `4k` does not accept a reference video.
 - `--multi_prompt` scripts up to 6 shots in one clip, each with its own prompt
-  and duration. Read `vsb schema video/kling-v3-omni-video --json` for its
+  and duration. Read `visual schema video/kling-v3-omni-video --json` for its
   exact shape before you write one.
 - `--generate_audio true` costs more per second than audio off. Iterate on
   `standard`, lock the take on `pro`, then re-render on `4k` unchanged.
@@ -409,7 +409,7 @@ reference mode and say that it makes a new clip from the reference. Do not
 run another model, such as `video/p-video-edit`, without asking first.
 
 ```bash
-JOB=$(vsb run video/wan-3 \
+JOB=$(visual run video/wan-3 \
   --reference_videos ./couch.mp4 \
   --reference_images ./hen.png \
   --prompt "Put the hen from Image 1 on the couch in Video 1. She jumps and flaps her wings. Keep the camera motion and the room of Video 1." \
@@ -421,7 +421,7 @@ JOB=$(vsb run video/wan-3 \
   "Audio 1".
 - The CLI uploads a local file path in each reference field.
 - A reference video must be at least 16 fps. All reference videos together
-  stop at 15 seconds. Trim a long clip first with `vsb video crop --start 0 --duration 15`.
+  stop at 15 seconds. Trim a long clip first with `visual video crop --start 0 --duration 15`.
 - Reference mode runs on fal only. The price is fal's rate per output second,
   plus the same rate for each second of reference video. Before the run the
   price holds the 15-second maximum. After the run it falls to the real length.
@@ -432,9 +432,9 @@ JOB=$(vsb run video/wan-3 \
 ## Topaz Video Upscale (finish a clip, no prompt)
 
 ```bash
-SRC=$(vsb upload ./clip.mp4 --json | jq -r '.url')
+SRC=$(visual upload ./clip.mp4 --json | jq -r '.url')
 
-JOB=$(vsb run video/video-upscale \
+JOB=$(visual run video/video-upscale \
   --video "$SRC" \
   --resolution 1080p \
   --fps 30 \
@@ -451,7 +451,7 @@ the output keeps the shape of the source.
   720p, 30 at 1080p, 10 at 4K. The file must be MP4 or MOV under 200 MB. Cut a
   longer piece into parts, upscale each, and join them in an editor.
 - Billed per second of output. The rate rises with resolution and 60fps costs
-  twice 30fps, so run `vsb pricing video/video-upscale --json` before a 4K job.
+  twice 30fps, so run `visual pricing video/video-upscale --json` before a 4K job.
 - Expect a wait: a 12 second source took about 43 seconds at 720p/30fps and
   about 173 seconds at 1080p/60fps. 4K is roughly four times 1080p.
 - It enlarges and retimes. It does not restyle and it adds no content, so a
@@ -468,7 +468,7 @@ the output keeps the shape of the source.
 ## Cost estimation (do this BEFORE running)
 
 ```bash
-vsb pricing video/veo-3.1-fast --json
+visual pricing video/veo-3.1-fast --json
 # {
 #   "slug": "video/veo-3.1-fast",
 #   "currency": "USD",
@@ -485,7 +485,7 @@ costs eight times the rate a second, and `veo-3.1` costs more than
 ## Cancelling
 
 ```bash
-vsb status "$JOB" --cancel --json
+visual status "$JOB" --cancel --json
 ```
 
 Returns 1 if the job already finished. Clean exit code = clean cancel.
@@ -508,7 +508,7 @@ narration, Kling Avatar scripts, and any future speech model.
 
 - **Status can stay at `queued` for 30+ seconds** before flipping to `in_progress`. That's the provider queue, not your CLI hanging.
 - **`progress` can be `null` even mid-run** — not all providers report it.
-- **Some video models reject aspect ratios you'd expect to work.** Check `vsb schema video/<slug> --json | jq '.inputs.aspect_ratio.enum'` to see the allowed list.
+- **Some video models reject aspect ratios you'd expect to work.** Check `visual schema video/<slug> --json | jq '.inputs.aspect_ratio.enum'` to see the allowed list.
 - **Default aspect is 16:9 on veo + seedance.** Image-to-video runs that omit `--aspect_ratio` silently crop or letterbox a 9:16 / 1:1 seed. Always pass the aspect that matches the source image (see "Matching source aspect" above).
 - **Result `urls` may be a single-element array** — extract index 0 if you need a single URL.
 - **Don't poll faster than every 3–5 seconds.** The async runner backoffs internally; tight client loops just waste API quota.

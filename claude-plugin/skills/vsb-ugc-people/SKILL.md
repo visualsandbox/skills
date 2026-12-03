@@ -7,7 +7,7 @@ description: >
   testimonial (single frame meant to look like a real creator on a tripod).
   Trigger when the user asks for "UGC ad", "AI influencer photo", "creator
   selfie", "talking head ad frame", "ugc style", "fake iPhone photo of a
-  person", or is about to run `vsb run image/<slug>` for a person shot
+  person", or is about to run `visual run image/<slug>` for a person shot
   intended to look like real UGC. Pairs with the `vsb-nano-banana` skill for
   prompt craft and the `vsb-image` skill for picking a model.
 license: Proprietary. See LICENSE for the terms.
@@ -145,7 +145,7 @@ shape, altered freckle placement, hair change, outfit change`.
 
 ## Model picker
 
-Verify the live catalog: `vsb models --modality image --json | jq '.models[]
+Verify the live catalog: `visual models --modality image --json | jq '.models[]
 | {slug, category, owner}'`.
 
 | Need | Default slug | Why |
@@ -158,8 +158,8 @@ Verify the live catalog: `vsb models --modality image --json | jq '.models[]
 For Midjourney and Higgsfield-style preset notes, see
 `references/model-notes.md`.
 
-Always verify the live schema: `vsb schema image/<slug> --json`. Read
-per-slug help with `vsb run image/<slug> --help` — it surfaces array-typed
+Always verify the live schema: `visual schema image/<slug> --json`. Read
+per-slug help with `visual run image/<slug> --help` — it surfaces array-typed
 inputs (e.g. `image_input: array<string>`) and string-enum quirks
 (`output_megapixels: '1'` is a string Literal, not the int 1).
 
@@ -173,7 +173,7 @@ auto-wrapped, but multi-ref calls need the repeated or JSON form.
 A minimal selfie-POV run:
 
 ```bash
-vsb run image/nano-banana-pro \
+visual run image/nano-banana-pro \
   --prompt "Shot on iPhone 15 Pro, front camera feel, not DSLR, not studio
 quality. Mid-20s mixed-heritage woman, natural skin texture with visible pores
 across the T-zone and faint freckles across the bridge of the nose, messy low
