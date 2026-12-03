@@ -1,11 +1,18 @@
 name: Regen index.json
 
+# Also rebuilds claude-plugin/, the folder that the Claude directory reads,
+# so that it never falls behind the skills it copies.
+
 on:
   push:
     branches: [main]
     paths:
       - "skills/**/*.md"
       - "scripts/gen-index.ts"
+      - "scripts/build-claude-plugin.ts"
+      - "scripts/shipped-skills.ts"
+      - ".claude-plugin/plugin.json"
+      - "LICENSE"
   workflow_dispatch:
 
 permissions:
@@ -21,14 +28,17 @@ jobs:
           bun-version: latest
       - name: Regenerate index.json
         run: bun run scripts/gen-index.ts
+      - name: Rebuild claude-plugin/
+        run: bun run scripts/build-claude-plugin.ts
       - name: Commit if changed
         run: |
-          if ! git diff --quiet skills/index.json; then
+          git add -A claude-plugin
+          if ! git diff --quiet skills/index.json || ! git diff --cached --quiet claude-plugin; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add skills/index.json
-            git commit -m "chore: regen skills/index.json [skip ci]"
+            git add skills/index.json claude-plugin
+            git commit -m "chore: regen skills/index.json and claude-plugin/ [skip ci]"
             git push
           else
-            echo "index.json already up to date"
+            echo "index.json and claude-plugin/ already up to date"
           fi

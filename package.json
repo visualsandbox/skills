@@ -9,6 +9,8 @@
     "gen": "bun run scripts/gen-index.ts",
     "test": "bun test",
     "openai:check": "bun run scripts/build-openai-plugin.ts --check",
+    "claude:build": "bun run scripts/build-claude-plugin.ts",
+    "claude:check": "bun run scripts/build-claude-plugin.ts --check",
     "openai:build": "bun run scripts/build-openai-plugin.ts"
   },
   "devDependencies": {

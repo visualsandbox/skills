@@ -1,0 +1,27 @@
+{
+  "name": "visual-sandbox",
+  "description": "Make images, video and audio with AI models through Visual Sandbox, plus SVG vectors, 3D models and designs. Adds the hosted Visual Sandbox MCP server and the skills that teach Claude to prompt each model family.",
+  "author": {
+    "name": "Visual Sandbox",
+    "email": "hello@visualsandbox.com",
+    "url": "https://visualsandbox.com"
+  },
+  "homepage": "https://visualsandbox.com",
+  "privacyPolicyUrl": "https://visualsandbox.com/privacy/",
+  "repository": "https://github.com/visualsandbox/skills",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "mcp",
+    "image-generation",
+    "video-generation",
+    "audio-generation",
+    "nano-banana",
+    "ai-media"
+  ],
+  "mcpServers": {
+    "visual-sandbox": {
+      "type": "http",
+      "url": "https://visualsandbox.com/mcp"
+    }
+  }
+}

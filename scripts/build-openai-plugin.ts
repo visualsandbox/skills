@@ -27,6 +27,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { SHIPPED, unlinkUnshipped } from "./shipped-skills";
 
 const ROOT = join(import.meta.dir, "..");
 const OPENAI = join(ROOT, "openai");
@@ -36,40 +37,6 @@ const CHECK_ONLY = process.argv.includes("--check");
 // forbids. See django `core/mcp/transport.py`.
 const MCP_URL = "https://visualsandbox.com/mcp/chatgpt";
 
-// The packs that work with MCP tools alone. The edit packs (crop, cut,
-// speed, timeline, subtitles, download) run local ffmpeg through the CLI,
-// and `vsb` is the CLI guide, so none of them belongs in a chat client.
-const SHIPPED = [
-  "vsb-setup",
-  "vsb-product-photoshoot",
-  "vsb-ugc-ad",
-  "vsb-ad-variations",
-  "vsb-animate-photo",
-  "vsb-short-film",
-  "vsb-talking-avatar",
-  "vsb-clone-voice",
-  "vsb-video-to-reels",
-  "vsb-edit-video",
-  "vsb-html-video",
-  "vsb-library-themes",
-  "vsb-swap-motion",
-  "vsb-feedback",
-  "vsb-characters",
-  "vsb-image",
-  "vsb-image-prompting",
-  "vsb-image-iteration",
-  "vsb-nano-banana",
-  "vsb-ugc-people",
-  "vsb-video",
-  "vsb-p-video",
-  "vsb-p-video-prompting",
-  "vsb-seedance",
-  "vsb-seedance-prompting",
-  "vsb-audio",
-  "vsb-vector",
-  "vsb-3d",
-  "vsb-design",
-];
 
 const errors: string[] = [];
 const fail = (message: string) => errors.push(message);
@@ -214,15 +181,12 @@ for (const name of SHIPPED) {
     ].join("\n"),
   );
 }
-// A link to a pack that is not shipped would open nothing in ChatGPT, so it
-// becomes plain text. Most of them point at `vsb`, the CLI guide.
-const unshipped = /\[([^\]]+)\]\((?:\.\.\/)+([a-z0-9-]+)\/SKILL\.md[^)]*\)/g;
 for (const name of SHIPPED) {
   for (const rel of readdirSync(join(pkg, "skills", name), { recursive: true }) as string[]) {
     if (!rel.endsWith(".md")) continue;
     const file = join(pkg, "skills", name, rel);
     const text = readFileSync(file, "utf-8");
-    const kept = text.replace(unshipped, (link, label, target) => (SHIPPED.includes(target) ? link : label));
+    const kept = unlinkUnshipped(text);
     if (kept !== text) writeFileSync(file, kept);
   }
 }
