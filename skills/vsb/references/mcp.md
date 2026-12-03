@@ -50,6 +50,7 @@ the reader.
 | `vsb sandbox selection` | `get_selection` |
 | `vsb sandbox docs` | `read_sandbox_docs` |
 | `vsb sandbox docs write` | `write_sandbox_doc` |
+| `vsb sandbox organize` | `organize` |
 | `vsb design new` | `create_design` |
 | `vsb design get` | `get_design` |
 | `vsb design update` | `update_design` |
@@ -170,6 +171,14 @@ contents. Read them before you write a prompt, so the twentieth picture carries
 the same palette and the same face as the first. `write_sandbox_doc` replaces
 one file by name; it replaces the whole file, so read it first and send back
 the version you want kept.
+
+**The canvas keeps its files in folders.** Pass `folder` to `generate` and
+`create_design` to file the result, such as `logos` or `scene-2`: one level, no
+slash. `list_sandbox_items` lists every folder and says which folder each item
+is in, so use a folder the person already has when one fits. With no folder, a
+result goes to `outputs` and an upload to `uploads`. Never move an item the
+person has placed; `organize` moves items or renames a folder only when they
+ask you to tidy.
 
 **The canvas is a source of references.** `list_sandbox_items` says what is
 already on a canvas and `get_selection` says which of it the person has
