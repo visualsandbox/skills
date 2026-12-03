@@ -85,7 +85,7 @@ running over them.
   display: flex; flex-direction: column; justify-content: space-between;
   padding: 96px 80px; font-family: Inter, sans-serif; color: #fff; }
 .bg { position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 70%; }
+  object-fit: cover; object-position: 50% 10%; }
 .scrim { position: absolute; inset: 0; background: linear-gradient(180deg,
   rgba(8,20,80,.35) 0%, rgba(8,20,80,0) 35%, rgba(8,20,80,0) 65%, rgba(8,20,80,.7) 100%); }
 .top, .bottom { position: relative; display: flex; flex-direction: column;
@@ -109,8 +109,16 @@ running over them.
 
 Use these layer names, so every post reads the same in the layer tree:
 `Post`, `Background`, `Scrim` or `Panel`, `Top`, `Bottom`, `Headline`,
-`Accent`, `Details`, `Badge`, `Logo`. The `object-position` of `Background`
-picks the crop of the photo for each size.
+`Accent`, `Details`, `Badge`, `Logo`.
+
+The `object-position` of `Background` picks which part of the photo a size
+keeps. A 9:16 photo in a 4:5 frame loses 570 px of height. When the calm
+area is at the top, keep the top: `50% 0%` to `50% 20%`. A value of `50% 70%`
+cuts the sky or the wall away, and the headline then lands on the subject.
+
+Put a sticker or a badge beside the text in a flex row, not at an absolute
+place over it: the row moves with the words, and an absolute badge covers
+them when the text is longer.
 
 ## 3. Sizes and safe areas
 
