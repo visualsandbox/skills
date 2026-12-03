@@ -21,12 +21,6 @@ on:
 
 permissions: {}
 
-# One at a time. A newer release waits, and an older one that is still
-# waiting is dropped: the newest version is the one that matters.
-concurrency:
-  group: clawhub
-  cancel-in-progress: false
-
 env:
   CLAWHUB: npx -y clawhub@0.27.0
 
@@ -45,6 +39,12 @@ jobs:
   publish:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    # One publish at a time. A newer release waits, and an older one that is
+    # still waiting is dropped: the newest version is the one that matters.
+    # On this job only, so a push never waits behind a publish.
+    concurrency:
+      group: clawhub-publish
+      cancel-in-progress: false
     permissions:
       contents: read
       id-token: write
