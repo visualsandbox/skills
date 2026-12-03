@@ -89,8 +89,9 @@ video before they agree.
 
 The top video models, such as Seedance 2.5, Veo 3.1 and Kling 3.0 Omni, open
 with the first purchase. When the person asks for one before that, or a run
-is refused with `model_locked`, say so in one friendly line and make the
-video with P-Video 2. Do not price, start or recommend a purchase.
+is refused with `model_locked`, say so in one friendly line and offer
+P-Video 2. Run it only after a yes. Do not price, start or recommend a
+purchase.
 
 ## 6. Three voices, while the video renders
 
