@@ -41,6 +41,9 @@ vsb pricing video/seedance-2.5 --json
 Iterate on Mini or Fast. Finish the chosen shot on 2.5, or on 2 when the
 delivery needs 1080p or 4K.
 
+Seedance 2.5, 2 and 2 Fast open with the account's first purchase. Before
+that they refuse with `model_locked`, and Mini is open.
+
 ## Inputs
 
 Every tier takes the same fields:

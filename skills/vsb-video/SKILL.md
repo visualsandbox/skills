@@ -38,6 +38,11 @@ Agents: don't block the conversation on a running job either — start it, keep 
   Generate for the person, and never request the run again while it waits.
 - **A person in the video** must have agreed to it. A cloned voice needs the
   speaker's consent.
+- **The top models open with the first purchase.** Seedance 2.5, 2.0 and 2.0
+  Fast, Veo 3.1 and 3.1 Fast, Kling 3.0 Omni and FLUX 3 refuse an account
+  that never bought credit or a plan, with `model_locked` (CLI exit 4).
+  `list_models` and `vsb models --json` mark them `locked: true`. Say so in
+  one friendly line and offer P-Video 2, which is open to every account.
 
 ## The async + poll pattern
 

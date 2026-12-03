@@ -430,7 +430,7 @@ vsb feedback "Ran image/nano-banana with image_input; expected an edited image, 
 | 1    | Generic failure (job failed, server error) |
 | 2    | Validation error (bad slug, missing required input, bad flag) |
 | 3    | Auth error (no API key, expired, wrong scope) |
-| 4    | Insufficient credits |
+| 4    | Insufficient credits, or `model_locked`: a top video model that opens with the first purchase |
 | 5    | Provider overloaded / rate-limited |
 | 124  | Job cancelled |
 | 130  | User interrupt (Ctrl-C) |

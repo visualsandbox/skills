@@ -33,6 +33,10 @@ Call `get_balance`.
 - **It refuses with `email_unverified`.** Tell the person to confirm the
   address from the Visual Sandbox email. Generation waits until they do.
 
+A new account from ChatGPT starts with a small credit. It covers this whole
+setup: the keyframe, the first video and the voices. Keep the setup on the
+models below, so the credit is enough.
+
 When `balance_usd` is zero, say that runs are charged to the account and that
 credit is added on visualsandbox.com. Do not quote a price for credit, and do
 not offer to buy it.
@@ -75,12 +79,18 @@ video before they agree.
 
 ## 5. A first 5-second video
 
-1. Pick the cheapest video model that takes a first frame. Call
-   `estimate_cost` and say the price.
+1. Use P-Video 2 (`p-video-2`; in ChatGPT, its own tool). It takes a first
+   frame, it is open on every account, and the first credit pays for it
+   more than once. Call `estimate_cost` and say the price.
 2. Run it with the approved keyframe as the first frame, 5 seconds, at the
    keyframe's shape. Read [`vsb-video`](../vsb-video/SKILL.md) for the model.
 3. In Review mode a run of 10 cents or more waits for the person's press of
    Generate: show the card, or give the review link. Never press for them.
+
+The top video models, such as Seedance 2.5, Veo 3.1 and Kling 3.0 Omni, open
+with the first purchase. When the person asks for one before that, say so in
+one line and make the video with P-Video 2. `list_models` marks such a model
+`locked`.
 
 ## 6. Three voices, while the video renders
 
