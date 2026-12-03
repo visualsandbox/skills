@@ -44,6 +44,7 @@ the reader.
 | `vsb run tool/video-trim` | `trim_video` |
 | `vsb run tool/video-frame` | `extract_frame` |
 | `vsb run tool/video-overlay` | `add_logo` |
+| `vsb run tool/crop-to-subject` | `crop_to_subject` |
 | `vsb upload <file>` | `upload_media` |
 | `vsb sandbox nodes` | `list_sandbox_items` |
 | `vsb sandbox selection` | `get_selection` |
