@@ -1,6 +1,6 @@
 {
   "name": "visual-sandbox",
-  "version": "0.2.536",
+  "version": "0.2.537",
   "private": true,
   "description": "Agent skill packs for Visual Sandbox — consumed by the visual CLI.",
   "license": "SEE LICENSE IN LICENSE",
