@@ -9,10 +9,10 @@ name: Update the CLI's skills pin
 # had not been regenerated yet — the CLI verifies every skill file against
 # the sha256 in that index, so the mismatch would fail its build.
 #
-# Nothing here fires on a version-sync commit from auto-release.yml: those
-# touch package.json and .claude-plugin/ only, and index.yml is scoped to
-# skills/**/*.md. That is what stops this job and auto-release triggering
-# each other forever.
+# A version-sync commit from auto-release.yml does start this job, because
+# index.yml also runs on .claude-plugin/plugin.json. The last step stops there:
+# it pushes a pin only when a file in skills/ changed. That is what stops this
+# job and auto-release triggering each other forever.
 
 on:
   workflow_run:
@@ -72,6 +72,7 @@ jobs:
         if: steps.gate.outputs.ok == 'true'
         with:
           path: skills
+          fetch-depth: 0 # the pinned commit, to compare with
 
       - uses: oven-sh/setup-bun@v2
         if: steps.gate.outputs.ok == 'true'
@@ -98,6 +99,14 @@ jobs:
         run: |
           if git diff --quiet skills-ref.json; then
             echo "The pin already names this commit. Nothing to push."
+            exit 0
+          fi
+          # A binary bakes skills/ only. Without this check, the version-sync
+          # commit of each release makes a new pin, and that pin makes the next
+          # release, without end (211 releases on 2026-12-08).
+          PINNED=$(git show HEAD:skills-ref.json | jq -r .commit)
+          if git -C ../skills diff --quiet "$PINNED" HEAD -- skills; then
+            echo "No skill file changed since the pin ($PINNED). Nothing to push."
             exit 0
           fi
           git config user.name "github-actions[bot]"
