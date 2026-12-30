@@ -70,7 +70,7 @@ Verify the live catalog with `visual models --modality image --json | jq '.model
 | Fast iteration that still takes references | `image/flux-2-klein-9b` | Black Forest Labs. 4-step, sub-second, one endpoint for text-to-image and edit. Up to 5 references, output up to 4 MP. **FLUX Non-Commercial License — never use it for client work or paid ad creative.** |
 | Cheap edits with up to 10 references, native 4K | `image/flux-3-image-klein` | Black Forest Labs. The compact FLUX 3 model (5.6B), newer than Klein 9B and scored above it by BFL. One endpoint for text-to-image and edit; up to 10 references in `image_input`, called "image 1", "image 2" in the prompt. `resolution` is `1K`/`1.5K`/`2K`/`4K`, 15 aspect ratios plus `match_input_image`, optional `seed`. A low price up to 2K, more at 4K, and references are free. Weak on exact counts, charts and diagrams. **FLUX Kommunity License: free commercial use only for a user with annual revenue under USD 5 million. Ask before you use it for client work.** |
 | Many references, product + character compositing | `image/seedream-5-pro` | ByteDance. Takes up to 10 references and holds detail at 1K or 2K. The edit-capable model with the highest reference count. Commercial use allowed. |
-| Posters, packaging, real brands and places, flat price at 2K | `image/grok-imagine-image-2` | xAI. Plans typography and layout before drawing, and names real brands, cities, and landmarks straight from the prompt. **One flat price per output image, so 2K at medium quality costs the same as a 1K draft.** Takes one reference image (a single string, not an array), so it cannot composite several. Slow: ~53s at medium/2K, ~15s at low/1K. Commercial use allowed. |
+| Posters, packaging, real brands and places | `image/grok-imagine-image-2` | xAI. Plans typography and layout before drawing, and names real brands, cities, and landmarks straight from the prompt. **Billed per output image by resolution and quality: 1K at low costs half as much as 2K at medium, the default.** Takes one reference image (a single string, not an array), so it cannot composite several. Slow: ~53s at medium/2K, ~15s at low/1K. Commercial use allowed. |
 | Change one region, keep every other pixel | `image/flux-fill-pro` | The only mask model in the catalog. It repaints the masked area and carries the rest of the photo through unchanged. It also outpaints. |
 | Budget volume, 3K, or a related set in one run | `image/seedream-5-lite` | ByteDance. The light tier of Seedream 5, on the same endpoint. One flat price per output image at 2K or 3K, up to 14 references, and a sequential mode that returns a whole set (storyboard, character sheet, brand kit) from one prompt, billed per image returned. Step up to `image/seedream-5-pro` when a single frame is the deliverable. |
 | Illustration, anime, painterly, one style across a series | `image/krea-2-medium` | Krea. Foundation model tuned for expressive artistic directions, with style transfer from up to 10 reference images and a `creativity` control (`raw`/`low`/`medium`/`high`) that sets how far it departs from the prompt. Faster and steadier than Large across a batch. **Style transfer only, so it cannot edit a photo.** Commercial use allowed. |
@@ -244,7 +244,7 @@ visual run image/seedream-5-pro \
 One endpoint covers generate and edit, the same as Nano Banana. Iterate at
 `--resolution 1K`, then rerun the winning prompt at `2K` for print and crops.
 
-### Grok Imagine 2.0 (layout and typography, flat price at any size)
+### Grok Imagine 2.0 (layout and typography)
 
 ```bash
 visual run image/grok-imagine-image-2 \
@@ -268,9 +268,9 @@ visual run image/grok-imagine-image-2 \
 
 Four rules decide the result:
 
-- **Always deliver at `--resolution 2K --quality medium`.** The price is flat
-  per output image, so 2K costs the same as 1K. `low` at `1K` is only worth it
-  as a speed setting: about 15 seconds against about 53 seconds.
+- **Draft at `--resolution 1K --quality low`, deliver at `--resolution 2K
+  --quality medium`.** A draft costs half as much and takes about 15 seconds
+  against about 53 seconds. A run with neither flag is 2K at medium.
 - **Waxy, over-smoothed skin means the quality knob is wrong.** Pin medium and
   2K, then name the camera, the lens, the light direction, and the
   imperfections to keep (skin texture, stray hair, film grain).

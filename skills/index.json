@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "bundle": "0e031162b16d15b7abc9daa1007b6e119e7c8c6c0e6029a264c71ca00309ba88",
+  "bundle": "74b3158bf80b23fc3b4ef30e7271107b9d156a27d904672643d889e9c33019c8",
   "skills": [
     {
       "name": "vsb",
@@ -190,8 +190,8 @@
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "c2c786a2ea5bd5b69904852cf775677e3013cbcc24224bbc33144413f72f209c",
-          "bytes": 26571
+          "sha256": "b534b0f451c720064c95c09523ea0eef0830ad733b5dc65372639db2d697aa3e",
+          "bytes": 26550
         }
       ]
     },
