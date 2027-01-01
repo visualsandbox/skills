@@ -102,7 +102,6 @@ jobs:
             --json
 
       - name: Wait for the security checks
-        if: steps.check.outputs.publish == 'true'
         timeout-minutes: 40
         env:
           VERSION: ${{ steps.check.outputs.version }}
@@ -112,7 +111,6 @@ jobs:
             STATE=$($CLAWHUB package publication visual-sandbox --version "$VERSION" --json | jq -r .state)
             case "$STATE" in
               published)
-                $CLAWHUB package inspect visual-sandbox --version "$VERSION"
                 exit 0 ;;
               pending)
                 echo "visual-sandbox@$VERSION: checks still run."
@@ -123,3 +121,19 @@ jobs:
                 exit 1 ;;
             esac
           done
+
+      # Runs also when the version was there already, so a manual run tests the
+      # listing. ClawHub finds a plugin by its short name only when the plugin
+      # is official (since 2026-12-14). Ours is a community plugin, so reads
+      # and installs need the publisher: @visualsandbox/visual-sandbox.
+      - name: Is this version the public listing
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          set -euo pipefail
+          LATEST=$($CLAWHUB package inspect @visualsandbox/visual-sandbox --json | jq -r .package.latestVersion)
+          echo "ClawHub lists visual-sandbox@$LATEST: https://clawhub.ai/visualsandbox/plugins/visual-sandbox"
+          if [ "$LATEST" != "$VERSION" ]; then
+            echo "::error::ClawHub lists $LATEST, not $VERSION."
+            exit 1
+          fi
