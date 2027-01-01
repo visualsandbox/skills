@@ -20,28 +20,27 @@ license: Proprietary. See LICENSE for the terms.
 > below. The route choice and the prompt craft on this page still apply.
 > See [`visual` → Two ways to run](../vsb/SKILL.md#two-ways-to-run-mcp-tools-or-the-cli).
 
-Five live models. Verify with `visual models --modality vector --json` before
+Four live models. Verify with `visual models --modality vector --json` before
 you trust this table.
 
 | Slug | Input | Cost | Good for |
 |------|-------|------|----------|
-| `vector/quiver-arrow-2` | prompt, or prompt + images, or image only, or `svg` (+ prompt) | By the drawing: an icon costs little, a dense illustration about 9× as much | **The default.** Icons, glyphs, monoline marks, simple logos. The only family that edits and animates an SVG you already have. |
-| `vector/quiver-arrow-2-telos` | same as Arrow 2 | About 1.5× Arrow 2 | Arrow 2 plus a frontier reasoning model. A diagram whose logic must hold, an infographic from real figures, a mark that must obey a page of brand rules. Reads about eight times as much brief. |
-| `vector/quiver-arrow-1.1` | prompt, or prompt + reference images, or image only | One flat price a run | Only when a dense illustration must land on a known flat price. Cannot edit and cannot animate. |
+| `vector/quiver-arrow-2` (Arrow 2.5) | prompt, or prompt + images, or image only, or `svg` (+ prompt) | By the drawing: an icon costs little, a dense illustration about 9× as much | **The default.** Icons, glyphs, monoline marks, simple logos. The only family that edits and animates an SVG you already have. |
+| `vector/quiver-arrow-2-telos` (Arrow 2.5 Telos) | same as Arrow 2.5 | About 1.5× Arrow 2.5 | Arrow 2.5 plus a frontier reasoning model. A diagram whose logic must hold, an infographic from real figures, a mark that must obey a page of brand rules. |
 | `vector/recraft-v4.1-svg` | prompt only, plus `aspect_ratio` | One low flat price an SVG | Recraft. A new SVG from a prompt at one low price, even for a dense illustration, with Recraft's composition and colour. **No reference images, and it cannot edit or animate.** About 20 seconds. Commercial use allowed. |
 | `vector/recraft-vectorize` | one raster image | A low price an SVG | Tracing any raster into editable paths. The second half of the illustration route. |
 
-**The Arrow 2 family is token-billed**, so the price moves with how much
+**The Arrow 2.5 family is token-billed**, so the price moves with how much
 drawing the model does. `visual pricing` shows a ceiling, and the user is
 charged for what the model actually produced, never more than the quote.
-Arrow 1.1 and Recraft V4.1 SVG are the flat-price generators.
+Recraft V4.1 SVG is the flat-price generator.
 
-**Do not pick Telos for an icon.** It draws the same shapes as Arrow 2 and
+**Do not pick Telos for an icon.** It draws the same shapes as Arrow 2.5 and
 costs half again as much. Pick it when the thinking is the hard part.
 
 Start every run in a **background shell** (Claude Code: `run_in_background:
-true`). All five models are sync. Recraft Vectorize finishes in seconds and
-Recraft V4.1 SVG in about 20; the Arrow 2 family takes about a minute, and
+true`). All four models are sync. Recraft Vectorize finishes in seconds and
+Recraft V4.1 SVG in about 20; the Arrow 2.5 family takes about a minute, and
 Telos longer. Rules in
 [`visual` → Background generations](../vsb/SKILL.md#background-generations-keep-the-conversation-free).
 
@@ -93,11 +92,13 @@ stroke.
 - `--reasoning_effort` takes `low`, `medium`, `high`, `xhigh`. Leave it
   alone for a single glyph. Raise it when the layout is the hard part.
   Higher effort spends more tokens, so it costs more.
-- Arrow 2 rejects `temperature`, `top_p` and `presence_penalty`. Those
-  were Arrow 1.x knobs. `reasoning_effort` replaced them.
-- Swap in `vector/quiver-arrow-2-telos` when the brief is long or its
-  logic has to hold. Paste the whole brand guide or data table in rather
-  than summarising it; reading it is what you are paying for.
+- There is no `temperature`, `top_p` or `presence_penalty`. Use
+  `reasoning_effort`.
+- A prompt holds at most 10,000 characters, and a generate takes at most
+  14 images.
+- Swap in `vector/quiver-arrow-2-telos` when the logic of the
+  brief has to hold. Put the brand rules or the data table in the prompt
+  in full, up to the 10,000 characters.
 
 ## Route B: raster first, then vectorize
 
@@ -142,8 +143,8 @@ For a node on the canvas, take `output_urls[0]` from
 
 ## Route D: edit an SVG that already exists
 
-`svg` plus a prompt edits. The Arrow 2 family only; Arrow 1.1 and Recraft
-have no `svg` field at all.
+`svg` plus a prompt edits. The Arrow 2.5 family only; Recraft
+has no `svg` field at all.
 
 ```bash
 SVG=$(visual run vector/quiver-arrow-2 --prompt "..." --json | jq -r '.result.urls[0]')
@@ -159,7 +160,7 @@ visual run vector/quiver-arrow-2 \
 - Name what changes and say the rest stays. The model reads the real
   paths, so an unmentioned shape survives the edit.
 - The edits endpoint reads at most 200,000 characters of markup and takes
-  at most 4 reference images. Generate takes 16. A traced photo usually
+  at most 4 reference images. Generate takes 14. A traced photo usually
   blows the character cap; edit the source raster instead.
 - An edit is the cheapest thing the family does. Iterating on one mark
   beats regenerating it.
@@ -183,7 +184,7 @@ visual run vector/quiver-arrow-2 \
 
 - Careful: a prompt plus `svg` and nothing else **edits**, it does not
   animate. `--operation animate` is what makes the prompt steer a loop.
-- Animate a tidy SVG. A mark Arrow 2 drew animates reliably; a traced
+- Animate a tidy SVG. A mark Arrow 2.5 drew animates reliably; a traced
   photo or a file with no grouping gives the model nothing to grab.
 - Good jobs: a logo reveal in a site header, a loading bar, an empty
   state, an icon micro-cue, a product illustration that needs some life.
@@ -230,17 +231,16 @@ visual run vector/recraft-vectorize --image "$URL" --json
 ```bash
 visual pricing vector/quiver-arrow-2 --json
 visual pricing vector/quiver-arrow-2-telos --json
-visual pricing vector/quiver-arrow-1.1 --json
 visual pricing vector/recraft-vectorize --json
 visual pricing image/nano-banana-2 --json
 ```
 
-The Arrow 2 family quotes a ceiling, not a fixed price. The bill lands at
+The Arrow 2.5 family quotes a ceiling, not a fixed price. The bill lands at
 what the model actually drew, and never above the quote.
 
 Route B is usually cheaper than route A for a detailed picture: one raster
 plus one trace costs less than one dense Quiver SVG. For a plain icon,
-route A on Arrow 2 is the cheaper of the two.
+route A on Arrow 2.5 is the cheaper of the two.
 
 ## Common gotchas
 
@@ -249,7 +249,7 @@ route A on Arrow 2 is the cheaper of the two.
 - **`svg` plus a prompt edits. `svg` alone animates.** Pass a prompt when
   you meant to animate and you get an edit back. Force it with
   `--operation animate`, `edit`, `generate` or `vectorize`.
-- **Only the Arrow 2 family has an `svg` field.** Arrow 1.1 and Recraft
+- **Only the Arrow 2.5 family has an `svg` field.** Recraft
   cannot edit and cannot animate. Check the slug before you promise it.
 - **The slug has the category in it.** `vector/recraft-vectorize`, not
   `image-enhance/recraft-vectorize`.
