@@ -25,7 +25,7 @@ you trust this table.
 
 | Slug | Input | Cost | Good for |
 |------|-------|------|----------|
-| `vector/quiver-arrow-2` (Arrow 2.5) | prompt, or prompt + images, or image only, or `svg` (+ prompt) | By the drawing: an icon costs little, a dense illustration about 9× as much | **The default.** Icons, glyphs, monoline marks, simple logos. The only family that edits and animates an SVG you already have. |
+| `vector/quiver-arrow-2` (Arrow 2.5) | prompt, or prompt + images, or image only, or `svg` (+ prompt) | By the drawing: an icon costs little, a dense illustration about 5× as much | **The default.** Icons, glyphs, monoline marks, simple logos. The only family that edits and animates an SVG you already have. |
 | `vector/quiver-arrow-2-telos` (Arrow 2.5 Telos) | same as Arrow 2.5 | About 1.5× Arrow 2.5 | Arrow 2.5 plus a frontier reasoning model. A diagram whose logic must hold, an infographic from real figures, a mark that must obey a page of brand rules. |
 | `vector/recraft-v4.1-svg` | prompt only, plus `aspect_ratio` | One low flat price an SVG | Recraft. A new SVG from a prompt at one low price, even for a dense illustration, with Recraft's composition and colour. **No reference images, and it cannot edit or animate.** About 20 seconds. Commercial use allowed. |
 | `vector/recraft-vectorize` | one raster image | A low price an SVG | Tracing any raster into editable paths. The second half of the illustration route. |
