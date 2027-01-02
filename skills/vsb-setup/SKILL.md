@@ -81,8 +81,8 @@ video before they agree.
 ## 5. A first 5-second video
 
 1. Use P-Video 2 (`p-video-2`; in ChatGPT, its own tool). It takes a first
-   frame, it is open on every account, and the first credit pays for it
-   more than once. Call `estimate_cost` and say the price.
+   frame, and every account with credit can run it. Nothing is free: a new
+   account adds credit first. Call `estimate_cost` and say the price.
 2. Run it with the approved keyframe as the first frame, 5 seconds, at the
    keyframe's shape. Read [`vsb-video`](../vsb-video/SKILL.md) for the model.
 3. In Review mode a run above the Review mode line waits for the person's press of

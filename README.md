@@ -67,7 +67,7 @@ Every generation is charged to the connected account. Nothing is free.
 | [`vsb-audio`](skills/vsb-audio/) | Generate sound effects, ambient audio, speech |
 | [`vsb-3d`](skills/vsb-3d/) | Make a 3D model from a prompt or a photo |
 | [`vsb-vector`](skills/vsb-vector/) | Make SVGs — Quiver for icons, raster-then-Recraft-vectorize for detailed art, colour count asked first |
-| [`vsb-design`](skills/vsb-design/) | Design pages, screens and code drawings on the canvas in named layers — export as HTML, React, SVG or PNG, free |
+| [`vsb-design`](skills/vsb-design/) | Design pages, screens and code drawings on the canvas in named layers — export as HTML, React, SVG or PNG |
 | [`vsb-presets`](skills/vsb-presets/) | Run, save, override, and share reproducible model configurations |
 | [`vsb-nano-banana`](skills/vsb-nano-banana/) | Prompt the Nano Banana family well — edit-mode rules, text rendering, multi-reference blending |
 | [`vsb-image-prompting`](skills/vsb-image-prompting/) | Canonical prompt-craft trunk for every image model — anatomy, reference keep/ignore rules |
@@ -81,9 +81,9 @@ Every generation is charged to the connected account. Nothing is free.
 | [`vsb-seedance-prompting`](skills/vsb-seedance-prompting/) | Prompt craft for Seedance — asset bindings, shot lists, timestamps, edits, extensions, templates |
 | [`vsb-p-video`](skills/vsb-p-video/) | Run P-Video, the cheapest video model — draft toggle, pricing, async + poll |
 | [`vsb-p-video-prompting`](skills/vsb-p-video-prompting/) | Prompt craft for P-Video — Pruna's slot formula, talking-avatar narration |
-| [`vsb-crop`](skills/vsb-crop/) | Trim a clip or change its shape — local ffmpeg, free |
-| [`vsb-cut`](skills/vsb-cut/) | Join clips with one of 23 named film transitions — local ffmpeg, free |
-| [`vsb-speed`](skills/vsb-speed/) | Slow motion, reverse, boomerang, freeze frame, seamless loop — local ffmpeg, free |
+| [`vsb-crop`](skills/vsb-crop/) | Trim a clip or change its shape — local ffmpeg |
+| [`vsb-cut`](skills/vsb-cut/) | Join clips with one of 23 named film transitions — local ffmpeg |
+| [`vsb-speed`](skills/vsb-speed/) | Slow motion, reverse, boomerang, freeze frame, seamless loop — local ffmpeg |
 | [`vsb-timeline`](skills/vsb-timeline/) | Build a longer edit — shots end to end, sound under, titles over, one render |
 | [`vsb-subtitles`](skills/vsb-subtitles/) | Burn TikTok-style word-by-word captions into a video |
 | [`vsb-download`](skills/vsb-download/) | Download a TikTok/IG/YouTube video and read it with frame grids |
@@ -95,8 +95,8 @@ Every generation is charged to the connected account. Nothing is free.
 | [`vsb-talking-avatar`](skills/vsb-talking-avatar/) | A photo and a script to a talking video over MCP, in a stock, ElevenLabs or cloned voice |
 | [`vsb-clone-voice`](skills/vsb-clone-voice/) | Clone a voice over MCP with consent, then read any script in it |
 | [`vsb-video-to-reels`](skills/vsb-video-to-reels/) | A long video or a video link to 9:16 reels with captions over MCP: transcript, picked passages, one cut |
-| [`vsb-html-video`](skills/vsb-html-video/) | HTML rendered to a video or a picture: motion graphics, kinetic type, title and social cards (free) |
-| [`vsb-social-post`](skills/vsb-social-post/) | A social post: one generated photo with the words set on top as HTML layers, every size from the same photo (type free) |
+| [`vsb-html-video`](skills/vsb-html-video/) | HTML rendered to a video or a picture: motion graphics, kinetic type, title and social cards |
+| [`vsb-social-post`](skills/vsb-social-post/) | A social post: one generated photo with the words set on top as HTML layers, every size from the same photo |
 | [`vsb-library-themes`](skills/vsb-library-themes/) | A brand theme read from a website, applied to every prompt; saved media found, named and tagged |
 | [`vsb-swap-motion`](skills/vsb-swap-motion/) | A new person in a video, a motion copied onto a photo, or a video restyled, consent first |
 | [`vsb-feedback`](skills/vsb-feedback/) | A bug, a weak result, a missing feature or praise sent to the Visual Sandbox team |
